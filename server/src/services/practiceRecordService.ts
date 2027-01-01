@@ -6,6 +6,7 @@ import { formatQuestion } from './questionService.js';
 import { isAnswerCorrect, isFillAnswerCorrect, normalizeAnswer } from '../utils/answer.js';
 import { HttpError } from '../utils/http.js';
 import {
+  UNGRADED_QUESTION_TYPES,
   assertPracticeSelectedAnswerAllowed,
   normalizeAnswerForObjectiveType,
   normalizeSelectedForPracticeStorage
@@ -53,6 +54,23 @@ function fillAnswerDisplayArray(answer: unknown): string[] {
 
 export type PracticeQueueLease = { kind: 'answer' | 'session'; id: string; lockedAt: Date };
 
+export class UngradedQuestionError extends HttpError {
+  constructor(readonly questionIds: string[], type: string) {
+    super(type === 'short' ? '简答题只供对照参考答案，无需判分' : '文档无需判分', 400, 'UNGRADED_QUESTION');
+  }
+}
+
+// Reject a mixed batch before any writes. The worker also checks the current
+// question type at submission time in case an editor changed it after enqueue.
+export async function assertGradedBatch(items: { questionId: string }[]) {
+  const ids = [...new Set(items.map(item => item.questionId.trim()))];
+  const ungraded = await prisma.question.findMany({
+    where: { id: { in: ids }, type: { in: UNGRADED_QUESTION_TYPES } },
+    select: { id: true, type: true }
+  });
+  if (ungraded.length) throw new UngradedQuestionError(ungraded.map(question => question.id), ungraded[0].type);
+}
+
 export async function submitPracticeAnswer(userId: string, questionId: string, selected: unknown, durationSeconds = 0, clientAnswerId?: string, lease?: PracticeQueueLease) {
   const safeClientAnswerId = normalizeClientAnswerId(clientAnswerId);
   const [question, user] = await Promise.all([
@@ -64,6 +82,7 @@ export async function submitPracticeAnswer(userId: string, questionId: string, s
   ]);
   if (!question) throw new HttpError('题目不存在或已停用', 404);
 
+  if (UNGRADED_QUESTION_TYPES.includes(question.type)) throw new UngradedQuestionError([question.id], question.type);
   const selectedForStorage = normalizeSelectedForPracticeStorage(question.type, selected);
   if (['single', 'multiple', 'judge', 'reading'].includes(question.type)) {
     assertPracticeSelectedAnswerAllowed(question.type, selectedForStorage, question.options.map((option) => option.label));
@@ -152,18 +171,23 @@ export async function toggleFavoriteQuestion(userId: string, questionId: string,
   });
   if (!question) throw new HttpError('题目不存在或已停用', 404);
 
+  function result(favorite: boolean) {
+    invalidatePracticeReviewSummaryCache(userId);
+    return { favorite };
+  }
+
   if (desiredFavorite === true) {
     await prisma.userFavorite.upsert({
       where: { userId_questionId: { userId, questionId } },
       update: {},
       create: { userId, questionId }
     });
-    return { favorite: true };
+    return result(true);
   }
 
   if (desiredFavorite === false) {
     await prisma.userFavorite.deleteMany({ where: { userId, questionId } });
-    return { favorite: false };
+    return result(false);
   }
 
   const existed = await prisma.userFavorite.findUnique({
@@ -172,45 +196,41 @@ export async function toggleFavoriteQuestion(userId: string, questionId: string,
   });
   if (existed) {
     await prisma.userFavorite.deleteMany({ where: { userId, questionId } });
-    return { favorite: false };
+    return result(false);
   }
 
   try {
     await prisma.userFavorite.create({ data: { userId, questionId } });
   } catch (error) {
-    if ((error as { code?: string }).code === 'P2002') return { favorite: true };
+    if ((error as { code?: string }).code === 'P2002') return result(true);
     throw error;
   }
-  return { favorite: true };
+  return result(true);
 }
 
 export async function removeWrongQuestion(userId: string, questionId: string) {
   await prisma.wrongQuestion.deleteMany({ where: { userId, questionId } });
+  invalidatePracticeReviewSummaryCache(userId);
   return { removed: true };
 }
 
 export async function clearWrongQuestions(userId: string, subjectId?: string) {
-  if (!subjectId) {
-    await prisma.wrongQuestion.deleteMany({ where: { userId } });
-    return { cleared: true };
-  }
-  const ids = await scopedQuestionIds(subjectId);
-  await prisma.wrongQuestion.deleteMany({ where: { userId, questionId: { in: ids } } });
+  const questionId = subjectId ? { in: await scopedQuestionIds(subjectId) } : undefined;
+  await prisma.wrongQuestion.deleteMany({ where: { userId, questionId } });
+  invalidatePracticeReviewSummaryCache(userId);
   return { cleared: true };
 }
 
 export async function removeFavoriteQuestion(userId: string, questionId: string) {
   await prisma.userFavorite.deleteMany({ where: { userId, questionId } });
+  invalidatePracticeReviewSummaryCache(userId);
   return { removed: true };
 }
 
 export async function clearFavoriteQuestions(userId: string, subjectId?: string) {
-  if (!subjectId) {
-    await prisma.userFavorite.deleteMany({ where: { userId } });
-    return { cleared: true };
-  }
-  const ids = await scopedQuestionIds(subjectId);
-  await prisma.userFavorite.deleteMany({ where: { userId, questionId: { in: ids } } });
+  const questionId = subjectId ? { in: await scopedQuestionIds(subjectId) } : undefined;
+  await prisma.userFavorite.deleteMany({ where: { userId, questionId } });
+  invalidatePracticeReviewSummaryCache(userId);
   return { cleared: true };
 }
 
@@ -242,7 +262,7 @@ export async function listFavoriteQuestions(userId: string) {
 
 export async function listWrongQuestions(userId: string) {
   const rows = await prisma.wrongQuestion.findMany({
-    where: { userId, question: { isActive: true, bank: { isActive: true, subject: { isActive: true } } } },
+    where: { userId, question: { type: { notIn: UNGRADED_QUESTION_TYPES }, isActive: true, bank: { isActive: true, subject: { isActive: true } } } },
     orderBy: { lastAnsweredAt: 'desc' },
     include: { question: { include: questionInclude(userId) } }
   });

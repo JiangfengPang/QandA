@@ -16,7 +16,8 @@ const typeLabels: Record<string, string> = {
   multiple: '多选题',
   judge: '判断题',
   fill: '填空题',
-  python: 'Python题',
+  short: '简答题',
+  python: 'Markdown 文档',
   reading: '阅读理解'
 };
 

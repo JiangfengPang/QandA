@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-7-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "独断专行，不顾他人"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "随波逐流，迎合大众"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "坚持真理，敢于直言"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "明哲保身，沉默寡言"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-7-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "国共内战"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "清朝的灭亡"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "日本的侵略"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "中国的落后"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-7-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "西南联大的艰苦卓绝"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "西南联大北迁代表着中国精神的回归"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "西南联大北迁代表着学术的自由"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "西南联大北迁代表着抗战的胜利"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-7-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "统一课程标准"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "保持多元特色"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "侧重西学教育"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "推行军事化管理"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-7-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "资源丰富"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "古今传承"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "人口众多"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "地域广阔"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-7-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "北宋灭亡后南宋的建立"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "抗日战争胜利后中国的复兴"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "明朝灭亡后南明的建立"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "西晋灭亡后东晋的建立"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-7-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "破旧立新"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "全盘西化"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "新旧交融"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "固守传统"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-7-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "音乐教育的重要性"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "多元文化的和谐共生"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "艺术形式的创新"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "礼乐制度的传承"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-7-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "培养了一代杰出人才，推动了社会的繁荣发展"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "专注于科学研究，取得了大量学术成果"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "建立了严格的管理制度，维护了校园秩序"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "提供了丰富的娱乐活动，丰富了学生生活"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-7-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "兼容并包"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "专制独裁"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "弱肉强食"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "孤立封闭"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-7-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "与抗战相始终"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "专注于科技发展"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "延续传统文化"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "与经济建设同步"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-7-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "博学而笃志，切问而近思"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "自强不息，厚德载物"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "实事求是"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "刚毅坚卓"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmvcex-unit-7-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "培养军事人才"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "传播西方科学"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "推动工业发展"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "延续民族文化命脉"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmvcex-unit-7-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-国立西南联合大学纪念碑碑文",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "团结自强"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "教育救国"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "学术自由"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "和平共处"
         }
       ],
@@ -556,18 +486,6 @@
       ],
       "score": 5,
       "question": "西南联大结束于1945年抗日战争胜利后，三校立即返回平津复校。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -584,18 +502,6 @@
       ],
       "score": 5,
       "question": "碑文记载西南联合大学培养的毕业生中，有后来获得诺贝尔奖的杨振宁、李政道。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -612,18 +518,6 @@
       ],
       "score": 5,
       "question": "碑文中提到的“联合大学之终始，岂非一代之盛事，旷百世难遇者哉”，这里的“旷百世难遇”指的是南迁流离。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -640,18 +534,6 @@
       ],
       "score": 5,
       "question": "碑文提到西南联大师生曾组织“湘黔滇旅行团”，步行跨越三省抵达昆明。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -668,18 +550,6 @@
       ],
       "score": 5,
       "question": "碑文中提到的“尽笳吹，情弥切。千秋耻，终已雪”，这里的“千秋耻”指的是甲午海战的耻辱。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -696,18 +566,6 @@
       ],
       "score": 5,
       "question": "纪念碑文中提到的“斯虽先民之恒言，实为民主之真谛”，这里的“斯”指的是兼容并包的精神。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],

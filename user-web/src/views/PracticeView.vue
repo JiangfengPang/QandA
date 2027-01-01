@@ -1,493 +1,173 @@
 <template>
-  <section class="view quiz-view qx-quiz-view">
-    <div v-if="loading" class="practice-loading qx-loading-state">
-      <van-loading type="spinner">加载题目中...</van-loading>
+  <section class="practice-room">
+    <div v-if="loading" class="run-empty">
+      <van-loading type="spinner">正在加载题目…</van-loading>
     </div>
-
-    <div v-else-if="!currentQuestion" class="empty-state qx-empty-state">
-      <h2>这个题库暂无题目</h2>
-      <p>返回题库选择其他单元继续练习。</p>
-      <button class="qx-action-btn primary" @click="finishQuiz()">返回题库</button>
+    <div v-else-if="!currentQuestion" class="run-empty">
+      <h2>{{ loadFailed ? '题目加载失败' : '暂无可练习的题目' }}</h2>
+      <button v-if="loadFailed" class="study-button study-button--primary" @click="loadPractice">重新加载</button>
+      <button class="study-button" @click="returnToLibrary">返回</button>
     </div>
+    <PracticeSummary v-else-if="showSummary" :title="quizTitle" :stats="stats"
+      :perfect="perfectChapter" :sound="chapterSound" :font-class="questionFontClass"
+      :questions="questions" :records="quizSessionRecords" :short-answers="reviewedShortAnswers" :pending="processingResults"
+      @back="returnToLibrary" @retry="retryMistakes" @resume="resumeUnanswered">
+      <template #feedback="{ question, record }">
+        <AnswerFeedback :correct="record.correct" :type="question.type" :selected="record.userAnswer"
+          :answer="record.answer" :user-summary="answerKeySummary(question, record.userAnswer)"
+          :parts="officialAnswerSpeechParts(question, record.answer)"
+          :explanation="record.explanation" show-detail />
+      </template>
+    </PracticeSummary>
 
-    <div v-else class="qx-quiz-screen">
-      <header class="qx-quiz-header">
-        <div class="qx-practice-desktop-header">
-          <div class="qx-quiz-header-row">
-            <div class="qx-quiz-title-block">
-              <h1>{{ quizTitle }}</h1>
-            </div>
-            <div class="qx-quiz-header-side">
-              <div class="qx-quiz-header-actions">
-                <button class="qx-quiz-pill-btn solid" :disabled="sessionSubmitting" @click="finishQuiz()">
-                  {{ sessionSubmitting ? '提交中...' : '结束练习' }}
-                </button>
-                <button v-if="showQuestionOverviewFeature" class="qx-quiz-pill-btn" @click="toggleQuizOverview">答题卡</button>
-              </div>
-            </div>
+    <div v-else class="run-screen">
+      <header class="run-top">
+        <div class="run-toolbar">
+          <button class="run-back" aria-label="返回" @click="returnToLibrary"><ArrowLeft :size="21" /></button>
+          <div class="run-breadcrumb">
+            <span v-if="bank?.subjectName">{{ bank.subjectName }}</span>
+            <ChevronRight v-if="bank?.subjectName" :size="16" />
+            <h1 :title="quizTitle">{{ retrying ? '本轮错题重练' : bank?.name || '答题练习' }}</h1>
           </div>
+          <PracticePace v-if="stats.total && !isShortQuestion" :model-value="advanceDelay" :saving="savingDelay !== null" @update:model-value="saveAdvanceDelay" @pause="clearCorrectAnswerAutoAdvanceTimer" />
+          <button class="run-finish" :disabled="sessionSubmitting" @click="finishQuiz">
+            {{ stats.total ? '结束练习' : '结束阅读' }}
+          </button>
         </div>
-
-        <div class="qx-practice-mobile-header" aria-label="移动端答题顶部栏">
-          <div class="qx-mobile-nav-row">
-            <button class="qx-mobile-back-btn" type="button" aria-label="返回题库" :disabled="sessionSubmitting" @click="finishQuiz()">
-              <QxIcon name="chevron-left" />
-            </button>
-            <h1 class="qx-mobile-quiz-title">{{ mobileQuizTitle }}</h1>
-            <span class="qx-mobile-nav-spacer" aria-hidden="true"></span>
-          </div>
-
-          <div class="qx-mobile-progress-row">
-            <span class="qx-mobile-question-count"><strong>{{ currentProgressNumber }}</strong>/{{ totalProgressCount }}</span>
-            <div class="progress-line qx-mobile-progress-line" aria-label="答题进度">
-              <span :style="{ width: progress + '%' }"></span>
-            </div>
-            <button
-              v-if="showQuestionOverviewFeature"
-              class="qx-mobile-overview-btn"
-              type="button"
-              aria-label="答题卡"
-              @click="toggleQuizOverview"
-            >
-              <QxIcon name="grid" />
-            </button>
-            <span v-else class="qx-mobile-nav-spacer" aria-hidden="true"></span>
-          </div>
+        <div v-if="isCompactPracticeViewport || !showQuestionOverviewFeature" class="run-meter">
+          <template v-if="stats.total">
+            <span>{{ stats.shortCount ? '已完成' : '已答' }} <b>{{ stats.answered }}</b> / {{ stats.total }}</span>
+            <progress aria-label="答题进度" :value="stats.answered" :max="stats.total" />
+          </template>
+          <span v-else>文档 {{ currentProgressNumber }} / {{ totalProgressCount }}</span>
+          <button v-if="showQuestionOverviewFeature" class="qx-mobile-overview-btn" aria-label="答题卡"
+            @click="openOverview"><Grid2x2 :size="16" /> 答题卡</button>
         </div>
       </header>
-
-      <div class="qx-quiz-layout">
-        <div class="qx-quiz-content" :class="{ 'is-reading-content': isReadingQuestion }">
-          <div ref="quizMainRef" class="qx-quiz-main" @touchstart.passive="handleTouchStart" @touchend.passive="handleTouchEnd">
-            <article
-              class="qx-question-card"
-              :class="[questionFontClass, { 'is-multiple-question': isMultipleQuestion, 'is-reading-question': isReadingQuestion }]"
-            >
-            <div class="qx-question-card-head">
-              <div class="qx-question-head-main">
-                <div class="qx-question-progress qx-desktop-question-progress">
-                  <div class="qx-desktop-progress-row">
-                    <span class="qx-desktop-question-count">{{ desktopQuestionProgressText }}</span>
-                    <div class="progress-line">
-                      <span :style="{ width: progress + '%' }"></span>
-                    </div>
-                    <button
-                      class="qx-favorite-btn qx-desktop-favorite-btn"
-                      :class="{ active: currentQuestion.favorite, 'is-submitting': currentFavoriteSubmitting }"
-                      type="button"
-                      :disabled="currentFavoriteSubmitting"
-                      :aria-busy="currentFavoriteSubmitting ? 'true' : 'false'"
-                      :aria-label="currentQuestion.favorite ? '取消收藏本题' : '收藏本题'"
-                      @click="toggleFavorite"
-                    >
-                      <QxIcon class="qx-favorite-icon" name="star" :tone="currentQuestion.favorite ? 'gold' : 'slate'" />
-                      <span>{{ currentQuestion.favorite ? '已收藏' : '收藏' }}</span>
-                    </button>
-                  </div>
+      <div class="run-layout" :class="{ 'has-sheet': showQuestionOverviewFeature && !isCompactPracticeViewport }">
+        <div class="run-work">
+          <div ref="quizMainRef" class="run-scroll" @touchstart.passive="handleTouchStart" @touchend.passive="handleTouchEnd"
+            @wheel.passive="clearCorrectAnswerAutoAdvanceTimer" @touchmove.passive="clearCorrectAnswerAutoAdvanceTimer">
+            <article class="run-question" :class="questionFontClass" :aria-label="'第 ' + currentProgressNumber + ' 题'">
+              <header class="run-meta">
+                <div class="run-ordinal" aria-live="polite" aria-atomic="true">
+                  <strong>{{ String(currentProgressNumber).padStart(2, '0') }}</strong>
+                  <span>/</span>{{ totalProgressCount }}
                 </div>
-
-                <div class="qx-question-title-row">
-                  <span class="pill qx-question-type-badge">{{ currentQuestionTypeBadge }}</span>
-                  <span class="qx-question-inline-count">{{ currentProgressNumber }}/{{ totalProgressCount }}、</span>
-                  <PythonMarkdown
-                    v-if="isPythonQuestion && questionStemText"
-                    class="qx-question-title qx-question-title-markdown qx-markdown-answer"
-                    :markdown="questionStemText"
-                  />
-                  <h2 v-else class="qx-question-title">{{ questionStemText }}</h2>
-                </div>
-              </div>
-            </div>
-
-            <div v-if="isPythonQuestion" class="qx-python-answer-card">
-              <PythonMarkdown
-                v-if="pythonAnswerMarkdown"
-                :markdown="pythonAnswerMarkdown"
-              />
-              <div v-else class="qx-python-empty-answer">本题暂未录入正确答案。</div>
-            </div>
-
-            <div v-else-if="currentQuestion.type === 'fill'" class="fill-box qx-fill-box">
-              <template v-if="isMultiFillQuestion">
-                <div
-                  v-for="(blank, index) in currentFillBlanks"
-                  :key="blank.id || index"
-                  class="qx-fill-blank-row"
-                >
-                  <label :for="fillInputId(index)">{{ fillBlankLabel(blank, index) }}</label>
-                  <input
-                    :id="fillInputId(index)"
-                    v-model="fillAnswers[index]"
-                    :disabled="submitted"
-                    autocomplete="off"
-                    :placeholder="blank.prompt || '输入答案'"
-                    @keyup.enter="handleFillEnter(index)"
-                  />
-                </div>
+                <span class="run-type">{{ currentQuestionTypeBadge }}</span>
+                <span v-if="isSubjectPractice && currentUnitProgress" class="run-unit">
+                  本单元 {{ currentUnitProgress.current }} / {{ currentUnitProgress.total }}
+                </span>
+                <button class="run-favorite" :class="{ active: currentQuestion.favorite }"
+                  :disabled="currentFavoriteSubmitting" :aria-pressed="!!currentQuestion.favorite"
+                  :aria-label="currentQuestion.favorite ? '取消收藏本题' : '收藏本题'" @click="toggleFavorite">
+                  <Star :size="18" :fill="currentQuestion.favorite ? 'currentColor' : 'none'" />
+                  <span>{{ currentQuestion.favorite ? '已收藏' : '收藏' }}</span>
+                </button>
+              </header>
+              <TutorButton :question="currentQuestion" :answered="submitted || (isShortQuestion && !needsReference)"
+                :selected="submitted ? currentUserAnswerSummary : isShortQuestion ? reviewedShortAnswers[currentQuestion.id] : undefined"
+                :correct="lastResult?.correct" @pause="clearCorrectAnswerAutoAdvanceTimer" />
+              <template v-if="isPythonQuestion">
+                <PythonMarkdown v-if="questionStemText" preview-images class="run-stem qx-question-title" :markdown="questionStemText" />
+                <PythonMarkdown v-if="pythonAnswerMarkdown" preview-images class="run-document" :markdown="pythonAnswerMarkdown" />
+                <p v-else>暂无文档内容。</p>
               </template>
               <template v-else>
-                <label for="fillAnswer">你的答案</label>
-                <input
-                  id="fillAnswer"
-                  v-model="textAnswer"
-                  :disabled="submitted"
-                  autocomplete="off"
-                  placeholder="输入答案，按回车确认"
-                  @keyup.enter="submitAnswer"
-                />
-              </template>
-            </div>
-
-            <div
-              v-else-if="isReadingQuestion"
-              class="qx-reading-layout"
-              :class="{ 'is-sheet-collapsed': !readingSheetExpanded, 'is-sheet-expanded': readingSheetExpanded }"
-            >
-              <section class="qx-reading-passage" aria-label="阅读理解原文">
-                <div class="qx-reading-passage-kicker">阅读原文</div>
-                <PythonMarkdown
-                  v-if="readingPassageText"
-                  class="qx-reading-passage-text qx-reading-passage-markdown"
-                  :markdown="readingPassageText"
-                />
-                <div v-else class="qx-reading-passage-empty">本题暂未录入阅读原文。</div>
-              </section>
-
-              <section
-                class="qx-reading-sheet"
-                :class="{ 'is-collapsed': !readingSheetExpanded, 'is-submitted': submitted }"
-                :style="readingSheetStyle"
-                aria-label="阅读理解小题"
-              >
-                <button
-                  class="qx-reading-sheet-handle"
-                  type="button"
-                  :aria-expanded="readingSheetExpanded"
-                  :aria-label="readingSheetExpanded ? '收起阅读理解小题' : '展开阅读理解小题'"
-                  @pointerdown.stop="handleReadingSheetPointerDown"
-                  @click.stop="toggleReadingSheet"
-                >
-                  <span aria-hidden="true"></span>
-                  <strong class="qx-reading-float-label">小题</strong>
-                </button>
-                <div class="qx-reading-sheet-body" v-show="readingSheetExpanded">
-                  <div class="qx-reading-question-head">
-                    <span>小题</span>
-                    <strong>{{ readingSubQuestionProgress.current }}/{{ readingSubQuestionProgress.total }}</strong>
-                  </div>
-                  <h3 class="qx-reading-question-title">{{ readingQuestionText }}</h3>
-
-                  <div class="option-list qx-option-list qx-reading-option-list">
-                    <button
-                      v-for="option in currentOptions"
-                      :key="option.key"
-                      class="option-button qx-option-button"
-                      :class="optionClass(option.key)"
-                      :disabled="submitted"
-                      @click="confirmOption(option.key)"
-                    >
-                      <span class="option-key">{{ optionKeyDisplay(option, currentQuestion.type) }}</span>
-                      <span class="option-text">{{ option.text }}</span>
+                <h2 v-if="questionStemText" class="run-stem qx-question-title">{{ questionStemText }}</h2>
+                <template v-if="isReadingQuestion">
+                  <section :key="displayProgress.group?.key" class="run-reading" aria-label="阅读原文">
+                    <button :aria-expanded="passageExpanded" @click="passageExpanded = !passageExpanded">
+                      <BookOpen :size="17" /> 阅读原文
+                      <span>{{ passageExpanded ? '收起' : '展开' }}</span>
+                      <ChevronDown :size="16" />
                     </button>
-                  </div>
-
-                  <div class="qx-reading-desktop-actions">
-                    <button class="qx-action-btn ghost" :disabled="!canGoPrevious" @click="prevQuestion">← 上一题</button>
-                    <button
-                      class="qx-action-btn primary"
-                      :disabled="primaryActionDisabled"
-                      @click="handlePrimaryQuizAction"
-                    >
-                      {{ primaryActionDisplayText }}
-                    </button>
-                  </div>
-
-                  <div v-if="submitted" class="result-box qx-result-box qx-reading-result-box" :class="{ correct: lastResult && lastResult.correct }">
-                    <div class="qx-result-answer-row">
-                      <span class="qx-answer-with-speech">
-                        <span class="qx-result-answer-label">正确答案</span>
-                        <span class="qx-result-answer-parts">
-                          <template v-for="(part, index) in currentOfficialAnswerParts" :key="part.key">
-                            <span class="qx-result-answer-part">
-                              <b class="qx-result-answer-correct">{{ part.prefix }}{{ part.value }}</b>
-                              <SpeakButton
-                                v-for="item in part.speechItems"
-                                :key="item.key"
-                                :text="item.text"
-                                :lang="item.lang"
-                                :label="item.label"
-                                :explicit="item.explicit"
-                              />
-                            </span>
-                            <span v-if="index < currentOfficialAnswerParts.length - 1" class="qx-result-answer-separator">；</span>
-                          </template>
-                        </span>
-                      </span>
-                      <span>{{ currentUserAnswerLabel }} <b :class="lastResult && lastResult.correct ? 'qx-result-answer-correct' : 'qx-result-answer-wrong'">{{ currentUserAnswerSummary }}</b></span>
-                      <QxIcon
-                        class="qx-result-judge-icon"
-                        :name="lastResult && lastResult.correct ? 'check-circle' : 'x-circle'"
-                        :tone="lastResult && lastResult.correct ? 'green' : 'red'"
-                      />
-                    </div>
-                    <div v-if="showAnswerDetail" class="qx-simple-answer">
-                      <strong class="qx-analysis-title">解析</strong>
-                      <PythonMarkdown
-                        v-if="explanation"
-                        class="qx-explanation-text qx-explanation-markdown"
-                        :markdown="explanation"
-                      />
-                      <p v-else class="qx-explanation-text">本题暂无解析。</p>
-                    </div>
-                    <button v-else class="qx-reveal-answer-btn" type="button" @click="explanationRevealed = true">查看解析</button>
-                  </div>
-                </div>
-              </section>
-            </div>
-
-            <div v-else class="option-list qx-option-list">
-              <button
-                v-for="option in currentOptions"
-                :key="option.key"
-                class="option-button qx-option-button"
-                :class="optionClass(option.key)"
-                :disabled="submitted"
-                @click="confirmOption(option.key)"
-              >
-                <span class="option-key">{{ optionKeyDisplay(option, currentQuestion.type) }}</span>
-                <span class="option-text">{{ option.text }}</span>
-              </button>
-            </div>
-
-            <div v-if="submitted && !isPythonQuestion && !isReadingQuestion && isCompactPracticeViewport" class="result-box qx-result-box" :class="{ correct: lastResult && lastResult.correct }">
-              <div class="qx-result-answer-row">
-                <span class="qx-answer-with-speech">
-                  <span class="qx-result-answer-label">正确答案</span>
-                  <span class="qx-result-answer-parts">
-                    <template v-for="(part, index) in currentOfficialAnswerParts" :key="part.key">
-                      <span class="qx-result-answer-part">
-                        <b class="qx-result-answer-correct">{{ part.prefix }}{{ part.value }}</b>
-                        <SpeakButton
-                          v-for="item in part.speechItems"
-                          :key="item.key"
-                          :text="item.text"
-                          :lang="item.lang"
-                          :label="item.label"
-                          :explicit="item.explicit"
-                        />
-                      </span>
-                      <span v-if="index < currentOfficialAnswerParts.length - 1" class="qx-result-answer-separator">；</span>
-                    </template>
-                  </span>
-                </span>
-                <span>{{ currentUserAnswerLabel }} <b :class="lastResult && lastResult.correct ? 'qx-result-answer-correct' : 'qx-result-answer-wrong'">{{ currentUserAnswerSummary }}</b></span>
-                <QxIcon
-                  class="qx-result-judge-icon"
-                  :name="lastResult && lastResult.correct ? 'check-circle' : 'x-circle'"
-                  :tone="lastResult && lastResult.correct ? 'green' : 'red'"
-                />
-              </div>
-              <div v-if="showAnswerDetail" class="qx-simple-answer">
-                <strong class="qx-analysis-title">解析</strong>
-                <PythonMarkdown
-                  v-if="explanation"
-                  class="qx-explanation-text qx-explanation-markdown"
-                  :markdown="explanation"
-                />
-                <p v-else class="qx-explanation-text">本题暂无解析。</p>
-              </div>
-              <button v-else class="qx-reveal-answer-btn" type="button" @click="explanationRevealed = true">查看解析</button>
-            </div>
-            </article>
-          </div>
-
-          <div class="qx-quiz-action-bar">
-            <button class="qx-action-btn ghost" :disabled="!canGoPrevious" @click="prevQuestion">← 上一题</button>
-            <button
-              class="qx-action-btn primary"
-              :disabled="primaryActionDisabled"
-              @click="handlePrimaryQuizAction"
-            >
-              {{ primaryActionDisplayText }}
-            </button>
-            <button
-              class="qx-mobile-favorite-btn"
-              :class="{ active: currentQuestion.favorite, 'is-submitting': currentFavoriteSubmitting }"
-              type="button"
-              :disabled="currentFavoriteSubmitting"
-              :aria-busy="currentFavoriteSubmitting ? 'true' : 'false'"
-              :aria-label="currentQuestion.favorite ? '取消收藏本题' : '收藏本题'"
-              @click="toggleFavorite"
-            >
-              <QxIcon class="qx-favorite-icon" name="star" :tone="currentQuestion.favorite ? 'gold' : 'slate'" />
-              <span>{{ currentQuestion.favorite ? '已收藏' : '收藏此题' }}</span>
-            </button>
-          </div>
-
-          <div v-if="submitted && !isPythonQuestion && !isReadingQuestion && !isCompactPracticeViewport" class="result-box qx-result-box" :class="{ correct: lastResult && lastResult.correct }">
-            <div class="qx-result-answer-row">
-              <span class="qx-answer-with-speech">
-                <span class="qx-result-answer-label">正确答案</span>
-                <span class="qx-result-answer-parts">
-                  <template v-for="(part, index) in currentOfficialAnswerParts" :key="part.key">
-                    <span class="qx-result-answer-part">
-                      <b class="qx-result-answer-correct">{{ part.prefix }}{{ part.value }}</b>
-                      <SpeakButton
-                        v-for="item in part.speechItems"
-                        :key="item.key"
-                        :text="item.text"
-                        :lang="item.lang"
-                        :label="item.label"
-                        :explicit="item.explicit"
-                      />
-                    </span>
-                    <span v-if="index < currentOfficialAnswerParts.length - 1" class="qx-result-answer-separator">；</span>
-                  </template>
-                </span>
-              </span>
-              <span>{{ currentUserAnswerLabel }} <b :class="lastResult && lastResult.correct ? 'qx-result-answer-correct' : 'qx-result-answer-wrong'">{{ currentUserAnswerSummary }}</b></span>
-              <QxIcon
-                class="qx-result-judge-icon"
-                :name="lastResult && lastResult.correct ? 'check-circle' : 'x-circle'"
-                :tone="lastResult && lastResult.correct ? 'green' : 'red'"
-              />
-            </div>
-            <div v-if="showAnswerDetail" class="qx-simple-answer">
-              <strong class="qx-analysis-title">解析</strong>
-              <PythonMarkdown
-                  v-if="explanation"
-                  class="qx-explanation-text qx-explanation-markdown"
-                  :markdown="explanation"
-                />
-              <p v-else class="qx-explanation-text">本题暂无解析。</p>
-            </div>
-            <button v-else class="qx-reveal-answer-btn" type="button" @click="explanationRevealed = true">查看解析</button>
-          </div>
-        </div>
-
-        <button
-          v-if="questions.length && quizOverviewOpen"
-          class="overview-backdrop qx-overview-backdrop"
-          aria-label="关闭答题卡"
-          @click="toggleQuizOverview"
-        ></button>
-
-        <aside
-          v-if="shouldRenderQuizOverview"
-          ref="quizOverviewRef"
-          class="quiz-overview qx-quiz-overview"
-          :class="{ open: quizOverviewOpen }"
-        >
-          <div class="qx-overview-head">
-            <div>
-              <h2>答题卡</h2>
-              <p>{{ currentProgressNumber }}/{{ totalProgressCount }} 题</p>
-            </div>
-            <button class="qx-overview-close" aria-label="关闭答题卡" @click="toggleQuizOverview">
-              <QxIcon name="close" />
-            </button>
-          </div>
-
-          <div v-if="!isCompactPracticeViewport" class="qx-overview-summary">
-            <span>答对：<b class="is-correct">{{ sessionCorrectCount }}题</b></span>
-            <span>答错：<b class="is-wrong">{{ sessionWrongCount }}题</b></span>
-            <span>正确率：<b>{{ sessionAccuracyText }}</b></span>
-          </div>
-
-
-          <div class="overview-groups qx-overview-groups">
-            <section v-for="group in quizGroups" :key="group.type" class="overview-group qx-overview-group">
-              <h3>{{ group.label }} <span>{{ group.items.length }} 题</span></h3>
-
-              <div
-                v-for="typeGroup in group.typeGroups"
-                :key="typeGroup.type"
-                class="qx-overview-type-group"
-              >
-                <h4 v-if="!typeGroup.hideLabel && (group.typeGroups.length > 1 || isSubjectPractice)">
-                  {{ typeGroup.label }} <span>{{ typeGroup.items.length }} 题</span>
-                </h4>
-                <template v-if="isReadingOverviewTypeGroup(typeGroup)">
-                  <section
-                    v-for="readingGroup in readingOverviewPassageGroups(typeGroup.items)"
-                    :key="readingGroup.key"
-                    class="qx-overview-reading-card"
-                  >
-                    <div class="qx-overview-reading-stem">
-                      <strong>{{ readingGroup.title }}</strong>
-                    </div>
-                    <div class="question-index-grid qx-question-index-grid qx-reading-question-index-grid">
-                      <button
-                        v-for="item in readingGroup.items"
-                        :key="item.index"
-                        class="qx-overview-index-btn"
-                        :class="overviewItemClass(item)"
-                        :aria-label="overviewItemLabel(item)"
-                        @click="jumpToQuestion(item.targetIndex ?? item.index)"
-                      >
-                        <span class="qx-overview-number">{{ item.number }}</span>
-                        <span v-if="item.favorite" class="qx-overview-favorite-mark" aria-hidden="true">
-                          <QxIcon name="star" tone="gold" />
-                        </span>
-                      </button>
+                    <div v-show="passageExpanded" class="run-passage" tabindex="0">
+                      <PythonMarkdown v-if="readingPassageText" preview-images :markdown="readingPassageText" />
+                      <p v-else>本题暂未录入阅读原文。</p>
                     </div>
                   </section>
+                  <h3 class="run-subquestion">
+                    <span>小题 {{ readingSubQuestionProgress.current }} / {{ readingSubQuestionProgress.total }}</span>
+                    {{ readingQuestionText }}
+                  </h3>
                 </template>
-                <div v-else class="question-index-grid qx-question-index-grid">
-                  <button
-                    v-for="item in typeGroup.items"
-                    :key="item.index"
-                    class="qx-overview-index-btn"
-                    :class="overviewItemClass(item)"
-                    :aria-label="overviewItemLabel(item)"
-                    @click="jumpToQuestion(item.targetIndex ?? item.index)"
-                  >
-                    <span class="qx-overview-number">{{ item.number }}</span>
-                    <span v-if="item.favorite" class="qx-overview-favorite-mark" aria-hidden="true">
-                      <QxIcon name="star" tone="gold" />
-                    </span>
-                  </button>
+                <ShortAnswer v-if="isShortQuestion" :key="currentQuestion.id" v-model="textAnswer"
+                  :reference="currentQuestion.answer[0]" :explanation="currentQuestion.explanation"
+                  :response="reviewedShortAnswers[currentQuestion.id]" @update:model-value="updateDraft([$event])" />
+                <div v-else-if="isFillQuestion" class="run-fill">
+                  <template v-if="isMultiFillQuestion">
+                    <label v-for="(blank, index) in currentFillBlanks" :key="blank.id || index" :for="fillInputId(index)">
+                      {{ fillBlankLabel(blank, index) }}
+                      <input :id="fillInputId(index)" v-model="fillAnswers[index]" :disabled="submitted"
+                        maxlength="5000" autocomplete="off" :placeholder="blank.prompt || '输入答案'"
+                        @input="updateFillDraft" @keydown.enter.prevent="!$event.isComposing && handleFillEnter(index)" />
+                    </label>
+                  </template>
+                  <label v-else for="fillAnswer">你的答案
+                    <input id="fillAnswer" v-model="textAnswer" :disabled="submitted" maxlength="5000" autocomplete="off"
+                      placeholder="输入答案，按回车确认" @input="updateFillDraft"
+                      @keydown.enter.prevent="!$event.isComposing && submitAnswer()" />
+                  </label>
                 </div>
+                <AnswerOptions v-else :key="currentQuestion.id" :options="currentOptions" :type="currentQuestion.type"
+                  :selected="selectedAnswers" :answer="answer" :submitted="submitted" :haptics="preferences.answerHaptics" @choose="confirmOption" />
+                <p v-if="answerTip" role="alert" class="run-error">{{ answerTip }}</p>
+              </template>
+
+              <Teleport defer to="#run-touch-actions" :disabled="!isCompactPracticeViewport">
+                <footer class="run-actions">
+                  <button class="study-button run-prev" :disabled="!canGoPrevious" @click="prevQuestion">
+                    <ArrowLeft :size="17" /> 上一题
+                  </button>
+                  <AnswerControl :haptics="preferences.answerHaptics && (needsManualConfirm || needsReference)"
+                    class="study-button study-button--primary run-primary" :disabled="primaryActionDisabled || sessionSubmitting"
+                    :style="{ '--advance-duration': advanceDelay + 's' }" :class="{ advancing: advancePending }" @activate="handlePrimaryQuizAction">
+                    {{ primaryActionText }}
+                    <BookOpen v-if="needsReference" :size="17" />
+                    <Check v-else-if="needsManualConfirm || currentIndex === questions.length - 1" :size="17" />
+                    <ArrowRight v-else :size="17" />
+                  </AnswerControl>
+                  <button v-if="advancePending" class="run-pause" @click="clearCorrectAnswerAutoAdvanceTimer">
+                    <Pause :size="15" /> 暂停<span>自动切题</span>
+                  </button>
+                  <button v-else-if="(needsManualConfirm || needsReference) && currentIndex < questions.length - 1" class="run-skip" @click="nextQuestion">跳过</button>
+                  <p v-if="isMultipleQuestion && !submitted" class="run-guidance">
+                    {{ selectedAnswers.length ? '已选 ' + selectedAnswers.length + ' 项，确认后查看结果' : '可选择多项，选好后确认答案' }}
+                  </p>
+                </footer>
+              </Teleport>
+              <div v-if="submitted && !isPythonQuestion" ref="feedbackRef" @pointerdown="clearCorrectAnswerAutoAdvanceTimer"
+                @focusin="clearCorrectAnswerAutoAdvanceTimer">
+                <AnswerFeedback :correct="!!lastResult?.correct" :type="currentQuestion.type" :selected="selectedAnswers"
+                  :answer="answer" :parts="currentOfficialAnswerParts" :user-summary="currentUserAnswerSummary"
+                  :explanation="explanation" :show-detail="showAnswerDetail" @reveal="revealExplanation"
+                  @detail-ready="bringFeedbackIntoView" />
               </div>
-            </section>
+            </article>
           </div>
-        </aside>
+          <div id="run-touch-actions"></div>
+        </div>
+
+        <PracticeOverview v-if="shouldRenderQuizOverview" :key="String(isCompactPracticeViewport)"
+          :compact="isCompactPracticeViewport" :questions="questions" :current="currentIndex"
+          :records="quizSessionRecords" :short-answers="reviewedShortAnswers" :drafts="drafts" :stats="stats" :subject="isSubjectPractice"
+          :random="practiceOrder === 'random'" @close="quizOverviewOpen = false" @jump="jumpToQuestion" />
       </div>
     </div>
 
-    <van-dialog
-      v-model:show="showPracticeResumeChoiceDialog"
-      class-name="qx-resume-choice-dialog"
-      title="继续上次练习？"
-      :show-confirm-button="false"
-      :close-on-click-overlay="false"
-    >
-      <div class="qx-resume-choice">
-        <p>
-          检测到你上次练到第
-          <strong>{{ practiceResumeChoiceQuestionNumber }}</strong>
-          题<span v-if="practiceResumeChoiceTotal">，共 {{ practiceResumeChoiceTotal }} 题</span>。
-        </p>
-        <div class="qx-resume-choice-actions">
-          <button class="qx-resume-choice-btn primary" type="button" @click="choosePracticeResumeRestore('continue')">继续练习</button>
-          <button class="qx-resume-choice-btn danger" type="button" @click="choosePracticeResumeRestore('clear')">清除进度</button>
-        </div>
-      </div>
-    </van-dialog>
+    <PracticeExitDialog :show="!!exitIntent" :intent="exitIntent || 'leave'" :answered="stats.answered"
+      :unanswered="stats.unanswered.length" :has-short="stats.shortCount > 0" :drafts="draftCount" :busy="sessionSubmitting || finishing"
+      :can-save="!!practiceResumeKey && !!(stats.answered || draftCount)" :error="exitError"
+      @continue="dismissExit" @locate="locateUnanswered" @save="saveAndLeave" @submit="completePractice" />
 
-    <van-dialog
-      v-model:show="showAutoAdvanceHintDialog"
-      class-name="qx-auto-advance-hint-dialog"
-      title="答对自动下一题"
-      confirm-button-text="知道了"
-      @confirm="confirmAutoAdvanceHint"
-    >
-      <div class="qx-auto-advance-hint">
-        <p>答对后自动进入下一题，可以在“我的 - 使用偏好”里开启或关闭。</p>
-        <label class="qx-auto-advance-hint-check">
-          <input v-model="dontShowAutoAdvanceHint" type="checkbox" />
-          <span>不再提示</span>
-        </label>
+    <van-dialog v-model:show="showPracticeResumeChoiceDialog" title="继续上次练习？"
+      :show-confirm-button="false" :close-on-click-overlay="false" :close-on-popstate="false">
+      <div class="run-resume">
+        <p v-if="stats.total">{{ stats.shortCount ? '已完成' : '已答' }} {{ stats.answered }} / {{ stats.total }} 题<span v-if="draftCount">，{{ draftCount }} 题待确认</span>。</p>
+        <p v-else>上次读到第 {{ resumePosition }} 篇，共 {{ questions.length }} 篇。</p>
+        <button class="study-button study-button--primary" @click="choosePracticeResumeRestore('continue')">继续练习</button>
+        <button class="study-button" @click="choosePracticeResumeRestore('clear')">清除进度</button>
       </div>
     </van-dialog>
   </section>
@@ -495,25 +175,33 @@
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
-import { showConfirmDialog, showToast } from 'vant';
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router';
+import { showToast } from 'vant';
 import { ApiError, api } from '../api/request';
-import QxIcon from '../components/QxIcon.vue';
-import SpeakButton from '../components/SpeakButton.vue';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Grid2x2, Pause, Star } from '@lucide/vue';
+import TutorButton from '../components/practice/TutorButton.vue';
+import AnswerControl from '../components/practice/AnswerControl.vue';
+import AnswerOptions from '../components/practice/AnswerOptions.vue';
+import ShortAnswer from '../components/practice/ShortAnswer.vue';
+import AnswerFeedback from '../components/practice/AnswerFeedback.vue';
+import PracticeOverview from '../components/practice/PracticeOverview.vue';
+import PracticeExitDialog from '../components/practice/PracticeExitDialog.vue';
+import PracticeSummary from '../components/practice/PracticeSummary.vue';
+import PracticePace from '../components/practice/PracticePace.vue';
+import { answerHaptics } from '../utils/answerHaptics';
+import { prepareChapterSound, type ChapterSound } from '../utils/chapterSound';
+import { isPerfectChapter, practiceRunStats, readDrafts, writeDrafts, type PracticeDrafts, type ReviewedShortAnswers } from '../utils/practiceRun';
 import { useAuthStore } from '../stores/auth';
 import { useVisualViewportHeight } from '../composables/useVisualViewportHeight';
 import { isAnswerCorrect, isFillAnswerCorrect, normalizeAnswer } from '../utils/answer';
-import { judgeAnswerKey, judgeOptionDisplay, normalizeOptions, optionKeyDisplay, questionTypeText } from '../utils/question';
+import { documentMarkdown, judgeAnswerKey, normalizeOptions, optionKeyDisplay, questionTypeBadge } from '../utils/question';
 import {
   canGoToPreviousQuestion,
-  getQuestionDisplayGroups,
   getQuestionDisplayProgress,
-  getQuestionDisplayProgressPercent,
   getReadingSubQuestionProgress,
   getUnitQueueProgress,
 } from '../utils/practiceProgress';
-import { buildPracticeOverviewGroups, buildReadingOverviewPassageGroups, isReadingOverviewItem } from '../utils/practiceOverview';
-import { canAutoAdvanceAfterCorrectAnswer, needsManualAnswerConfirm, shouldSubmitChoiceImmediately } from '../utils/practiceInteraction';
+import { canAutoAdvanceAfterCorrectAnswer, needsManualAnswerConfirm } from '../utils/practiceInteraction';
 import { speechItemsForQuestion, type SpeechItem } from '../utils/pronunciation';
 import {
   applyPracticeResumeSnapshotQuestionOrder,
@@ -523,6 +211,7 @@ import {
   isPracticeResumeSnapshotComplete,
   newerPracticeResume,
   practiceResumeSessionRecordsFromSnapshot,
+  practiceResumeShortAnswersFromSnapshot,
   practiceResumeUpdatedAt,
   readPracticeResume,
   resolvePracticeResumeRestoreIndex,
@@ -558,8 +247,7 @@ import {
   type PendingAnswerSyncResult
 } from '../utils/pendingAnswerSync';
 import type { PracticeSessionRecord } from '../types/practice';
-import '../styles/practice.css';
-import '../styles/practice-feedback.css';
+import '../styles/practice-room.css';
 
 const PythonMarkdown = defineAsyncComponent(() => import('../components/PythonMarkdown.vue'));
 
@@ -596,17 +284,46 @@ const explanation = ref('');
 const answerTip = ref('');
 const lastResult = ref<{ correct: boolean } | null>(null);
 const quizOverviewOpen = ref(false);
-const quizOverviewRef = ref<HTMLElement | null>(null);
 const quizMainRef = ref<HTMLElement | null>(null);
+const feedbackRef = ref<HTMLElement | null>(null);
 const explanationRevealed = ref(false);
-const readingSheetExpanded = ref(true);
-const readingFloatPosition = ref({ x: 32, y: 220 });
-const readingFloatJustDragged = ref(false);
+const passageExpanded = ref(true);
 const showPracticeResumeChoiceDialog = ref(false);
-const practiceResumeChoiceQuestionNumber = ref(1);
-const practiceResumeChoiceTotal = ref(0);
-const showAutoAdvanceHintDialog = ref(false);
-const dontShowAutoAdvanceHint = ref(false);
+const resumePosition = ref(1);
+const loadFailed = ref(false);
+const showSummary = ref(false);
+const retrying = ref(false);
+const processingResults = ref(false);
+const exitIntent = ref<'leave' | 'finish' | null>(null);
+const exitError = ref('');
+const finishing = ref(false);
+const drafts = ref<PracticeDrafts>({});
+const draftCount = computed(() => Object.keys(drafts.value).length);
+type AdvanceDelay = 0 | 1 | 1.5 | 2 | 5;
+const savingDelay = ref<AdvanceDelay | null>(null);
+const advanceDelay = computed(() => {
+  const prefs = auth.user?.preferences;
+  return savingDelay.value ?? (prefs?.autoAdvanceOnCorrect === false ? 0 : prefs?.autoAdvanceSeconds ?? 2);
+});
+
+async function saveAdvanceDelay(seconds: AdvanceDelay) {
+  if (savingDelay.value !== null || seconds === advanceDelay.value) return;
+  savingDelay.value = seconds;
+  try {
+    await auth.updatePreferences(seconds === 0
+      ? { autoAdvanceOnCorrect: false }
+      : { autoAdvanceOnCorrect: true, autoAdvanceSeconds: seconds });
+  } catch {
+    showToast({ type: 'fail', message: '切题设置保存失败，请重试' });
+  } finally {
+    savingDelay.value = null;
+  }
+}
+const advancePending = ref(false);
+let followFeedback = false;
+let resolveLeave: ((leave: boolean) => void) | null = null;
+let bypassExit = false;
+let disposed = false;
 const COMPACT_PRACTICE_VIEWPORT_QUERY = '(max-width: 980px), (hover: none) and (pointer: coarse) and (max-device-width: 600px)';
 const isCompactPracticeViewport = ref(
   typeof window !== 'undefined'
@@ -618,14 +335,13 @@ const touchStartY = ref(0);
 const touchStartTime = ref(0);
 const touchStartInHorizontalScroller = ref(false);
 const quizSessionRecords = ref<Record<string, PracticeSessionRecord>>({});
+const reviewedShortAnswers = ref<ReviewedShortAnswers>({});
 const practiceSessionId = ref('');
 const sessionSubmitting = ref(false);
 const sessionSubmitted = ref(false);
 const favoriteSubmittingByQuestionId = ref<Record<string, boolean>>({});
 const MAX_RECORDED_ANSWER_SECONDS = 30 * 60;
-const CORRECT_ANSWER_AUTO_ADVANCE_MS = 160;
 const PENDING_ANSWER_SYNC_BATCH_SIZE = 20;
-const AUTO_ADVANCE_HINT_DISMISSED_KEY = 'qanda_auto_advance_hint_dismissed';
 const questionVisibleStartedAt = ref(Date.now());
 const questionActiveElapsedMs = ref(0);
 let practiceViewportMediaQuery: MediaQueryList | null = null;
@@ -634,18 +350,9 @@ let pendingAnswerRetryTimer: ReturnType<typeof setTimeout> | null = null;
 let lastKeepaliveSessionSubmitAt = 0;
 let correctAnswerAutoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingPracticeResumeChoiceResolve: ((choice: PracticeResumeRestoreChoice) => void) | null = null;
-let questionScrollResetFrame: number | undefined;
 let practiceResumeReady = false;
 const answerSubmitLocks = new Set<string>();
-let readingFloatDragState: {
-  active: boolean;
-  pointerId: number;
-  startX: number;
-  startY: number;
-  originX: number;
-  originY: number;
-  moved: boolean;
-} | null = null;
+const elapsedBeforeSwitch = new Map<string, number>();
 
 const currentQuestion = computed(() => questions.value[currentIndex.value] || null);
 const currentFavoriteSubmitting = computed(() => {
@@ -654,37 +361,24 @@ const currentFavoriteSubmitting = computed(() => {
 });
 const currentOptions = computed(() => normalizeOptions(currentQuestion.value?.options || []));
 const isMultipleQuestion = computed(() => currentQuestion.value?.type === 'multiple');
-const currentQuestionTypeBadge = computed(() => {
-  const label = questionTypeText(currentQuestion.value);
-  if (label.endsWith('题') || label === '题目') return label;
-  return `${label}题`;
-});
+const currentQuestionTypeBadge = computed(() => questionTypeBadge(currentQuestion.value));
 const isFillQuestion = computed(() => currentQuestion.value?.type === 'fill');
+const isShortQuestion = computed(() => currentQuestion.value?.type === 'short');
+const needsReference = computed(() => isShortQuestion.value && reviewedShortAnswers.value[currentQuestion.value.id] === undefined);
 const isPythonQuestion = computed(() => currentQuestion.value?.type === 'python');
 const isReadingQuestion = computed(() => currentQuestion.value?.type === 'reading');
 const questionStemText = computed(() => String(currentQuestion.value?.question || currentQuestion.value?.stem || '').trim());
 const readingPassageText = computed(() => String(currentQuestion.value?.readingPassage || '').trim());
 const readingQuestionText = computed(() => String(currentQuestion.value?.readingQuestion || '').trim());
-const readingSheetStyle = computed(() => {
-  if (!isReadingQuestion.value || readingSheetExpanded.value || isCompactPracticeViewport.value) return {};
-  return {
-    transform: `translate3d(${readingFloatPosition.value.x}px, ${readingFloatPosition.value.y}px, 0)`
-  };
-});
 const currentFillBlanks = computed(() => fillBlankDefinitions(currentQuestion.value));
 const isMultiFillQuestion = computed(() => currentFillBlanks.value.length > 1);
-const pythonAnswerMarkdown = computed(() => {
-  const raw = Array.isArray(currentQuestion.value?.answer) ? currentQuestion.value.answer[0] : '';
-  return String(raw || currentQuestion.value?.pythonAnswer || '').trim();
-});
+const pythonAnswerMarkdown = computed(() => documentMarkdown(currentQuestion.value));
 const needsManualConfirm = computed(() => needsManualAnswerConfirm(currentQuestion.value?.type, submitted.value));
 const primaryActionText = computed(() => {
+  if (needsReference.value) return '查看参考答案';
   if (needsManualConfirm.value) return '确认答案';
-  return currentIndex.value === questions.value.length - 1 ? '完成练习' : '下一题';
-});
-const primaryActionDisplayText = computed(() => {
-  if (primaryActionText.value === '下一题') return '下一题 →';
-  return primaryActionText.value;
+  if (currentIndex.value === questions.value.length - 1) return stats.value.total ? '完成练习' : '完成阅读';
+  return questions.value[currentIndex.value + 1]?.type === 'python' ? '下一篇' : '下一题';
 });
 const primaryActionDisabled = computed(() => {
   if (!needsManualConfirm.value) return false;
@@ -694,23 +388,11 @@ const primaryActionDisabled = computed(() => {
 const displayProgress = computed(() => getQuestionDisplayProgress(questions.value, currentIndex.value));
 const currentProgressNumber = computed(() => displayProgress.value.current);
 const totalProgressCount = computed(() => displayProgress.value.total);
-const progress = computed(() => getQuestionDisplayProgressPercent(questions.value, currentIndex.value));
 const readingSubQuestionProgress = computed(() => getReadingSubQuestionProgress(questions.value, currentIndex.value));
 const canGoPrevious = computed(() => canGoToPreviousQuestion(currentIndex.value));
 const currentUnitProgress = computed(() => getUnitQueueProgress(questions.value, currentIndex.value));
-const answeredQuestionCount = computed(() => questions.value.filter((question) => question.type === 'python' || quizSessionRecords.value[question.id]).length);
-const unansweredQuestionCount = computed(() => Math.max(questions.value.length - answeredQuestionCount.value, 0));
-const sessionCorrectCount = computed(() => Object.values(quizSessionRecords.value).filter((record) => record.correct === true).length);
-const sessionWrongCount = computed(() => Object.values(quizSessionRecords.value).filter((record) => record.correct === false).length);
-const sessionAccuracyText = computed(() => {
-  const total = sessionCorrectCount.value + sessionWrongCount.value;
-  if (!total) return '0.00%';
-  return `${((sessionCorrectCount.value / total) * 100).toFixed(2)}%`;
-});
-const currentOfficialAnswerSummary = computed(() => answerKeySummary(currentQuestion.value, getOfficialAnswer(currentQuestion.value)));
-const currentAnswerSpeechItems = computed(() => submitted.value ? speechItemsForQuestion(currentQuestion.value) : []);
-const currentOfficialAnswerParts = computed(() => officialAnswerSpeechParts(currentQuestion.value, currentOfficialAnswerSummary.value, currentAnswerSpeechItems.value));
-const currentUserAnswerLabel = computed(() => currentQuestion.value?.type === 'fill' ? '您输入' : '您选择');
+const stats = computed(() => practiceRunStats(questions.value, quizSessionRecords.value, reviewedShortAnswers.value));
+const currentOfficialAnswerParts = computed(() => officialAnswerSpeechParts(currentQuestion.value, getOfficialAnswer(currentQuestion.value)));
 const currentUserAnswerSummary = computed(() => {
   const question = currentQuestion.value;
   if (!question) return '-';
@@ -727,6 +409,9 @@ const reviewPracticeMode = computed(() => {
   if (mode === 'favorite' || mode === 'favorites') return 'favorite';
   return '';
 });
+const perfectChapter = computed(() => isPerfectChapter(stats.value,
+  !isSubjectPractice.value && !reviewPracticeMode.value && !practiceQuestionId.value && !retrying.value));
+let chapterSound: ChapterSound;
 const reviewPracticeSubjectId = computed(() => String(route.query.subjectId || '').trim());
 const reviewPracticeLabel = computed(() => reviewPracticeMode.value === 'favorite' ? '收藏专项练习' : '错题专项练习');
 const practiceReturnRoute = computed(() => {
@@ -735,13 +420,12 @@ const practiceReturnRoute = computed(() => {
   if (from === 'wrongs') return { name: 'wrongs' };
   return null;
 });
-const quizTitle = computed(() => [bank.value?.subjectName, bank.value?.name].filter(Boolean).join(' '));
-const mobileQuizTitle = computed(() => [bank.value?.subjectName, bank.value?.name].filter(Boolean).join(' - '));
+const quizTitle = computed(() => [bank.value?.subjectName, bank.value?.name, retrying.value && '本轮错题重练'].filter(Boolean).join(' · '));
 const pendingAnswerUserKey = computed(() => auth.user?.id || auth.user?.email || auth.user?.username || '');
 const practiceResumeKey = computed(() => {
-  if (practiceQuestionId.value) return '';
-
+  if (retrying.value) return '';
   const userKey = pendingAnswerUserKey.value || 'anonymous';
+  if (practiceQuestionId.value) return buildPracticeResumeKey(userKey, ['practice', 'question', practiceQuestionId.value]);
   if (reviewPracticeMode.value) {
     return buildPracticeResumeKey(userKey, [
       'practice',
@@ -771,7 +455,7 @@ const remotePracticeResumeSaver = createRemotePracticeResumeSaveController({
   },
   onSaved: (sent, savedSnapshot) => {
     const currentSnapshot = readPracticeResume(sent.key);
-    if (savedSnapshot && practiceResumeUpdatedAt(currentSnapshot) <= practiceResumeUpdatedAt(sent.snapshot)) {
+    if (currentSnapshot && savedSnapshot && practiceResumeUpdatedAt(currentSnapshot) <= practiceResumeUpdatedAt(sent.snapshot)) {
       writePracticeResumeSnapshot(sent.key, savedSnapshot);
     }
   }
@@ -781,11 +465,12 @@ const preferences = computed(() => auth.user?.preferences || {
   autoShowExplanation: true,
   autoAddWrong: true,
   autoAdvanceOnCorrect: true,
+  answerHaptics: true,
   questionFontSize: 'standard',
   showQuestionOverview: true
 });
 const showQuestionOverviewFeature = computed(() => preferences.value.showQuestionOverview);
-const autoAdvanceOnCorrectFeature = computed(() => preferences.value.autoAdvanceOnCorrect !== false);
+const autoAdvanceOnCorrectFeature = computed(() => advanceDelay.value > 0);
 const showAnswerDetail = computed(() => submitted.value && (preferences.value.autoShowExplanation || explanationRevealed.value));
 const questionFontClass = computed(() => `is-font-${preferences.value.questionFontSize || 'standard'}`);
 const shouldRenderQuizOverview = computed(() => (
@@ -794,121 +479,10 @@ const shouldRenderQuizOverview = computed(() => (
   && (!isCompactPracticeViewport.value || quizOverviewOpen.value)
 ));
 
-const overviewItems = computed(() => {
-  if (!shouldRenderQuizOverview.value) return [];
-  return getQuestionDisplayGroups(questions.value).map((group) => {
-    const subItems = group.indices.map((questionIndex, subIndex) => (
-      buildOverviewQuestionItem(questions.value[questionIndex], questionIndex, subIndex + 1)
-    ));
-    const groupStatus = overviewGroupStatus(subItems);
-    return {
-      index: group.firstIndex,
-      targetIndex: group.firstIndex,
-      indices: [...group.indices],
-      number: group.number,
-      question: group.question,
-      answered: subItems.every((item) => item.answered),
-      correct: groupStatus === 'correct' ? true : groupStatus === 'wrong' ? false : undefined,
-      status: groupStatus,
-      favorite: subItems.some((item) => item.favorite),
-      subItems
-    };
-  });
-});
-
-const quizGroups = computed(() => {
-  if (!shouldRenderQuizOverview.value) return [];
-  return buildPracticeOverviewGroups(overviewItems.value, {
-    isSubjectPractice: isSubjectPractice.value,
-    isRandomOrder: practiceOrder.value === 'random',
-    questionTypeLabel: questionTypeText
-  });
-});
-
-const desktopQuestionProgressText = computed(() => {
-  if (!isSubjectPractice.value) return `第 ${currentProgressNumber.value} / ${totalProgressCount.value} 题`;
-
-  const unitProgress = currentUnitProgress.value;
-  if (!unitProgress) return `总进度 ${currentProgressNumber.value} / ${totalProgressCount.value}`;
-
-  return `本单元第 ${unitProgress.current} / ${unitProgress.total} 题 · 总进度 ${currentProgressNumber.value} / ${totalProgressCount.value}`;
-});
-
-function overviewItemClass(item: any) {
-  return {
-    active: Array.isArray(item.indices) ? item.indices.includes(currentIndex.value) : currentIndex.value === item.index,
-    unanswered: item.status === 'unanswered',
-    answered: item.status === 'answered',
-    correct: item.status === 'correct',
-    wrong: item.status === 'wrong',
-    favorite: item.favorite
-  };
-}
-
-function isReadingOverviewTypeGroup(typeGroup: any) {
-  return Array.isArray(typeGroup?.items) && typeGroup.items.length > 0 && typeGroup.items.every((item: any) => isReadingOverviewItem(item));
-}
-
-function readingOverviewPassageGroups(items: any[]) {
-  return buildReadingOverviewPassageGroups(items);
-}
-
-function overviewQuestionStatus(question: any) {
-  const record = quizSessionRecords.value[question?.id];
-  const answered = question?.type === 'python' || Boolean(record);
-  const status = !answered
-    ? 'unanswered'
-    : record?.correct === true
-      ? 'correct'
-      : record?.correct === false
-        ? 'wrong'
-        : 'answered';
-
-  return {
-    answered,
-    correct: status === 'correct' ? true : status === 'wrong' ? false : undefined,
-    status
-  };
-}
-
-function buildOverviewQuestionItem(question: any, index: number, number: number) {
-  const status = overviewQuestionStatus(question);
-  return {
-    index,
-    targetIndex: index,
-    indices: [index],
-    number,
-    question,
-    ...status,
-    favorite: Boolean(question?.favorite)
-  };
-}
-
-function overviewGroupStatus(items: Array<{ answered?: boolean; status?: string }>) {
-  if (!items.length || items.every((item) => !item.answered)) return 'unanswered';
-  if (items.every((item) => item.status === 'correct')) return 'correct';
-  if (items.some((item) => item.status === 'wrong')) return 'wrong';
-  return 'answered';
-}
-
-function overviewItemLabel(item: any) {
-  const statusText = ({
-    unanswered: '未答',
-    answered: '已答',
-    correct: '答对',
-    wrong: '答错'
-  } as Record<string, string>)[item.status] || '未答';
-  const isCurrent = Array.isArray(item.indices) ? item.indices.includes(currentIndex.value) : currentIndex.value === item.index;
-  const currentText = isCurrent ? '，当前题' : '';
-  const favoriteText = item.favorite ? '，已收藏' : '';
-  const unitText = isSubjectPractice.value && (item.question?.unitName || item.question?.bankName) ? `${item.question.unitName || item.question.bankName}，` : '';
-  const ordinalText = isReadingOverviewItem(item) ? `第 ${item.number} 小题` : `第 ${item.number} 题`;
-  return `${unitText}${questionTypeText(item.question)}，${ordinalText}，${statusText}${currentText}${favoriteText}`;
-}
-
 function updatePracticeViewportMode() {
   if (typeof window === 'undefined') return;
   isCompactPracticeViewport.value = Boolean(practiceViewportMediaQuery?.matches);
+  if (!isCompactPracticeViewport.value) quizOverviewOpen.value = false;
 }
 
 function setupPracticeViewportQuery() {
@@ -932,86 +506,7 @@ function teardownPracticeViewportQuery() {
   practiceViewportMediaQuery = null;
 }
 
-function clampReadingFloatPosition(x: number, y: number) {
-  if (typeof window === 'undefined') return { x, y };
-  const maxX = Math.max(window.innerWidth - 170, 12);
-  const maxY = Math.max(window.innerHeight - 78, 88);
-  return {
-    x: Math.min(Math.max(x, 12), maxX),
-    y: Math.min(Math.max(y, 88), maxY)
-  };
-}
-
-function ensureReadingFloatPosition() {
-  if (typeof window === 'undefined') return;
-  const current = readingFloatPosition.value;
-  const untouched = current.x === 32 && current.y === 220;
-  const next = untouched
-    ? {
-        x: Math.max(24, Math.min(window.innerWidth - 190, 42)),
-        y: Math.max(120, Math.min(window.innerHeight - 110, Math.round(window.innerHeight * 0.42)))
-      }
-    : current;
-  readingFloatPosition.value = clampReadingFloatPosition(next.x, next.y);
-}
-
-function toggleReadingSheet() {
-  if (readingFloatJustDragged.value) {
-    readingFloatJustDragged.value = false;
-    return;
-  }
-  readingSheetExpanded.value = !readingSheetExpanded.value;
-  if (!readingSheetExpanded.value) ensureReadingFloatPosition();
-}
-
-function handleReadingSheetPointerDown(event: PointerEvent) {
-  if (readingSheetExpanded.value || isCompactPracticeViewport.value) return;
-  const target = event.currentTarget;
-  if (!(target instanceof HTMLElement)) return;
-  readingFloatDragState = {
-    active: true,
-    pointerId: event.pointerId,
-    startX: event.clientX,
-    startY: event.clientY,
-    originX: readingFloatPosition.value.x,
-    originY: readingFloatPosition.value.y,
-    moved: false
-  };
-  target.setPointerCapture?.(event.pointerId);
-  window.addEventListener('pointermove', handleReadingFloatPointerMove);
-  window.addEventListener('pointerup', finishReadingFloatDrag);
-  window.addEventListener('pointercancel', finishReadingFloatDrag);
-}
-
-function handleReadingFloatPointerMove(event: PointerEvent) {
-  const state = readingFloatDragState;
-  if (!state?.active || event.pointerId !== state.pointerId) return;
-  const dx = event.clientX - state.startX;
-  const dy = event.clientY - state.startY;
-  if (Math.abs(dx) + Math.abs(dy) > 5) state.moved = true;
-  readingFloatPosition.value = clampReadingFloatPosition(state.originX + dx, state.originY + dy);
-}
-
-function removeReadingFloatDragListeners() {
-  if (typeof window === 'undefined') return;
-  window.removeEventListener('pointermove', handleReadingFloatPointerMove);
-  window.removeEventListener('pointerup', finishReadingFloatDrag);
-  window.removeEventListener('pointercancel', finishReadingFloatDrag);
-}
-
-function finishReadingFloatDrag(event?: PointerEvent) {
-  const state = readingFloatDragState;
-  if (state?.moved && (!event || event.pointerId === state.pointerId)) {
-    readingFloatJustDragged.value = true;
-    window.setTimeout(() => {
-      readingFloatJustDragged.value = false;
-    }, 0);
-  }
-  readingFloatDragState = null;
-  removeReadingFloatDragListeners();
-}
-
-useVisualViewportHeight();
+useVisualViewportHeight(quizMainRef);
 
 onMounted(async () => {
   setupPracticeViewportQuery();
@@ -1021,81 +516,75 @@ onMounted(async () => {
     window.addEventListener('beforeunload', handlePracticeBeforeUnload);
     window.addEventListener('online', handlePendingAnswerOnline);
   }
+  await loadPractice();
+});
+
+async function loadPractice() {
+  loading.value = true;
+  loadFailed.value = false;
   try {
     if (reviewPracticeMode.value) {
       await loadReviewPracticeQuestions();
     } else {
       await loadBankPracticeQuestions();
     }
+    if (disposed) return;
     await restoreSavedPracticeResume();
+    resetQuestionTimer();
   } catch (e) {
+    loadFailed.value = true;
     showToast({ type: 'fail', message: e instanceof Error ? e.message : '题目加载失败' });
     practiceResumeReady = true;
   } finally {
     loading.value = false;
     void syncPendingAnswers('mount', { resetAuthFailures: true });
-    void nextTick(() => maybeShowAutoAdvanceHint());
   }
-});
+}
 
 onBeforeUnmount(() => {
+  disposed = true;
+  chapterSound?.stop();
+  resolveLeave?.(false);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
   if (typeof window !== 'undefined') {
     window.removeEventListener('pagehide', handlePracticePageHide);
     window.removeEventListener('beforeunload', handlePracticeBeforeUnload);
     window.removeEventListener('online', handlePendingAnswerOnline);
   }
-  if (typeof window !== 'undefined' && questionScrollResetFrame !== undefined) {
-    window.cancelAnimationFrame(questionScrollResetFrame);
-  }
   clearCorrectAnswerAutoAdvanceTimer();
   clearPendingAnswerRetryTimer();
   resolvePendingPracticeResumeChoice('continue');
-  removeReadingFloatDragListeners();
+
   flushRemotePracticeResumeSync();
   teardownPracticeViewportQuery();
 });
 
-onBeforeRouteLeave(async (_to, _from, next) => {
-  if (!hasUnsubmittedCurrentPracticeSession()) {
-    next();
-    return;
-  }
-
-  try {
-    await showConfirmDialog({
-      title: '当前有未提交的答题记录',
-      message: '是否结束答题并提交？',
-      confirmButtonText: '提交并离开',
-      cancelButtonText: '继续答题'
-    });
-    const submittedOk = await submitCurrentPracticeSession();
-    if (submittedOk) next();
-    else next(false);
-  } catch {
-    try {
-      await showConfirmDialog({
-        title: '仅保存本地？',
-        message: '答案会保存在本机，稍后回到本练习再提交。',
-        confirmButtonText: '仅保存本地，稍后提交',
-        cancelButtonText: '继续答题'
-      });
-      persistCurrentPracticeResume();
-      next();
-    } catch {
-      next(false);
-    }
-  }
-});
-
-watch(() => currentQuestion.value?.id, () => {
+function confirmLeave() {
   clearCorrectAnswerAutoAdvanceTimer();
-  readingSheetExpanded.value = true;
-  readingFloatJustDragged.value = false;
+  if (bypassExit || showSummary.value || !practiceResumeReady) return true;
+  if (sessionSubmitting.value || exitIntent.value || finishing.value) return false;
+  if (!stats.value.answered && !draftCount.value) return true;
+  exitIntent.value = 'leave';
+  pauseQuestionTimer();
+  return new Promise<boolean>(resolve => { resolveLeave = resolve; });
+}
+
+onBeforeRouteLeave(confirmLeave);
+onBeforeRouteUpdate(confirmLeave);
+
+watch(() => currentQuestion.value?.id, (id, previous) => {
+  clearCorrectAnswerAutoAdvanceTimer();
+  if (previous && !quizSessionRecords.value[previous]) {
+    pauseQuestionTimer();
+    elapsedBeforeSwitch.set(previous, questionActiveElapsedMs.value);
+  }
   restoreQuestionState();
   resetQuestionTimer();
+  questionActiveElapsedMs.value = elapsedBeforeSwitch.get(id) || 0;
   resetQuestionScrollPosition();
 }, { immediate: true });
+
+watch(() => displayProgress.value.group?.key, () => { passageExpanded.value = true; });
 
 watch(() => [currentIndex.value, currentQuestion.value?.id, questions.value.length, practiceResumeKey.value], () => {
   persistCurrentPracticeResume();
@@ -1106,10 +595,7 @@ watch(() => pendingAnswerUserKey.value, () => {
   if (userKey) resetAuthFailedPendingAnswers(userKey);
 });
 
-watch(() => autoAdvanceOnCorrectFeature.value, (enabled) => {
-  if (!enabled) clearCorrectAnswerAutoAdvanceTimer();
-});
-
+watch(advanceDelay, clearCorrectAnswerAutoAdvanceTimer);
 
 async function loadBankPracticeQuestions() {
   if (isSubjectPractice.value) {
@@ -1171,11 +657,12 @@ function resumeQuestionTimer() {
 
 function handleVisibilityChange() {
   if (document.visibilityState === 'hidden') {
+    clearCorrectAnswerAutoAdvanceTimer();
     pauseQuestionTimer();
     submitCurrentPracticeSessionKeepalive();
     void flushRemotePracticeResumeSync({ keepalive: true });
   } else {
-    resumeQuestionTimer();
+    if (!exitIntent.value && !showSummary.value) resumeQuestionTimer();
     void syncPendingAnswers('visible', { resetAuthFailures: true });
   }
 }
@@ -1233,9 +720,7 @@ function isAutoAnsweredPracticeQuestion(question: any) {
   return question?.type === 'python';
 }
 
-async function requestPracticeResumeRestoreChoice(savedIndex: number) {
-  practiceResumeChoiceQuestionNumber.value = Math.max(1, savedIndex + 1);
-  practiceResumeChoiceTotal.value = questions.value.length;
+async function requestPracticeResumeRestoreChoice() {
   showPracticeResumeChoiceDialog.value = true;
   loading.value = false;
   await nextTick();
@@ -1245,6 +730,7 @@ async function requestPracticeResumeRestoreChoice(savedIndex: number) {
 }
 
 function choosePracticeResumeRestore(choice: PracticeResumeRestoreChoice) {
+  if (choice === 'clear') loading.value = true;
   resolvePendingPracticeResumeChoice(choice);
 }
 
@@ -1266,6 +752,7 @@ async function restoreSavedPracticeResume() {
 
   const localSnapshot = readPracticeResume(key);
   const remoteSnapshot = await loadRemotePracticeResumeSnapshot(key);
+  if (disposed) return;
   const selectedSnapshot = newerPracticeResume(localSnapshot, remoteSnapshot);
   practiceSessionId.value = selectedSnapshot?.practiceSessionId || practiceSessionId.value || createPracticeSessionId();
   sessionSubmitted.value = Boolean(selectedSnapshot?.submitted);
@@ -1277,21 +764,28 @@ async function restoreSavedPracticeResume() {
   }
 
   quizSessionRecords.value = practiceResumeSessionRecordsFromSnapshot(selectedSnapshot, questions.value);
+  reviewedShortAnswers.value = practiceResumeShortAnswersFromSnapshot(selectedSnapshot, questions.value);
 
-  if (selectedSnapshot && isPracticeResumeSnapshotComplete(selectedSnapshot, questions.value, isAutoAnsweredPracticeQuestion)) {
+  drafts.value = readDrafts(key, practiceSessionId.value, questions.value, quizSessionRecords.value, reviewedShortAnswers.value);
+  if (selectedSnapshot?.submitted && isPracticeResumeSnapshotComplete(selectedSnapshot, questions.value, isAutoAnsweredPracticeQuestion)) {
     quizSessionRecords.value = {};
+    reviewedShortAnswers.value = {};
     currentIndex.value = 0;
     practiceResumeReady = true;
     restoreQuestionState();
     await clearCurrentPracticeResume();
+    practiceSessionId.value = createPracticeSessionId();
+    sessionSubmitted.value = false;
     return;
   }
 
   const savedIndex = resolvePracticeResumeRestoreIndex(selectedSnapshot, questions.value, isAutoAnsweredPracticeQuestion);
   let shouldPersistAfterRestore = true;
 
-  if (shouldAskToRestorePracticeResume(selectedSnapshot, questions.value, savedIndex)) {
-    const choice = await requestPracticeResumeRestoreChoice(savedIndex || 0);
+  if (draftCount.value || shouldAskToRestorePracticeResume(selectedSnapshot, questions.value, savedIndex)) {
+    resumePosition.value = (savedIndex ?? 0) + 1;
+    const choice = await requestPracticeResumeRestoreChoice();
+    if (disposed) return;
     if (choice === 'continue') {
       if (savedIndex !== null) currentIndex.value = savedIndex;
       enqueueResumedPendingAnswers();
@@ -1299,6 +793,9 @@ async function restoreSavedPracticeResume() {
       currentIndex.value = 0;
       await clearCurrentPracticeResume();
       quizSessionRecords.value = {};
+      reviewedShortAnswers.value = {};
+      practiceSessionId.value = createPracticeSessionId();
+      sessionSubmitted.value = false;
       shouldPersistAfterRestore = false;
       showToast('已清除上次进度');
     }
@@ -1314,11 +811,12 @@ async function restoreSavedPracticeResume() {
 }
 
 function persistCurrentPracticeResume() {
-  if (!practiceResumeReady) return;
-  if (!shouldSavePracticeResumeSnapshot(currentIndex.value, quizSessionRecords.value)) return;
+  if (!practiceResumeReady || !practiceResumeKey.value || showSummary.value || disposed) return;
+  if (!draftCount.value && !shouldSavePracticeResumeSnapshot(currentIndex.value, quizSessionRecords.value, reviewedShortAnswers.value)) return;
   const snapshot = savePracticeResume(practiceResumeKey.value, questions.value, currentIndex.value, quizSessionRecords.value, {
     practiceSessionId: ensurePracticeSessionId(),
     scope: practiceSessionScope(),
+    reviewedShortAnswers: reviewedShortAnswers.value,
     submitted: sessionSubmitted.value
   });
   if (snapshot) scheduleRemotePracticeResumeSync();
@@ -1326,6 +824,8 @@ function persistCurrentPracticeResume() {
 
 async function clearCurrentPracticeResume() {
   const key = practiceResumeKey.value;
+  drafts.value = {};
+  writeDrafts(key, practiceSessionId.value, drafts.value);
   remotePracticeResumeSaver.cancel();
   clearPracticeResume(key);
   try {
@@ -1373,7 +873,7 @@ function enqueueResumedPendingAnswers() {
       retryCount: 0,
       lastTriedAt: '',
       status: 'pending',
-      durationSeconds: 0
+      durationSeconds: record.durationSeconds || 0
     });
   });
 }
@@ -1401,7 +901,7 @@ function fillBlankDefinitions(question: any): FillBlankDefinition[] {
 
 function fillBlankLabel(blank: FillBlankDefinition | undefined, index: number) {
   const label = String(blank?.label || index + 1).trim();
-  return `第 ${label} 空`;
+  return /^\d+$/.test(label) ? `第 ${label} 空` : label;
 }
 
 function fillInputId(index: number) {
@@ -1440,35 +940,13 @@ function getOfficialAnswer(question: any): string[] {
   return normalizeAnswer(values);
 }
 
-function answerDisplay(question: any) {
-  const official = getOfficialAnswer(question);
-  if (question.type === 'fill') {
-    const blanks = fillBlankDefinitions(question);
-    if (blanks.length > 1) {
-      return official.map((item: string, index: number) => `${fillBlankLabel(blanks[index], index)}：${item}`).join('\n');
-    }
-    return official.join(' / ');
-  }
-  return official
-    .map((item: string) => {
-      const option = normalizeOptions(question.options || []).find((candidate) => {
-        if (question.type === 'judge') return judgeAnswerKey(candidate.key) === judgeAnswerKey(item) || judgeAnswerKey(candidate.keyLabel) === judgeAnswerKey(item);
-        return candidate.key === item || candidate.keyLabel === item;
-      });
-      if (option) return `${optionKeyDisplay(option, question.type)}. ${option.text || judgeOptionDisplay(item)}`;
-      if (question.type === 'judge') return `${judgeAnswerKey(item)}. ${judgeOptionDisplay(item)}`;
-      return item;
-    })
-    .join('，');
-}
-
 function answerKeySummary(question: any, values: string[]) {
   if (!question || !values.length) return '-';
   const normalizedValues = values.map((item) => String(item || '').trim()).filter(Boolean);
   if (!normalizedValues.length) return '-';
   if (question.type === 'fill') {
     const blanks = fillBlankDefinitions(question);
-    if (blanks.length > 1) {
+    if (blanks.length > 1 && blanks.length === values.length) {
       return blanks
         .map((blank: any, index: number) => `${fillBlankLabel(blank, index)}：${String(values[index] || '').trim() || '-'}`)
         .join('；');
@@ -1490,11 +968,16 @@ function answerKeySummary(question: any, values: string[]) {
     .join('、');
 }
 
-function officialAnswerSpeechParts(question: any, fallbackText: string, speechItems: SpeechItem[]): AnswerSpeechPart[] {
+function officialAnswerSpeechParts(question: any, official: string[]): AnswerSpeechPart[] {
+  let speechItems: SpeechItem[] = [];
   if (question?.type === 'fill') {
+    // The bank may have been edited since grading. Only read aloud a matching answer.
+    const current = fillOfficialAnswerValues(question);
+    if (current.length === official.length && current.every((value, i) => value === official[i])) {
+      speechItems = speechItemsForQuestion(question);
+    }
     const blanks = fillBlankDefinitions(question);
-    if (blanks.length > 1) {
-      const official = fillOfficialAnswerValues(question);
+    if (blanks.length > 1 && blanks.length === official.length) {
       return blanks.map((blank: FillBlankDefinition, index: number) => {
         const label = fillBlankLabel(blank, index);
         const matchedSpeech = speechItems.find((item) => item.key === blank.id || item.label === label)
@@ -1512,65 +995,56 @@ function officialAnswerSpeechParts(question: any, fallbackText: string, speechIt
   return [{
     key: 'answer',
     prefix: '',
-    value: fallbackText || '-',
+    value: answerKeySummary(question, official),
     speechItems
   }];
 }
 
 function restoreQuestionState() {
   const question = currentQuestion.value;
+  followFeedback = false;
   answerTip.value = '';
   explanationRevealed.value = false;
-  if (!question) {
-    answerSubmitLocks.clear();
-    selectedAnswers.value = [];
-    textAnswer.value = '';
-    fillAnswers.value = [];
-    submitted.value = false;
-    lastResult.value = null;
-    answer.value = [];
-    explanation.value = '';
-    return;
-  }
+  const record = question && quizSessionRecords.value[question.id];
+  if (!record && question) answerSubmitLocks.delete(String(question.id));
+  const values: string[] = record?.userAnswer ?? drafts.value[question?.id]?.values ?? [];
+  const textInput = question?.type === 'fill' || question?.type === 'short';
+  selectedAnswers.value = textInput ? [] : [...values];
+  textAnswer.value = textInput ? values[0] || '' : '';
+  fillAnswers.value = question?.type === 'fill' ? [...values] : [];
+  submitted.value = Boolean(record);
+  lastResult.value = record ? { correct: record.correct } : null;
+  answer.value = [...(record?.answer || [])];
+  explanation.value = record?.explanation || '';
+}
 
-  const record = quizSessionRecords.value[question.id];
-  if (!record) {
-    answerSubmitLocks.delete(String(question.id));
-    selectedAnswers.value = [];
-    textAnswer.value = '';
-    fillAnswers.value = [];
-    submitted.value = false;
-    lastResult.value = null;
-    answer.value = [];
-    explanation.value = '';
-    return;
-  }
+function updateDraft(values: string[]) {
+  const { id, type } = currentQuestion.value;
+  if (submitted.value || (type !== 'multiple' && type !== 'fill' && !needsReference.value)) return;
+  const firstDraft = !draftCount.value;
+  if (values.some(value => value.trim())) drafts.value[id] = { type, values: [...values] };
+  else delete drafts.value[id];
+  if (firstDraft && draftCount.value) persistCurrentPracticeResume();
+  writeDrafts(practiceResumeKey.value, ensurePracticeSessionId(), drafts.value);
+}
 
-  selectedAnswers.value = question.type === 'fill' ? [] : [...record.userAnswer];
-  textAnswer.value = question.type === 'fill' ? record.userAnswer[0] || '' : '';
-  fillAnswers.value = question.type === 'fill' ? [...record.userAnswer] : [];
-  submitted.value = true;
-  lastResult.value = { correct: record.correct };
-  answer.value = [...record.answer];
-  explanation.value = record.explanation;
+function updateFillDraft(event: Event) {
+  if ((event as InputEvent).isComposing) return;
+  answerTip.value = '';
+  updateDraft(fillUserAnswerValues(currentQuestion.value));
 }
 
 function confirmOption(key: string) {
   answerTip.value = '';
   if (!currentQuestion.value || submitted.value) return;
-
-  if (shouldSubmitChoiceImmediately(currentQuestion.value.type)) {
-    recordCurrentChoice(key);
-    return;
-  }
-
-  if (currentQuestion.value.type === 'multiple') {
+  if (isMultipleQuestion.value) {
     selectedAnswers.value = selectedAnswers.value.includes(key)
-      ? selectedAnswers.value.filter((item) => item !== key)
+      ? selectedAnswers.value.filter(item => item !== key)
       : [...selectedAnswers.value, key];
+    answerHaptics(preferences.value.answerHaptics, 'select');
+    updateDraft(selectedAnswers.value);
     return;
   }
-
   recordCurrentChoice(key);
 }
 
@@ -1586,29 +1060,27 @@ function handleFillEnter(index: number) {
   }
   const nextIndex = index + 1;
   if (nextIndex < currentFillBlanks.value.length) {
-    document.getElementById(fillInputId(nextIndex))?.focus();
+    document.getElementById(fillInputId(nextIndex))?.focus({ preventScroll: true });
     return;
   }
   void submitAnswer();
 }
 
 function handlePrimaryQuizAction() {
+  if (needsReference.value) {
+    answerHaptics(preferences.value.answerHaptics, 'select');
+    const id = currentQuestion.value.id;
+    reviewedShortAnswers.value = { ...reviewedShortAnswers.value, [id]: textAnswer.value };
+    clearDraft(id);
+    sessionSubmitted.value = false;
+    persistCurrentPracticeResume();
+    return;
+  }
   if (needsManualConfirm.value) {
     void submitAnswer();
     return;
   }
   nextQuestion();
-}
-
-function optionClass(key: string) {
-  const active = selectedAnswers.value.includes(key);
-  if (!submitted.value || !currentQuestion.value) return { selected: active };
-  const official = getOfficialAnswer(currentQuestion.value);
-  return {
-    selected: active,
-    correct: official.includes(key),
-    wrong: active && !official.includes(key)
-  };
 }
 
 function createClientAnswerId(questionId: string) {
@@ -1646,7 +1118,8 @@ function applyAnswerResult(
   userAnswer: string[],
   result: { correct: boolean; answer: string[]; explanation: string },
   clientAnswerId: string,
-  syncStatus: PracticeSessionRecord['syncStatus']
+  syncStatus: PracticeSessionRecord['syncStatus'],
+  durationSeconds: number
 ) {
   const normalizedAnswer = result.answer.map((item) => String(item));
   const explanationText = result.explanation || question.explanation || '';
@@ -1655,6 +1128,7 @@ function applyAnswerResult(
     userAnswer: userAnswer.map((item) => String(item)),
     answer: normalizedAnswer,
     explanation: explanationText,
+    durationSeconds,
     clientAnswerId,
     syncStatus
   };
@@ -1696,6 +1170,7 @@ function handlePendingAnswerOnline() {
 }
 
 function clearCorrectAnswerAutoAdvanceTimer() {
+  advancePending.value = false;
   if (!correctAnswerAutoAdvanceTimer) return;
   clearTimeout(correctAnswerAutoAdvanceTimer);
   correctAnswerAutoAdvanceTimer = null;
@@ -1712,14 +1187,16 @@ function scheduleCorrectAnswerAutoAdvance(question: any) {
 
   const expectedQuestionId = String(question.id);
   const expectedIndex = currentIndex.value;
+  advancePending.value = true;
   correctAnswerAutoAdvanceTimer = setTimeout(() => {
+    advancePending.value = false;
     correctAnswerAutoAdvanceTimer = null;
     if (!autoAdvanceOnCorrectFeature.value) return;
     if (currentIndex.value !== expectedIndex) return;
     if (String(currentQuestion.value?.id || '') !== expectedQuestionId) return;
     if (!submitted.value || !lastResult.value?.correct) return;
     nextQuestion();
-  }, CORRECT_ANSWER_AUTO_ADVANCE_MS);
+  }, advanceDelay.value * 1000);
 }
 
 function pendingAnswerErrorStatus(error: unknown) {
@@ -1737,7 +1214,10 @@ function markPracticeRecordSyncStatus(record: PendingAnswerRecord, syncStatus: P
   setPracticeRecord(record.questionId, { ...practiceRecord, syncStatus });
 }
 
-function applySyncedPendingAnswer(record: PendingAnswerRecord, data: { correct: boolean; answer: string[]; explanation: string }) {
+function applySyncedPendingAnswer(record: PendingAnswerRecord, data: PendingAnswerSyncResult) {
+  // A delayed response from a previous run must not answer the same question in a new run.
+  if (quizSessionRecords.value[record.questionId]?.clientAnswerId !== record.clientAnswerId) return;
+  if (data.queued) processingResults.value = true;
   const question = questions.value.find((item) => String(item.id) === String(record.questionId));
   if (!question) {
     markPracticeRecordSyncStatus(record, 'synced');
@@ -1745,9 +1225,9 @@ function applySyncedPendingAnswer(record: PendingAnswerRecord, data: { correct: 
   }
   applyAnswerResult(question, record.selectedAnswer, {
     correct: data.correct,
-    answer: data.answer.length ? data.answer : record.answer || [],
+    answer: data.answer?.length ? data.answer : record.answer || [],
     explanation: data.explanation || record.explanation || question.explanation || ''
-  }, record.clientAnswerId, 'synced');
+  }, record.clientAnswerId, 'synced', record.durationSeconds || 0);
 }
 
 function enqueueCurrentAnswer(
@@ -1817,6 +1297,20 @@ function pendingAnswerFallbackResult(record: PendingAnswerRecord): PendingAnswer
   };
 }
 
+function removeConvertedQuestions(records: PendingAnswerRecord[]) {
+  const changed = new Set(records.filter(record =>
+    quizSessionRecords.value[record.questionId]?.clientAnswerId === record.clientAnswerId
+  ).map(record => record.questionId));
+  if (!changed.size) return;
+  const previous = currentQuestion.value;
+  for (const id of changed) delete quizSessionRecords.value[id];
+  questions.value = questions.value.filter(question => !changed.has(question.id));
+  const index = questions.value.indexOf(previous);
+  currentIndex.value = index >= 0 ? index : Math.max(0, Math.min(currentIndex.value, questions.value.length - 1));
+  persistCurrentPracticeResume();
+  showToast('部分题目已改为免判分题型，本轮已跳过。');
+}
+
 async function syncPendingAnswerBatch(
   userKey: string,
   records: PendingAnswerRecord[],
@@ -1834,6 +1328,7 @@ async function syncPendingAnswerBatch(
       ...options,
       scopeType: 'practice',
       scopeId: practiceSessionScope(),
+      onUngraded: removeConvertedQuestions,
       onAccepted: (acceptedRecords, data) => {
         const resultByClientAnswerId = new Map((data.results || []).map((item) => [item.clientAnswerId || '', item]));
         acceptedRecords.forEach((record) => {
@@ -1923,11 +1418,6 @@ function submitCurrentPracticeSessionKeepalive() {
   });
 }
 
-function hasUnsubmittedCurrentPracticeSession() {
-  if (sessionSubmitted.value) return false;
-  return currentPracticeSessionPendingRecords().length > 0;
-}
-
 function createClientSubmissionId() {
   return createPendingAnswerClientSubmissionId(ensurePracticeSessionId());
 }
@@ -1935,7 +1425,7 @@ function createClientSubmissionId() {
 async function submitCurrentPracticeSession() {
   const userKey = pendingAnswerUserKey.value;
   if (!userKey) {
-    showToast({ type: 'fail', message: '请先登录后再提交' });
+    exitError.value = '请先登录后再提交';
     return false;
   }
   if (sessionSubmitting.value) return false;
@@ -1954,24 +1444,29 @@ async function submitCurrentPracticeSession() {
       clientSubmissionId: createClientSubmissionId()
     });
     if (status !== 'synced') {
-      showToast({ type: 'fail', message: '提交失败，答案已暂存在本机，请稍后重试' });
+      exitError.value = '提交失败，答案已暂存在本机，请稍后重试';
       return false;
     }
     sessionSubmitted.value = true;
     persistCurrentPracticeResume();
-    showToast({ type: 'success', message: '答案已提交' });
     return true;
   } catch {
-    showToast({ type: 'fail', message: '提交失败，答案已暂存在本机，请稍后重试' });
+    exitError.value = '提交失败，答案已暂存在本机，请稍后重试';
     return false;
   } finally {
     sessionSubmitting.value = false;
   }
 }
 
+function clearDraft(questionId: string) {
+  if (!drafts.value[questionId]) return;
+  delete drafts.value[questionId];
+  writeDrafts(practiceResumeKey.value, practiceSessionId.value, drafts.value);
+}
+
 function submitAnswer() {
   const question = currentQuestion.value;
-  if (!question || submitted.value) return;
+  if (!question || submitted.value || isShortQuestion.value) return;
   const userAnswer = (question.type === 'fill' ? fillUserAnswerValues(question) : selectedAnswers.value).map((item) => String(item));
   const answeredValues = userAnswer.map((item) => String(item).trim());
   if (!answeredValues.some(Boolean) || (question.type === 'fill' && !answeredValues.every(Boolean))) {
@@ -1989,41 +1484,42 @@ function submitAnswer() {
   const correct = question.type === 'fill'
     ? isFillAnswerCorrect(userAnswer, answerForCheck)
     : isAnswerCorrect(userAnswer, officialAnswer);
+  answerHaptics(preferences.value.answerHaptics, correct ? 'correct' : 'wrong');
+  clearDraft(questionId);
+  sessionSubmitted.value = false;
   applyAnswerResult(question, userAnswer, {
     correct,
     answer: officialAnswer,
     explanation: question.explanation || ''
-  }, clientAnswerId, 'pending');
+  }, clientAnswerId, 'pending', durationSeconds);
 
   enqueueCurrentAnswer(question, userAnswer, clientAnswerId, correct, durationSeconds, officialAnswer, question.explanation || '');
-  sessionSubmitted.value = false;
+  followFeedback = isCompactPracticeViewport.value;
+  void bringFeedbackIntoView();
   if (correct && autoAdvanceOnCorrectFeature.value) scheduleCorrectAnswerAutoAdvance(question);
   else clearCorrectAnswerAutoAdvanceTimer();
 }
 
-function hasDismissedAutoAdvanceHint() {
-  if (typeof window === 'undefined') return true;
-  try {
-    return window.localStorage.getItem(AUTO_ADVANCE_HINT_DISMISSED_KEY) === '1';
-  } catch {
-    return true;
+async function bringFeedbackIntoView() {
+  await nextTick();
+  const main = quizMainRef.value;
+  const feedback = feedbackRef.value;
+  if (!followFeedback || !main || !feedback || !isCompactPracticeViewport.value) return;
+  if (!showAnswerDetail.value || !explanation.value || feedback.querySelector('.qx-explanation-text')) {
+    followFeedback = false;
   }
+  const viewport = main.getBoundingClientRect();
+  const rect = feedback.getBoundingClientRect();
+  if (rect.bottom <= viewport.bottom) return;
+  main.scrollBy({ top: Math.min(rect.top - viewport.top - 12, rect.bottom - viewport.bottom + 16),
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
-function maybeShowAutoAdvanceHint() {
-  if (!questions.value.length) return;
-  if (hasDismissedAutoAdvanceHint()) return;
-  dontShowAutoAdvanceHint.value = false;
-  showAutoAdvanceHintDialog.value = true;
-}
-
-function confirmAutoAdvanceHint() {
-  if (!dontShowAutoAdvanceHint.value || typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(AUTO_ADVANCE_HINT_DISMISSED_KEY, '1');
-  } catch {
-    // localStorage may be unavailable; the hint can safely reappear next time.
-  }
+function revealExplanation() {
+  clearCorrectAnswerAutoAdvanceTimer();
+  followFeedback = isCompactPracticeViewport.value;
+  explanationRevealed.value = true;
+  void bringFeedbackIntoView();
 }
 
 function setFavoriteSubmitting(questionId: string, submitting: boolean) {
@@ -2076,44 +1572,10 @@ function jumpToQuestion(index: number) {
   quizOverviewOpen.value = false;
 }
 
-function setScrollTop(element: Element | null | undefined) {
-  if (!(element instanceof HTMLElement)) return;
-  element.scrollTop = 0;
-  element.scrollLeft = 0;
-}
-
 function resetQuestionScrollPosition() {
-  const reset = () => {
-    const main = quizMainRef.value;
-    setScrollTop(main);
-    setScrollTop(main?.closest('.qx-quiz-content'));
-    setScrollTop(document.scrollingElement);
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  };
-
-  reset();
   void nextTick(() => {
-    reset();
-    if (questionScrollResetFrame !== undefined) window.cancelAnimationFrame(questionScrollResetFrame);
-    questionScrollResetFrame = window.requestAnimationFrame(() => {
-      questionScrollResetFrame = undefined;
-      reset();
-    });
+    quizMainRef.value?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   });
-}
-
-async function scrollCurrentOverviewQuestionIntoView() {
-  await nextTick();
-  const container = quizOverviewRef.value;
-  const activeButton = container?.querySelector<HTMLElement>('.qx-overview-index-btn.active');
-  if (!container || !activeButton) return;
-
-  const containerRect = container.getBoundingClientRect();
-  const activeRect = activeButton.getBoundingClientRect();
-  const offset = activeRect.top - containerRect.top - ((container.clientHeight - activeRect.height) / 2);
-  container.scrollTop = Math.max(0, container.scrollTop + offset);
 }
 
 function handleTouchStart(event: TouchEvent) {
@@ -2140,50 +1602,125 @@ function handleTouchEnd(event: TouchEvent) {
 
 function isHorizontalScrollGestureTarget(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
+  if (target.closest('input, textarea, img, table')) return true;
   const scrollTarget = target.closest('.qx-code-pre, .qx-code-card pre, .qx-math-block');
   if (!(scrollTarget instanceof HTMLElement)) return false;
   return scrollTarget.scrollWidth > scrollTarget.clientWidth + 1;
 }
 
+function openOverview() {
+  clearCorrectAnswerAutoAdvanceTimer();
+  quizOverviewOpen.value = true;
+}
+
+function returnToLibrary() {
+  const subjectId = bank.value?.subjectId;
+  void router.push(practiceReturnRoute.value || { name: 'library', query: subjectId ? { subjectId } : {} });
+}
+
 async function finishQuiz() {
   clearCorrectAnswerAutoAdvanceTimer();
-  if (sessionSubmitting.value) return;
-  const hasUnansweredQuestions = unansweredQuestionCount.value > 0;
-  if (hasUnansweredQuestions) {
-    try {
-      await showConfirmDialog({
-        title: '确认提交练习？',
-        message: `还有 ${unansweredQuestionCount.value} 道题未作答，确认提交并结束练习吗？`,
-        confirmButtonText: '确认提交',
-        cancelButtonText: '继续答题'
-      });
-    } catch {
-      return;
+  if (!stats.value.total) {
+    loading.value = true;
+    practiceResumeReady = false;
+    await clearCurrentPracticeResume();
+    returnToLibrary();
+    return;
+  }
+  pauseQuestionTimer();
+  exitIntent.value = 'finish';
+}
+
+function dismissExit() {
+  if (sessionSubmitting.value || finishing.value) return;
+  exitIntent.value = null;
+  exitError.value = '';
+  resolveLeave?.(false);
+  resolveLeave = null;
+  resumeQuestionTimer();
+}
+
+function locateUnanswered() {
+  dismissExit();
+  const first = stats.value.unanswered[0];
+  if (first !== undefined) jumpToQuestion(first);
+}
+
+async function saveAndLeave() {
+  if (finishing.value) return;
+  finishing.value = true;
+  persistCurrentPracticeResume();
+  const key = practiceResumeKey.value;
+  const stored = readPracticeResume(key);
+  if (stored?.practiceSessionId !== practiceSessionId.value || stored?.currentIndex !== currentIndex.value
+    || Object.keys(stored.sessionRecords || {}).length + Object.keys(stored.reviewedShortAnswers || {}).length !== stats.value.answered
+    || !writeDrafts(key, practiceSessionId.value, drafts.value)) {
+    exitError.value = '本机暂存失败，请检查浏览器存储空间或提交答案。';
+    finishing.value = false;
+    return;
+  }
+  await flushRemotePracticeResumeSync();
+  exitIntent.value = null;
+  finishing.value = false;
+  bypassExit = true;
+  if (resolveLeave) {
+    resolveLeave(true);
+    resolveLeave = null;
+  } else returnToLibrary();
+}
+
+async function completePractice() {
+  if (finishing.value || sessionSubmitting.value) return;
+  finishing.value = true;
+  exitError.value = '';
+  try {
+    if (perfectChapter.value && !resolveLeave) chapterSound = prepareChapterSound();
+    if (!await submitCurrentPracticeSession()) return;
+    if (shouldClearPracticeResumeOnExit(questions.value.length, stats.value.unanswered.length)) {
+      await clearCurrentPracticeResume();
+    } else {
+      await flushRemotePracticeResumeSync();
     }
+    exitIntent.value = null;
+    if (resolveLeave) {
+      resolveLeave(true);
+      resolveLeave = null;
+    } else {
+      showSummary.value = true;
+      if (perfectChapter.value && !disposed) answerHaptics(preferences.value.answerHaptics, 'perfect');
+    }
+  } finally {
+    if (!showSummary.value || !perfectChapter.value) chapterSound?.stop();
+    finishing.value = false;
   }
-
-  const submittedOk = await submitCurrentPracticeSession();
-  if (!submittedOk) return;
-
-  const shouldClearResume = shouldClearPracticeResumeOnExit(questions.value.length, unansweredQuestionCount.value);
-  if (shouldClearResume) await clearCurrentPracticeResume();
-  else await flushRemotePracticeResumeSync();
-
-  const returnRoute = practiceReturnRoute.value;
-  if (returnRoute) {
-    router.push(returnRoute);
-    return;
-  }
-  if (bank.value?.subjectId) {
-    router.push({ name: 'library', query: { subjectId: bank.value.subjectId } });
-    return;
-  }
-  router.push('/');
 }
 
-function toggleQuizOverview() {
-  if (!showQuestionOverviewFeature.value) return;
-  quizOverviewOpen.value = !quizOverviewOpen.value;
-  if (quizOverviewOpen.value) void scrollCurrentOverviewQuestionIntoView();
+function resumeUnanswered(index: number) {
+  if (!stats.value.unanswered.includes(index)) return;
+  showSummary.value = false;
+  sessionSubmitted.value = false;
+  jumpToQuestion(index);
+  resumeQuestionTimer();
 }
+
+function retryMistakes() {
+  const mistakes = stats.value.mistakes.map(index => questions.value[index]);
+  if (!mistakes.length) return;
+  // Keep the original bank's unfinished session intact during a targeted retry.
+  retrying.value = true;
+  practiceSessionId.value = createPracticeSessionId();
+  quizSessionRecords.value = {};
+  reviewedShortAnswers.value = {};
+  drafts.value = {};
+  processingResults.value = false;
+  sessionSubmitted.value = false;
+  answerSubmitLocks.clear();
+  elapsedBeforeSwitch.clear();
+  currentIndex.value = 0;
+  questions.value = mistakes;
+  showSummary.value = false;
+  restoreQuestionState();
+  resetQuestionTimer();
+}
+
 </script>

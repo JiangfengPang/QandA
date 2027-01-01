@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../db/prisma.js';
+import { UNGRADED_QUESTION_TYPES } from '../utils/answerNormalization.js';
 
 type AnswerSummaryInput = {
   questionId: string;
@@ -47,6 +48,12 @@ export function effectiveQuestionCount(questions: EffectiveQuestionInput[]) {
   return new Set(questions.map((question) => effectiveQuestionKey(question))).size;
 }
 
+// Study materials remain accessible in the catalog, but only graded questions
+// can contribute to answer counts or the completion denominator.
+export function gradedQuestionCount(questions: EffectiveQuestionInput[]) {
+  return effectiveQuestionCount(questions.filter(question => !UNGRADED_QUESTION_TYPES.includes(question.type || '')));
+}
+
 export function effectiveQuestionCountsByBank(questions: EffectiveQuestionInput[]) {
   const keysByBank = new Map<string, Set<string>>();
   for (const question of questions) {
@@ -80,17 +87,18 @@ export function summarizeEffectiveAnswers(
 ) {
   if (!questions.length) return { ...summarizeLatestAnswers([]), wrongQuestionCount: 0 };
 
-  const latest = summarizeLatestAnswers(answerRecords).latest;
   const groups = new Map<string, string[]>();
   const questionToGroupKey = new Map<string, string>();
 
   for (const question of questions) {
+    if (UNGRADED_QUESTION_TYPES.includes(question.type || '')) continue;
     const key = effectiveQuestionKey(question);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(question.id);
     questionToGroupKey.set(question.id, key);
   }
 
+  const latest = summarizeLatestAnswers(answerRecords.filter(record => questionToGroupKey.has(record.questionId))).latest;
   let answerCount = 0;
   let correctCount = 0;
 
@@ -183,6 +191,7 @@ export async function getBanksProgress(userId: string, bankIds: string[]) {
         JOIN Bank b ON b.id = q.bankId
         JOIN Subject s ON s.id = b.subjectId
         WHERE a.userId = ${userId} AND q.bankId IN (${Prisma.join(uniqueBankIds)})
+          AND q.type NOT IN (${Prisma.join(UNGRADED_QUESTION_TYPES)})
           AND q.isActive = true AND b.isActive = true AND s.isActive = true
       ) latest WHERE answerRank = 1
     `),
@@ -191,6 +200,7 @@ export async function getBanksProgress(userId: string, bankIds: string[]) {
         userId,
         question: {
           bankId: { in: uniqueBankIds },
+          type: { notIn: UNGRADED_QUESTION_TYPES },
           isActive: true,
           bank: { isActive: true, subject: { isActive: true } }
         }

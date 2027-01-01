@@ -109,8 +109,6 @@ function versionManifestPlugin() {
 function vendorChunk(id: string) {
   if (!id.includes('/node_modules/')) return undefined;
 
-  if (id.includes('/node_modules/zrender/')) return 'zrender';
-  if (id.includes('/node_modules/echarts/')) return 'echarts';
   if (/(markdown-it|highlight\.js|katex|dompurify)/.test(id)) return 'markdown';
   if (id.includes('/node_modules/vant/')) return 'vant';
 

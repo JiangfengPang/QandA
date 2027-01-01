@@ -24,6 +24,9 @@ model User {
   autoShowExplanation  Boolean         @default(true)
   autoAddWrong         Boolean         @default(true)
   autoAdvanceOnCorrect Boolean         @default(true)
+  aiTutorEnabled       Boolean         @default(false)
+  answerHaptics        Boolean         @default(true)
+  autoAdvanceSeconds   Float           @default(2)
   questionFontSize     String          @default("standard") @db.VarChar(20)
   showQuestionOverview Boolean         @default(true)
   speechVoiceKey       String          @default("") @db.VarChar(220)
@@ -34,6 +37,7 @@ model User {
   lastActiveAt         DateTime?
   createdAt            DateTime        @default(now())
   updatedAt            DateTime        @updatedAt
+  tutorTurns       TutorTurn[]
   answers              UserAnswer[]
   dailyActivityStats   UserDailyActivityStat[]
   answerQueueItems     PracticeAnswerQueueItem[]
@@ -103,6 +107,7 @@ model Question {
   updatedAt   DateTime         @updatedAt
   bank             Bank                      @relation(fields: [bankId], references: [id], onDelete: Cascade)
   options          QuestionOption[]
+  tutorTurns       TutorTurn[]
   answers          UserAnswer[]
   answerQueueItems PracticeAnswerQueueItem[]
   favorites        UserFavorite[]
@@ -389,4 +394,20 @@ model AdminOperationLog {
   @@index([adminId, createdAt])
   @@index([action, createdAt])
   @@index([createdAt])
+}
+
+model TutorTurn {
+  id         Int      @id @default(autoincrement())
+  userId     String
+  questionId String
+  mode       String   @db.VarChar(16)
+  ask        String   @db.Text
+  reply      String   @db.MediumText
+  stopped    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, questionId, id])
+  @@index([questionId])
 }

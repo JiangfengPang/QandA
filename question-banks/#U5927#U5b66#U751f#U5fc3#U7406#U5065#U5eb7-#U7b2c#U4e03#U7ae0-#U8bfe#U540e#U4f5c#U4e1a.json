@@ -16,7 +16,6 @@
     {
       "id": "psych-ch7-hw-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "人类积极品质"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "积极情绪"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "消极心理障碍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "积极人际关系"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "psych-ch7-hw-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "福流"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "韧性"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "焦虑"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "感恩"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "psych-ch7-hw-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "记录日常琐事"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "强化感恩思维，提升积极体验敏感度"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "完成课堂任务"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "锻炼写作能力"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "psych-ch7-hw-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "诱发事件(A)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "个人信念(B)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "情绪反应强度"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "他人评价"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "psych-ch7-hw-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "绝对化要求"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "过分概括化"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "合理预期"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "糟糕至极"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "psych-ch7-hw-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "清空所有思绪"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "锚定当下"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "接纳自我"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "滋养心灵"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "psych-ch7-hw-007",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "遗传倾向"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "完美主义"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "低自尊"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "以瘦为美"
         }
       ],
@@ -285,7 +250,6 @@
     {
       "id": "psych-ch7-hw-008",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -296,27 +260,22 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "增强心血管健康"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "控制体重和预防肥胖"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "增强骨骼和肌肉健康"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "改善心理健康"
         },
         {
           "key": "E",
-          "keyLabel": "E",
           "text": "提升免疫功能"
         }
       ],
@@ -331,7 +290,6 @@
     {
       "id": "psych-ch7-hw-009",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -342,22 +300,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "早早上床"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "创造良好的睡眠环境"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "睡前刷手机"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "控制午睡时间和频率"
         }
       ],
@@ -370,7 +324,6 @@
     {
       "id": "psych-ch7-hw-010",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -381,22 +334,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "心情不好"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "保护自己在他人心目中美好印象"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "对时间的感知不客观"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "童年期有个严格的家长"
         }
       ],
@@ -411,7 +360,6 @@
     {
       "id": "psych-ch7-hw-011",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第七章-课后作业",
@@ -422,22 +370,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "不可遏制的渴望"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "耐受性增强"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "矛盾与自责心理"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "网络游戏戒断的反复性，生理上的症状"
         }
       ],
@@ -460,18 +404,6 @@
       ],
       "score": 4,
       "question": "积极心理学是一门研究人类积极品质、积极情绪、积极人际关系及幸福密码的学科。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -488,18 +420,6 @@
       ],
       "score": 4,
       "question": "积极心理学核心概念的科学内涵是可测量、可培养、可应用。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -516,18 +436,6 @@
       ],
       "score": 4,
       "question": "“三件好事”练习仅需要写下当天发生的三件积极事件，无需思考事件发生的原因。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -544,18 +452,6 @@
       ],
       "score": 4,
       "question": "加德纳多元智能理论的核心观点是“智能有优劣、少数人有优势”。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -572,18 +468,6 @@
       ],
       "score": 4,
       "question": "情绪ABC理论中，A指诱发事件，B指信念，C指情绪结果。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -600,18 +484,6 @@
       ],
       "score": 4,
       "question": "注意力模式重塑的核心是从“关注缺陷”转向“发现美好”。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -628,18 +500,6 @@
       ],
       "score": 4,
       "question": "积极心理冥想的核心是清空所有思绪，让大脑处于空白状态。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -656,18 +516,6 @@
       ],
       "score": 4,
       "question": "积极心理冥想可辅助识别自身优势、调节负面信念与情绪。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -684,18 +532,6 @@
       ],
       "score": 4,
       "question": "注意力模式的积极重塑，能帮助我们减少内耗，提升幸福感和心理韧性。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -712,18 +548,6 @@
       ],
       "score": 4,
       "question": "不健康的生活方式导致的癌症发病和死亡大幅度增加是目前最主要的可干预危险因素，也是当前癌症防控的切入点。 ( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -740,18 +564,6 @@
       ],
       "score": 4,
       "question": "不健康的生活方式如缺乏运动、吸烟、大量饮酒、非健康饮食和社交隔离等与癌症的发病、发展关系不大。 ( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -768,18 +580,6 @@
       ],
       "score": 4,
       "question": "不健康生活方式不仅会增加抑郁症状，且不健康生活方式种类越多，抑郁症状发生风险越高。 ( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -796,18 +596,6 @@
       ],
       "score": 4,
       "question": "压力对健康生活方式的影响全是负面的。 ( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -824,18 +612,6 @@
       ],
       "score": 4,
       "question": "进食障碍患者只是节食而已，不会影响患者的心理健康，也不会对其生理健康造成严重的负面影响，更不会死亡。 ( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],

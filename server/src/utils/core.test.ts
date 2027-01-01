@@ -14,14 +14,14 @@ import {
   buildActivityStatsFromDailyUserAggregates,
   buildDailyActivityTrend
 } from '../services/adminAnalyticsService.js';
-import { assertStandardObjectiveQuestionImport, assertStandardReadingQuestionImport } from '../services/importService.js';
+import { validateBankFile } from '../skills/qanda-import/scripts/format.js';
 import { countPendingSessionAnswersFromQueuePayloads } from '../services/practiceStatsService.js';
 import {
   isPresenceSessionOnline,
   normalizePresenceSessionId,
   PRESENCE_ONLINE_WINDOW_MS
 } from '../services/presenceService.js';
-import { effectiveQuestionCount, summarizeBankProgress, summarizeEffectiveAnswers, summarizeLatestAnswers } from '../services/progressService.js';
+import { effectiveQuestionCount, gradedQuestionCount, summarizeBankProgress, summarizeEffectiveAnswers, summarizeLatestAnswers } from '../services/progressService.js';
 import { formatQuestion } from '../services/questionService.js';
 import {
   assertPracticeSelectedAnswerAllowed,
@@ -309,6 +309,25 @@ test('bank progress aggregation keeps only the latest answer per question', () =
   assert.equal(result.get('bank-b')?.answerCount, 0);
 });
 
+test('reference-only questions stay in the catalog but never inflate graded progress or wrong counts', () => {
+  const questions = [
+    { id: 's1', bankId: 'b', type: 'short' },
+    { id: 'p1', bankId: 'b', type: 'python' },
+    { id: 'r1', bankId: 'b', type: 'reading', rawJson: { passageId: 'p' } },
+    { id: 'r2', bankId: 'b', type: 'reading', rawJson: { passageId: 'p' } }
+  ];
+  const records = questions.map(({ id, type }) => ({ questionId: id, isCorrect: type === 'reading', createdAt: new Date() }));
+  const summary = summarizeEffectiveAnswers(questions, records, records.slice(0, 2));
+  assert.equal(effectiveQuestionCount(questions), 3);
+  assert.equal(gradedQuestionCount(questions), 1);
+  assert.equal(gradedQuestionCount(questions.slice(0, 2)), 0);
+  assert.equal(summary.answerCount, 1);
+  assert.equal(summary.correctCount, 1);
+  assert.equal(summary.accuracy, 100);
+  assert.equal(summary.wrongQuestionCount, 0);
+  assert.deepEqual([...summary.latest.keys()], ['r1', 'r2']);
+});
+
 test('reading passage counts as one effective question group', () => {
   const answeredAt = new Date('2026-06-01T09:00:00.000Z');
   const questions = [
@@ -360,6 +379,10 @@ test('practice review summary counts pending session queue answers', () => {
   assert.doesNotMatch(loadSummaryBlock, /queueStatuses/);
 });
 
+function validateQuestion(question: unknown) {
+  return validateBankFile({ questions: [question] }, { subjectId: 's', bankId: 'b' });
+}
+
 test('reading JSON import accepts only the standard field names', () => {
   const standardReadingQuestion = {
     id: 'passage-one-q1',
@@ -374,17 +397,17 @@ test('reading JSON import accepts only the standard field names', () => {
       { key: 'C', text: 'They may not adapt.' },
       { key: 'D', text: 'They may cease to exist because life is too good.' }
     ],
-    answer: 'D',
+    answer: ['D'],
     explanation: 'The opening sentence says this directly.'
   };
 
-  assert.doesNotThrow(() => assertStandardReadingQuestionImport(standardReadingQuestion));
+  assert.doesNotThrow(() => validateQuestion(standardReadingQuestion));
   assert.throws(
-    () => assertStandardReadingQuestionImport({ ...standardReadingQuestion, passage: standardReadingQuestion.readingPassage }),
-    /不要使用 passage，请使用 readingPassage/
+    () => validateQuestion({ ...standardReadingQuestion, passage: standardReadingQuestion.readingPassage }),
+    /不支持字段 passage/
   );
   assert.throws(
-    () => assertStandardReadingQuestionImport({
+    () => validateQuestion({
       ...standardReadingQuestion,
       options: [
         { label: 'A', content: 'Old option shape.' },
@@ -410,47 +433,43 @@ test('objective JSON import requires canonical answer arrays and option fields',
     explanation: 'A, C and D are correct.'
   };
 
-  assert.doesNotThrow(() => assertStandardObjectiveQuestionImport(standardMultipleQuestion));
+  assert.doesNotThrow(() => validateQuestion(standardMultipleQuestion));
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({ ...standardMultipleQuestion, answer: 'ACD' }),
+    () => validateQuestion({ ...standardMultipleQuestion, answer: 'ACD' }),
     /必须使用 answer 数组/
   );
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({ ...standardMultipleQuestion, answer: ['ACD'] }),
+    () => validateQuestion({ ...standardMultipleQuestion, answer: ['ACD'] }),
     /每个答案项必须是一个独立选项标识/
   );
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({ ...standardMultipleQuestion, answer: ['C', 'A', 'D'] }),
+    () => validateQuestion({ ...standardMultipleQuestion, answer: ['C', 'A', 'D'] }),
     /必须按选项顺序填写/
   );
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({
+    () => validateQuestion({
       ...standardMultipleQuestion,
       choices: standardMultipleQuestion.options,
       options: undefined
     }),
-    /不要使用 choices，请使用 options/
+    /不支持字段 choices/
   );
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({
+    () => validateQuestion({
       ...standardMultipleQuestion,
       options: standardMultipleQuestion.options.map((option) => ({ label: option.key, content: option.text }))
     }),
     /必须使用 \{ "key": "A", "text": "\.\.\." \}/
   );
   assert.throws(
-    () => assertStandardObjectiveQuestionImport({ ...standardMultipleQuestion, type: 'single', answer: ['A', 'C'] }),
+    () => validateQuestion({ ...standardMultipleQuestion, type: 'single', answer: ['A', 'C'] }),
     /单选题只能设置一个正确答案/
   );
 
-  assert.doesNotThrow(() => assertStandardObjectiveQuestionImport({
+  assert.doesNotThrow(() => validateQuestion({
     id: 'objective-judge',
     type: 'judge',
     question: 'This statement is true.',
-    options: [
-      { key: 'A', text: '正确' },
-      { key: 'B', text: '错误' }
-    ],
     answer: ['A']
   }));
 });
@@ -1037,7 +1056,7 @@ test('presence heartbeat architecture is wired through schema, API and user clie
   assert.match(userPresence, /window\.setTimeout/);
   assert.match(userPresence, /sendHeartbeat\('visible'\)/);
   assert.match(userPresence, /window\.addEventListener\('pagehide', handlePageHide\)/);
-  assert.match(userApp, /startPresenceHeartbeat\(\)/);
+  assert.match(userApp, /startPresenceHeartbeat\(enabled => .*aiTutorEnabled = enabled/);
   assert.match(authStore, /stopPresenceHeartbeat\(\{ notify: true \}\)/);
 });
 

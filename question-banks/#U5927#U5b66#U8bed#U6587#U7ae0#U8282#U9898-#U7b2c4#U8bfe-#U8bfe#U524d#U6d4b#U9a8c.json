@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-4-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-我的四个假想敌-课前测试题",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "运用了科技术语"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "运用了军事术语"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "运用了经济术语"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "运用了政治术语"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-4-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-我的四个假想敌-课前测试题",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "huán cì"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "huài sì"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "huán sì"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "huài cì"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-4-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-我的四个假想敌-课前测试题",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "女儿的妈妈"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "女儿"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "敌人"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "女儿的男朋友"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-4-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-我的四个假想敌-课前测试题",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "爱情"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "小说"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "散文"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "亲情"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-4-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-我的四个假想敌-课前测试题",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "叶圣陶"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "余光中"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "沈从文"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "张中行"
         }
       ],

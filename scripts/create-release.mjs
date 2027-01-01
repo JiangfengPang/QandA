@@ -57,6 +57,7 @@ const serverPackageJsonPath = path.join(bundleRoot, 'server', 'package.json');
 const serverPackageJson = JSON.parse(await readFile(serverPackageJsonPath, 'utf8'));
 serverPackageJson.scripts = {
   start: 'node scripts/run-with-env.mjs --mode production node dist/server.js',
+  'mail:check': serverPackageJson.scripts['mail:check'],
   'prisma:generate': 'node scripts/run-with-env.mjs --mode production prisma generate',
   'prisma:migrate:deploy': 'node scripts/run-with-env.mjs --mode production prisma migrate deploy',
   seed: 'node scripts/run-with-env.mjs --mode production node dist/scripts/seedAdmin.js',
@@ -68,6 +69,7 @@ const packageJsonPath = path.join(bundleRoot, 'package.json');
 const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf8'));
 packageJson.scripts = {
   start: 'npm run start --workspace server',
+  'mail:check': packageJson.scripts['mail:check'],
   'db:generate': 'npm run prisma:generate --workspace server',
   'db:migrate': 'npm run prisma:migrate:deploy --workspace server',
   'admin:sync': 'npm run seed --workspace server',

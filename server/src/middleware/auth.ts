@@ -48,7 +48,7 @@ export async function authRequired(req: Request, res: Response, next: NextFuncti
 
     const user = await prisma.user.findUnique({
       where: { id: payload.userId },
-      select: { id: true, role: true, username: true, isActive: true, sessionVersion: true, lastActiveAt: true }
+      select: { id: true, role: true, username: true, isActive: true, sessionVersion: true, aiTutorEnabled: true, lastActiveAt: true }
     });
     if (!user || !user.isActive) return fail(res, '账号不存在或已停用', 401);
     if ((payload.sessionVersion ?? 0) !== user.sessionVersion) {
@@ -56,7 +56,7 @@ export async function authRequired(req: Request, res: Response, next: NextFuncti
     }
     await assertUserAccessAllowed({ role: user.role, tokenIssuedAt: payload.iat });
 
-    req.auth = { userId: user.id, username: user.username, role: user.role, csrfToken: payload.csrfToken };
+    req.auth = { aiTutorEnabled: user.aiTutorEnabled, userId: user.id, username: user.username, role: user.role, csrfToken: payload.csrfToken };
     if (
       user.role === UserRole.STUDENT
       && (!user.lastActiveAt || Date.now() - user.lastActiveAt.getTime() >= 60_000)

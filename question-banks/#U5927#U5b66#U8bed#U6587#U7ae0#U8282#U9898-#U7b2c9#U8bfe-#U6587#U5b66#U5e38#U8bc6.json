@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "司马迁，西汉史学家、文学家。《史记》是我国第一部编年体通史。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《史记》记载了上自传说中的黄帝时代，下至汉武帝共3000多年的历史，一共120篇。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《史记》分本纪、世家、列传、书、表五个体例。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "韩愈，字退之，世称韩昌黎。唐代文学家，与刘禹锡共同倡导了“古文运动”。宋代苏轼称他“文起八代之衰”，明人推他为唐宋八大家之首。"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "词的标题与词牌有严格的区别，标题表明词所涉及的内容，词牌是与韵相配合的乐调，二者分别表示词的内容和形式。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "现代戏剧主要指20世纪以来从西方传入的话剧(如《雷雨》)、歌剧(如《白毛女》)和舞剧(如《红色娘子军》)等，话剧是其中的主体。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "“汉乐府”本是汉武帝设立的掌管音乐的官府，后来成为诗体的名称。《木兰辞》和《孔雀东南飞》被称为“乐府双璧”。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "西方表现主义小说的代表是被誉为美国当代戏剧奠基人的尤金奥尼尔，西方表现主义戏剧的代表是奥地利的卡夫卡。"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《祝福》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《药》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《狂人日记》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《伤逝》"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《奥赛罗》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《李尔王》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《麦克白》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《威尼斯商人》"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "范仲淹——《岳阳楼记》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "欧阳修——《醉翁亭记》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "柳宗元——《小石潭记》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "王安石——《游褒禅山记》"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-2-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测试2",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "孙犁——《荷花淀》——小说"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "朱自清——《荷塘月色》——散文"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "司马迁——《鸿门宴》——小说"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "鲁迅——《祝福》——小说"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "欧阳修"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "范仲淹"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "韩愈"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文天祥"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "羊大即为美"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "远方茂盛的森林"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "戴着头饰站立的人"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "土地里生长的花朵"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "崇尚"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "上古"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "官名"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "高尚"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "仁、义、礼、信"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "德、智、体、美"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "修身、齐家、治国、平天下"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文、行、忠、信"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "矛"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "干"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "刀"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "戈"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-9-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-文学常识小测验",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "矛"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "青衣"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "花旦"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "刀"
         }
       ],

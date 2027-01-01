@@ -11,6 +11,7 @@ export type PracticeResumeSessionRecord = {
   answer: string[];
   explanation: string;
   clientAnswerId?: string;
+  durationSeconds?: number;
   syncStatus?: 'pending' | 'synced' | 'failed';
 };
 
@@ -23,12 +24,15 @@ export type PracticeResumeSnapshot = {
   questionId: string;
   questionIds: string[];
   sessionRecords?: Record<string, PracticeResumeSessionRecord>;
+  reviewedShortAnswers?: Record<string, string>;
   updatedAt: string;
 };
 
+type ResumeMeta = Pick<PracticeResumeSnapshot, 'practiceSessionId' | 'scope' | 'submitted' | 'reviewedShortAnswers'>;
+
 const STORAGE_PREFIX = 'qanda_practice_resume:';
 
-function storageAvailable(): ResumeStorage | null {
+function storageAvailable(): Storage | null {
   try {
     return typeof localStorage !== 'undefined' ? localStorage : null;
   } catch {
@@ -56,25 +60,40 @@ function normalizeSessionRecord(record: PracticeResumeSessionRecord | null | und
     userAnswer: Array.isArray(record.userAnswer) ? record.userAnswer.map((item) => String(item)) : [],
     answer: Array.isArray(record.answer) ? record.answer.map((item) => String(item)) : [],
     explanation: String(record.explanation || ''),
-    clientAnswerId: record.clientAnswerId ? String(record.clientAnswerId) : undefined,
-    syncStatus: record.syncStatus === 'pending' || record.syncStatus === 'synced' || record.syncStatus === 'failed'
-      ? record.syncStatus
-      : undefined
+    ...(record.durationSeconds == null ? {} : { durationSeconds: Math.min(1800, Math.max(0, Math.round(Number(record.durationSeconds) || 0))) }),
+    ...(record.clientAnswerId ? { clientAnswerId: String(record.clientAnswerId) } : {}),
+    ...(record.syncStatus === 'pending' || record.syncStatus === 'synced' || record.syncStatus === 'failed'
+      ? { syncStatus: record.syncStatus }
+      : {})
   };
 }
 
-function normalizeSessionRecords(value: unknown) {
+function normalizeSessionRecords(value: unknown, questions?: PracticeResumeQuestion[]) {
   const source = value && typeof value === 'object' ? value as Record<string, PracticeResumeSessionRecord> : {};
   const records: Record<string, PracticeResumeSessionRecord> = {};
+  const gradedIds = questions && new Set(questionIds(questions.filter(q => q.type !== 'python' && q.type !== 'short')));
 
   for (const [id, record] of Object.entries(source)) {
     const questionKey = String(id || '').trim();
     const normalized = normalizeSessionRecord(record);
     if (!questionKey || !normalized) continue;
+    if (gradedIds && !gradedIds.has(questionKey)) continue;
     records[questionKey] = normalized;
   }
 
   return records;
+}
+
+function normalizeReviewedShortAnswers(value: unknown, allowedIds?: Set<string>) {
+  const notes: Record<string, string> = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return notes;
+  for (const [key, note] of Object.entries(value)) {
+    const id = key.trim();
+    if (!id || id.length > 191 || (allowedIds && !allowedIds.has(id))) continue;
+    // An empty note means the learner viewed the reference answer without typing.
+    if (typeof note === 'string' && note.length <= 5000) notes[id] = note;
+  }
+  return notes;
 }
 
 function parseSnapshot(value: string | null): PracticeResumeSnapshot | null {
@@ -86,6 +105,8 @@ function parseSnapshot(value: string | null): PracticeResumeSnapshot | null {
     if (!Number.isInteger(parsed.currentIndex)) return null;
     if (!String(parsed.questionId || '').trim()) return null;
     if (!Array.isArray(parsed.questionIds)) return null;
+    const ids = parsed.questionIds.map((item) => String(item)).filter(Boolean);
+    const reviewedShortAnswers = normalizeReviewedShortAnswers(parsed.reviewedShortAnswers, new Set(ids));
     return {
       version: 1,
       practiceSessionId: parsed.practiceSessionId ? String(parsed.practiceSessionId).slice(0, 191) : undefined,
@@ -93,8 +114,9 @@ function parseSnapshot(value: string | null): PracticeResumeSnapshot | null {
       submitted: Boolean(parsed.submitted),
       currentIndex: parsed.currentIndex,
       questionId: String(parsed.questionId),
-      questionIds: parsed.questionIds.map((item) => String(item)).filter(Boolean),
+      questionIds: ids,
       sessionRecords: normalizeSessionRecords(parsed.sessionRecords),
+      ...(Object.keys(reviewedShortAnswers).length ? { reviewedShortAnswers } : {}),
       updatedAt: String(parsed.updatedAt || '')
     };
   } catch {
@@ -130,13 +152,13 @@ export function savePracticeResume(
   questions: PracticeResumeQuestion[],
   currentIndex: number,
   sessionRecords?: Record<string, PracticeResumeSessionRecord>,
-  metaOrStorage: { practiceSessionId?: string; scope?: string; submitted?: boolean } | ResumeStorage | null = {},
+  metaOrStorage: ResumeMeta | ResumeStorage | null = {},
   storage?: ResumeStorage | null
 ) {
   const looksLikeStorage = metaOrStorage
     && typeof (metaOrStorage as ResumeStorage).getItem === 'function'
     && typeof (metaOrStorage as ResumeStorage).setItem === 'function';
-  const meta = looksLikeStorage ? {} : (metaOrStorage || {}) as { practiceSessionId?: string; scope?: string; submitted?: boolean };
+  const meta = looksLikeStorage ? {} : (metaOrStorage || {}) as ResumeMeta;
   const targetStorage = looksLikeStorage ? metaOrStorage as ResumeStorage : storage ?? storageAvailable();
   if (!key || !targetStorage || !questions.length) return null;
 
@@ -145,13 +167,7 @@ export function savePracticeResume(
   if (!currentQuestionId) return null;
 
   const ids = questionIds(questions);
-  const records = normalizeSessionRecords(sessionRecords);
-  const filteredRecords: Record<string, PracticeResumeSessionRecord> = {};
-
-  for (const id of ids) {
-    const record = records[id];
-    if (record) filteredRecords[id] = record;
-  }
+  const reviewedShortAnswers = practiceResumeShortAnswersFromSnapshot(meta, questions);
 
   const snapshot: PracticeResumeSnapshot = {
     version: 1,
@@ -161,7 +177,8 @@ export function savePracticeResume(
     currentIndex: safeIndex,
     questionId: currentQuestionId,
     questionIds: ids,
-    sessionRecords: filteredRecords,
+    sessionRecords: normalizeSessionRecords(sessionRecords, questions),
+    ...(Object.keys(reviewedShortAnswers).length ? { reviewedShortAnswers } : {}),
     updatedAt: new Date().toISOString()
   };
 
@@ -194,6 +211,33 @@ export function clearPracticeResume(key: string, storage: ResumeStorage | null =
   } catch {
     // Ignore storage errors.
   }
+}
+
+export function clearPracticeResumesForUser(
+  userKey: string,
+  storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null = storageAvailable()
+) {
+  if (!userKey?.trim() || !storage) return false;
+  const prefix = buildPracticeResumeKey(userKey, []) + ':';
+  const keys: string[] = [];
+  try {
+    // A removal can reorder storage indexes. Collect snapshots and orphaned drafts first.
+    for (let index = 0; index < storage.length; index++) {
+      const key = storage.key(index);
+      if (key?.startsWith(prefix)) keys.push(key);
+    }
+  } catch {
+    return false;
+  }
+  let cleared = true;
+  for (const key of keys) {
+    try {
+      storage.removeItem(key);
+    } catch {
+      cleared = false;
+    }
+  }
+  return cleared;
 }
 
 export function shouldClearPracticeResumeOnExit(questionCount: number, unansweredQuestionCount: number) {
@@ -231,20 +275,31 @@ export function resolvePracticeResumeSnapshotIndex(
   return null;
 }
 
+function resumeProgress<T extends PracticeResumeQuestion>(
+  snapshot: PracticeResumeSnapshot | null,
+  questions: T[],
+  isAutoAnswered: (question: T) => boolean
+) {
+  const records = practiceResumeSessionRecordsFromSnapshot(snapshot, questions);
+  const reviewed = practiceResumeShortAnswersFromSnapshot(snapshot, questions);
+  const index = questions.findIndex((question) => {
+    if (isAutoAnswered(question)) return false;
+    const id = questionId(question);
+    return !Object.hasOwn(question.type === 'short' ? reviewed : records, id);
+  });
+  return {
+    firstUnanswered: index >= 0 ? index : null,
+    hasProgress: Object.keys(records).length > 0 || Object.keys(reviewed).length > 0
+  };
+}
+
 export function resolvePracticeResumeFirstUnansweredIndex<T extends PracticeResumeQuestion>(
   snapshot: PracticeResumeSnapshot | null,
   questions: T[],
   isAutoAnswered: (question: T) => boolean = () => false
 ) {
   if (!snapshot || !questions.length) return null;
-
-  const records = practiceResumeSessionRecordsFromSnapshot(snapshot, questions);
-  const index = questions.findIndex((question) => {
-    const id = questionId(question);
-    return !isAutoAnswered(question) && (!id || !records[id]);
-  });
-
-  return index >= 0 ? index : null;
+  return resumeProgress(snapshot, questions, isAutoAnswered).firstUnanswered;
 }
 
 export function resolvePracticeResumeRestoreIndex<T extends PracticeResumeQuestion>(
@@ -252,13 +307,9 @@ export function resolvePracticeResumeRestoreIndex<T extends PracticeResumeQuesti
   questions: T[],
   isAutoAnswered: (question: T) => boolean = () => false
 ) {
+  const { firstUnanswered, hasProgress } = resumeProgress(snapshot, questions, isAutoAnswered);
   const savedIndex = resolvePracticeResumeSnapshotIndex(snapshot, questions);
-  if (savedIndex === null) return null;
-
-  const records = practiceResumeSessionRecordsFromSnapshot(snapshot, questions);
-  if (!Object.keys(records).length) return savedIndex;
-
-  return resolvePracticeResumeFirstUnansweredIndex(snapshot, questions, isAutoAnswered) ?? savedIndex;
+  return hasProgress ? firstUnanswered ?? savedIndex ?? 0 : savedIndex;
 }
 
 export function isPracticeResumeSnapshotComplete<T extends PracticeResumeQuestion>(
@@ -277,15 +328,17 @@ export function shouldAskToRestorePracticeResume(
 ) {
   if (!snapshot || !questions.length || resolvedIndex === null) return false;
   if (resolvedIndex > 0) return true;
-  return Object.keys(practiceResumeSessionRecordsFromSnapshot(snapshot, questions)).length > 0;
+  return resumeProgress(snapshot, questions, () => false).hasProgress;
 }
 
 export function shouldSavePracticeResumeSnapshot(
   currentIndex: number,
-  sessionRecords?: Record<string, PracticeResumeSessionRecord>
+  sessionRecords?: Record<string, PracticeResumeSessionRecord>,
+  reviewedShortAnswers?: Record<string, string>
 ) {
   if (currentIndex > 0) return true;
-  return Object.keys(normalizeSessionRecords(sessionRecords)).length > 0;
+  return Object.keys(normalizeSessionRecords(sessionRecords)).length > 0
+    || Object.keys(normalizeReviewedShortAnswers(reviewedShortAnswers)).length > 0;
 }
 
 export function readPracticeResumeSessionRecords(
@@ -302,16 +355,16 @@ export function practiceResumeSessionRecordsFromSnapshot(
   questions: PracticeResumeQuestion[]
 ) {
   if (!snapshot?.sessionRecords || !questions.length) return {};
+  return normalizeSessionRecords(snapshot.sessionRecords, questions);
+}
 
-  const validQuestionIds = new Set(questionIds(questions));
-  const records: Record<string, PracticeResumeSessionRecord> = {};
-
-  for (const [id, record] of Object.entries(snapshot.sessionRecords)) {
-    if (!validQuestionIds.has(id)) continue;
-    records[id] = record;
-  }
-
-  return records;
+export function practiceResumeShortAnswersFromSnapshot(
+  snapshot: Pick<PracticeResumeSnapshot, 'reviewedShortAnswers'> | null,
+  questions: PracticeResumeQuestion[]
+): Record<string, string> {
+  if (!snapshot?.reviewedShortAnswers || !questions.length) return {};
+  const ids = new Set(questionIds(questions.filter(question => question.type === 'short')));
+  return normalizeReviewedShortAnswers(snapshot.reviewedShortAnswers, ids);
 }
 
 export function applySavedPracticeQuestionOrder<T extends PracticeResumeQuestion>(

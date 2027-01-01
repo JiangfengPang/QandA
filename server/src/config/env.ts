@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
+import { readSmtpConfig } from './smtp.js';
 
 const bootstrapNodeEnv = process.env.NODE_ENV || 'development';
 const inheritedEnvKeys = new Set(Object.keys(process.env));
@@ -99,12 +100,7 @@ export const env = {
   adminUsername: required('ADMIN_USERNAME', isProduction ? '' : 'tim_admin'),
   adminPassword: required('ADMIN_PASSWORD', isProduction ? '' : 'Dev_Admin_2026!ChangeMe'),
   adminEmail: process.env.ADMIN_EMAIL || '',
-  smtpHost: process.env.SMTP_HOST || 'smtp.qq.com',
-  smtpPort: Number(process.env.SMTP_PORT || 465),
-  smtpSecure: String(process.env.SMTP_SECURE || 'true').toLowerCase() !== 'false',
-  smtpUser: required('SMTP_USER', ''),
-  smtpPass: required('SMTP_PASS', ''),
-  smtpFrom: required('SMTP_FROM', process.env.SMTP_USER || ''),
+  smtp: readSmtpConfig(process.env),
   appName: process.env.APP_NAME || 'QandA 刷题系统',
   uploadDir: process.env.UPLOAD_DIR || 'uploads',
   practiceAnswerQueueEnabled: parseBool(process.env.PRACTICE_ANSWER_QUEUE_ENABLED, true),

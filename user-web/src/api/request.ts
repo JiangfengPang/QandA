@@ -105,7 +105,7 @@ async function parseResponse<T>(res: Response): Promise<ApiResponse<T>> {
   }
 }
 
-export async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
+export async function requestResponse(url: string, options: RequestInit = {}): Promise<Response> {
   const headers = new Headers(options.headers || {});
   const method = String(options.method || 'GET').toUpperCase();
   const hasBody = options.body !== undefined && options.body !== null;
@@ -125,6 +125,11 @@ export async function request<T>(url: string, options: RequestInit = {}): Promis
   } finally {
     release?.();
   }
+  return res;
+}
+
+export async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
+  const res = await requestResponse(url, options);
   const payload = await parseResponse<T>(res);
   if (!res.ok || payload.code !== 0) {
     if (payload.code === 'USER_LOGIN_DISABLED') handleUserLoginDisabled();

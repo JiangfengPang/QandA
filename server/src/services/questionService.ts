@@ -1,7 +1,7 @@
 import { prisma } from '../db/prisma.js';
 import { normalizeJudgeAnswerKey, judgeOptionTextByKey } from '../utils/judge.js';
 import { normalizeAnswer } from '../utils/answer.js';
-import { isObjectiveQuestionType, normalizeAnswerForObjectiveType, normalizeSelectedForPracticeStorage } from '../utils/answerNormalization.js';
+import { UNGRADED_QUESTION_TYPES, isObjectiveQuestionType, normalizeAnswerForObjectiveType, normalizeSelectedForPracticeStorage } from '../utils/answerNormalization.js';
 
 function normalizeAnswerArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String).map((item) => item.trim()).filter(Boolean);
@@ -10,10 +10,8 @@ function normalizeAnswerArray(value: unknown): string[] {
 }
 
 function normalizeAnswerGroups(value: unknown): string[][] {
-  if (!Array.isArray(value) || !value.some((item) => Array.isArray(item))) return [];
-  return value
-    .map((item) => normalizeAnswerArray(item))
-    .filter((group) => group.length > 0);
+  const groups = Array.isArray(value) && value.some(Array.isArray) ? value : [value];
+  return groups.map(normalizeAnswerArray).filter(group => group.length > 0);
 }
 
 function normalizePronunciationConfig(value: unknown, fallbackText = '') {
@@ -35,7 +33,9 @@ function normalizePronunciationConfig(value: unknown, fallbackText = '') {
   };
 }
 
-function rawQuestionBlanks(question: any) {
+type ImportedBlank = { id?: string; label?: string; prompt?: string; answer?: unknown; pronunciation?: unknown };
+
+function rawQuestionBlanks(question: any): ImportedBlank[] {
   const raw = question.rawJson && typeof question.rawJson === 'object' ? question.rawJson : {};
   return Array.isArray(raw.blanks) ? raw.blanks : [];
 }
@@ -43,34 +43,34 @@ function rawQuestionBlanks(question: any) {
 function fillBlankDefinitions(question: any) {
   if (question.type !== 'fill') return [];
   const rawBlanks = rawQuestionBlanks(question);
-  const answerGroups = normalizeAnswerGroups(question.answerJson);
-  if (rawBlanks.length) {
-    return rawBlanks
-      .map((blank: any, index: number) => {
-        const answer = normalizeAnswerArray(blank.answer ?? answerGroups[index]);
-        return {
-          id: String(blank.id || `blank-${index + 1}`),
-          label: String(blank.label || index + 1),
-          prompt: blank.prompt ? String(blank.prompt) : '',
-          answer,
-          pronunciation: normalizePronunciationConfig(blank.pronunciation, answer[0])
-        };
-      })
-      .filter((blank: any) => blank.answer.length > 0);
-  }
-
-  if (answerGroups.length > 1) {
-    return answerGroups.map((answer, index) => ({
-      id: `blank-${index + 1}`,
-      label: String(index + 1),
-      prompt: '',
+  // The grader and editor use answerJson. Import metadata can still contain
+  // the original answers or a different number of blanks after an edit.
+  const current = normalizeAnswerGroups(question.answerJson);
+  const original = rawBlanks.map(blank => normalizeAnswerArray(blank?.answer));
+  const answers = current.length ? current : original;
+  let nextBlank = 0;
+  return answers.map((answer, index) => {
+    // A removed blank can shift the remaining answers. Match in order, without
+    // reusing prompts when two blanks happen to have the same answer.
+    const lastCandidate = original.length - (answers.length - index);
+    const match = lastCandidate > nextBlank
+      ? original.findIndex((group, i) => i >= nextBlank && i <= lastCandidate && group.some(value => answer.includes(value)))
+      : -1;
+    const position = match < 0 ? nextBlank : match;
+    nextBlank = position + 1;
+    const blank = rawBlanks[position] ?? {};
+    let pronunciation = normalizePronunciationConfig(blank.pronunciation, answer[0]);
+    if (pronunciation && original[position]?.includes(pronunciation.text) && !answer.includes(pronunciation.text)) {
+      pronunciation = { text: answer[0], lang: pronunciation.lang };
+    }
+    return {
+      id: String(blank.id || `blank-${index + 1}`),
+      label: String(blank.label || index + 1),
+      prompt: blank.prompt ? String(blank.prompt) : '',
       answer,
-      pronunciation: undefined
-    }));
-  }
-
-  const singleAnswer = normalizeAnswerArray(question.answerJson);
-  return singleAnswer.length ? [{ id: 'blank-1', label: '1', prompt: '', answer: singleAnswer, pronunciation: undefined }] : [];
+      pronunciation
+    };
+  }).filter(blank => blank.answer.length > 0);
 }
 
 function fillAnswerDisplayArray(question: any) {
@@ -84,7 +84,7 @@ function questionAnswerArray(question: any) {
   const raw = Array.isArray(question.answerJson)
     ? question.answerJson
     : (question.answerJson === null || typeof question.answerJson === 'undefined' ? [] : [question.answerJson]);
-  if (question.type === 'python') return raw.map((item: unknown) => String(item));
+  if (UNGRADED_QUESTION_TYPES.includes(question.type)) return raw.map((item: unknown) => String(item));
   return isObjectiveQuestionType(question.type) ? normalizeAnswerForObjectiveType(question.type, question.answerJson) : normalizeAnswer(raw);
 }
 
@@ -138,7 +138,8 @@ export function formatQuestion(question: any, userId?: string) {
   const rawJson = question.rawJson && typeof question.rawJson === 'object' ? question.rawJson : {};
   const pronunciation = normalizePronunciationConfig(rawJson.pronunciation, answer[0]);
   const optionRows = question.options || [];
-  const latestAnswer = Array.isArray(question.answers) && question.answers.length ? question.answers[0] : null;
+  const graded = !UNGRADED_QUESTION_TYPES.includes(question.type);
+  const latestAnswer = graded && Array.isArray(question.answers) ? question.answers[0] : null;
   const bank = question.bank || null;
   const subject = bank?.subject || null;
   return {
@@ -171,7 +172,7 @@ export function formatQuestion(question: any, userId?: string) {
       isCorrect: answer.includes(optionLabelDisplay(option, question.type))
     })),
     favorite: userId ? Boolean(question.favorites?.length) : false,
-    wrongCount: userId && question.wrongs?.[0] ? question.wrongs[0].wrongCount : 0,
+    wrongCount: graded && userId && question.wrongs?.[0] ? question.wrongs[0].wrongCount : 0,
     userAnswer: latestAnswer ? normalizeSelectedForPracticeStorage(question.type, latestAnswer.selectedJson) : undefined,
     userAnswerText: latestAnswer ? answerTextByOptions(latestAnswer.selectedJson, optionRows, question.type) : undefined,
     lastAnsweredAt: latestAnswer?.createdAt || undefined

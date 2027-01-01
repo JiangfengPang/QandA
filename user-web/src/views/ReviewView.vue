@@ -1,371 +1,274 @@
+<script setup lang="ts">
+import { computed, shallowRef, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { showConfirmDialog, showToast } from 'vant';
+import { ArrowRight, CircleCheck, ListRestart, SearchX, Star, Trash2 } from '@lucide/vue';
+import { api, request } from '../api/request';
+import CatalogToolbar from '../components/catalog/CatalogToolbar.vue';
+import SubjectDirectory from '../components/catalog/SubjectDirectory.vue';
+import ReviewQuestions, { type ReviewQuestion } from '../components/catalog/ReviewQuestions.vue';
+import { useCatalog } from '../components/catalog/useCatalog';
+import { gradedTotal, type StatsPayload } from '../types/stats';
+import '../styles/catalog.css';
+
+const route = useRoute();
+const { subjects, requestedSubject, loading, error, search, keyword, loadSubjects } = useCatalog();
+const stats = shallowRef<StatsPayload>();
+const wrongs = shallowRef<ReviewQuestion[]>([]);
+const favorites = shallowRef<ReviewQuestion[]>([]);
+const loadingReview = shallowRef(false);
+const reviewError = shallowRef('');
+const removing = shallowRef(false);
+let revision = 0;
+
+const mode = computed(() => route.name === 'favorites' ? 'favorites' : 'wrongs');
+const favoriteMode = computed(() => mode.value === 'favorites');
+const label = computed(() => favoriteMode.value ? '收藏' : '错题');
+const subjectLinks = computed(() => {
+  const rows = favoriteMode.value ? favorites.value : wrongs.value;
+  return subjects.value.map(subject => {
+    const count = rows.filter(question => belongsTo(question, subject)).length;
+    return {
+      ...subject,
+      detail: count ? `${count} 道${label.value}` : `暂无${label.value}`,
+      count
+    };
+  });
+});
+
+const firstWithQuestions = computed(() => subjectLinks.value.find(subject => subject.count));
+const selected = computed(() => requestedSubject.value || firstWithQuestions.value || subjects.value[0]);
+const selectedId = computed(() => selected.value?.id || '');
+const subjectStats = computed(() => stats.value?.subjectStats.find(row => row.id === selectedId.value));
+const practiceSubject = computed(() => subjectStats.value?.totalQuestionCount
+  ? subjectStats.value
+  : stats.value?.subjectStats.find(subject => subject.totalQuestionCount));
+const subjectWrongs = computed(() => wrongs.value.filter(row => belongsTo(row, selected.value)));
+const subjectFavorites = computed(() => favorites.value.filter(row => belongsTo(row, selected.value)));
+const questions = computed(() => favoriteMode.value ? subjectFavorites.value : subjectWrongs.value);
+const results = computed(() => {
+  if (!keyword.value) return questions.value;
+  return questions.value.filter(item => [item.question, item.stem, item.unitName, item.bankName]
+    .some(text => text?.toLowerCase().includes(keyword.value)));
+});
+
+const practiceLink = computed(() => {
+  const first = questions.value[0];
+  if (!first?.bankId) return null;
+  return {
+    name: 'practice',
+    params: { bankId: first.bankId },
+    query: {
+      reviewMode: favoriteMode.value ? 'favorite' : 'wrong',
+      subjectId: selectedId.value,
+      from: mode.value
+    }
+  };
+});
+
+function belongsTo(question: ReviewQuestion, subject?: { id: string; name: string }) {
+  if (!subject) return false;
+  return question.subjectId
+    ? question.subjectId === subject.id
+    : question.subjectName === subject.name;
+}
+
+watch(subjects, async (rows, previous, onCleanup) => {
+  const refresh = previous.length > 0 && !loadingReview.value && !reviewError.value;
+  loadingReview.value = rows.length > 0 && !refresh;
+  reviewError.value = '';
+  if (!rows.length) {
+    wrongs.value = [];
+    favorites.value = [];
+    stats.value = undefined;
+    return;
+  }
+  const controller = new AbortController();
+  const { signal } = controller;
+  onCleanup(() => controller.abort());
+  const requestedRevision = revision;
+  // 统计与题目列表独立加载，统计暂不可用时仍能复习。
+  void request<StatsPayload>('/practice/stats', { signal }).then(data => {
+    if (!signal.aborted) stats.value = data;
+  }).catch(() => {
+    if (!signal.aborted) stats.value = undefined;
+  });
+  try {
+    const result = await Promise.all([
+      request<ReviewQuestion[]>('/practice/wrongs', { signal }),
+      request<ReviewQuestion[]>('/practice/favorites', { signal })
+    ]);
+    if (!signal.aborted && requestedRevision === revision) [wrongs.value, favorites.value] = result;
+  } catch (cause) {
+    if (signal.aborted) return;
+    if (refresh) showToast('复盘记录更新失败，仍显示上次的内容');
+    else reviewError.value = cause instanceof Error ? cause.message : '复盘数据加载失败';
+  } finally {
+    if (!signal.aborted) loadingReview.value = false;
+  }
+});
+
+async function remove(question?: ReviewQuestion) {
+  const subject = selected.value;
+  if (!subject || !questions.value.length || removing.value) return;
+
+  const collection = mode.value;
+  const rows = favoriteMode.value ? favorites : wrongs;
+  const action = question
+    ? (favoriteMode.value ? '取消收藏' : '移出错题')
+    : `清空${label.value}`;
+  const title = question ? `确认${action}？` : `清空「${subject.name}」的${label.value}？`;
+  const message = question
+    ? (question.question || question.stem || '').slice(0, 80)
+    : `将从本课的${label.value}列表中移除全部 ${questions.value.length} 道题，练习记录会保留。`;
+
+  try {
+    await showConfirmDialog({
+      title, message,
+      confirmButtonText: action,
+      cancelButtonText: '返回',
+      confirmButtonColor: '#b33d24'
+    });
+  } catch {
+    return;
+  }
+
+  removing.value = true;
+  try {
+    const target = question ? `/${question.id}` : `?subjectId=${encodeURIComponent(subject.id)}`;
+    await api.delete(`/practice/${collection}${target}`);
+    revision++;
+    rows.value = rows.value.filter(row => question ? row.id !== question.id : !belongsTo(row, subject));
+    window.dispatchEvent(new Event('qanda:stats-updated'));
+    showToast({ type: 'success', message: `已${action}` });
+  } catch (cause) {
+    showToast({ type: 'fail', message: cause instanceof Error ? cause.message : '操作失败，请重试' });
+  } finally {
+    removing.value = false;
+  }
+}
+</script>
+
 <template>
-  <section class="qrev-page">
-    <header class="qrev-topbar">
-      <div>
-        <div class="qrev-title">复盘</div>
-      </div>
-      <div class="qrev-mode-switch">
-        <RouterLink class="qrev-mode-btn" :class="{ active: activeMode === 'wrong' }" to="/wrongs">错题</RouterLink>
-        <RouterLink class="qrev-mode-btn" :class="{ active: activeMode === 'favorite' }" to="/favorites">收藏</RouterLink>
-      </div>
-    </header>
-
-    <van-loading v-if="loading" class="center-loading" type="spinner">加载中...</van-loading>
-
-    <section v-else class="qrev-board">
-      <aside class="qrev-subject-rail">
-        <button
-          v-for="subject in subjects"
-          :key="subject.id"
-          type="button"
-          class="qrev-subject-item"
-          :class="{ active: selectedSubjectId === subject.id }"
-          @click="selectSubject(subject.id)"
-        >
-          <span v-if="subjectReviewCount(subject)" class="qrev-subject-dot">{{ subjectReviewCount(subject) }}</span>
-          <strong>{{ subject.name }}</strong>
-          <span>{{ subjectReviewCount(subject) }} 题</span>
+  <section class="study-page">
+    <SubjectDirectory :page="mode" :subjects="subjectLinks" :selected-id="selectedId">
+      <template #meta>
+        <template v-if="subjectStats">
+          <span>共 {{ subjectStats.totalQuestionCount }} 题</span>
+          <span v-if="!gradedTotal(subjectStats) && subjectStats.totalQuestionCount">自主复习，不计分</span>
+          <span v-else-if="gradedTotal(subjectStats) < subjectStats.totalQuestionCount">已做 {{ subjectStats.answerCount }} / {{ gradedTotal(subjectStats) }} 道可判分题</span>
+          <span v-else>已做 {{ subjectStats.answerCount }} 题</span>
+          <span v-if="subjectStats.answerCount">正确率 {{ subjectStats.accuracy }}%</span>
+        </template>
+      </template>
+      <template v-if="practiceLink" #actions>
+        <RouterLink :to="practiceLink" class="study-button study-button--primary">
+          <ListRestart :size="17" aria-hidden="true" />练习{{ keyword ? '全部' : '' }}{{ label }}
+        </RouterLink>
+        <button type="button" class="study-button review-clear" :disabled="removing || Boolean(keyword)" @click="remove()">
+          <Trash2 :size="16" aria-hidden="true" />清空{{ label }}
         </button>
-      </aside>
+      </template>
 
-      <main class="qrev-content">
-        <section class="qrev-content-head qx-library-overview">
-          <div class="qrev-content-tools qx-library-tools">
-          <div class="qrev-stats-row qx-library-stat-row">
-            <article>
-              <span>{{ activeMode === 'wrong' ? '错题' : '收藏' }}</span>
-              <strong>{{ displayQuestions.length }}</strong>
-            </article>
-            <article>
-              <span>已做</span>
-              <strong>{{ subjectStats.answerCount || 0 }}</strong>
-            </article>
-            <article>
-              <span>正确率</span>
-              <strong>{{ subjectStats.accuracy || 0 }}%</strong>
-            </article>
+      <div v-if="loading || loadingReview" class="catalog-notice" role="status">
+        <van-loading size="22" type="spinner">正在加载复盘记录…</van-loading>
+      </div>
+      <div v-else-if="error || reviewError" class="catalog-notice" role="alert">
+        <p>{{ error || reviewError }}</p>
+        <button class="study-button" type="button" @click="loadSubjects()">重新加载</button>
+      </div>
+      <div v-else-if="!subjects.length" class="catalog-notice" role="status">
+        <h3>还没有可复习的科目</h3>
+      </div>
+      <template v-else>
+        <CatalogToolbar v-model="search" label="搜索题目或单元" :hide-search="!questions.length" :result-count="results.length">
+          <RouterLink
+            :to="{ name: 'wrongs', query: { ...route.query, subjectId: selectedId || undefined } }"
+            :aria-current="favoriteMode ? 'false' : 'true'"
+          >
+            错题本 <small>{{ subjectWrongs.length }}</small>
+          </RouterLink>
+          <RouterLink
+            :to="{ name: 'favorites', query: { ...route.query, subjectId: selectedId || undefined } }"
+            :aria-current="favoriteMode ? 'true' : 'false'"
+          >
+            收藏夹 <small>{{ subjectFavorites.length }}</small>
+          </RouterLink>
+        </CatalogToolbar>
+
+        <div v-if="!questions.length" class="catalog-notice review-empty" role="status">
+          <div class="review-symbol" aria-hidden="true">
+            <Star v-if="favoriteMode" :size="38" :stroke-width="1.6" />
+            <CircleCheck v-else :size="38" :stroke-width="1.6" />
           </div>
-
-          <div class="qrev-head-actions qx-library-buttons">
-            <RouterLink
-              class="qrev-action-primary qx-btn"
-              :class="{ disabled: !displayQuestions.length }"
-              :to="firstPracticePath"
-              @click.prevent="guardPractice"
-            >
-              {{ activeMode === 'wrong' ? '练习错题' : '练习收藏' }}
+          <h3>{{ favoriteMode ? '还没有收藏题目' : '暂无待复习的错题' }}</h3>
+          <template v-if="firstWithQuestions">
+            <p>「{{ firstWithQuestions.name }}」有 {{ firstWithQuestions.count }} 道{{ label }}可供复习。</p>
+            <RouterLink :to="{ name: mode, query: { subjectId: firstWithQuestions.id } }">
+              前往复习 <ArrowRight :size="16" aria-hidden="true" />
             </RouterLink>
-            <button
-              type="button"
-              class="qrev-action-danger qx-btn"
-              :disabled="!displayQuestions.length"
-              @click="clearCurrentSubject"
-            >
-              {{ activeMode === 'wrong' ? '清空错题' : '清空收藏' }}
-            </button>
-          </div>
-          </div>
-        </section>
-
-        <div v-if="!displayQuestions.length" class="qrev-empty">
-          <h3>当前科目暂无{{ activeMode === 'wrong' ? '错题' : '收藏' }}</h3>
-          <p>{{ activeMode === 'wrong' ? '答错题目后，会自动归类到这里。' : '在答题页点击收藏后，收藏题会自动归类到这里。' }}</p>
+          </template>
+          <template v-else>
+            <p>{{ favoriteMode ? '练习时点亮星标，就能在这里回顾。' : '开启自动收录后，错题会按科目保存。' }}</p>
+            <RouterLink v-if="practiceSubject" :to="{ name: 'library', query: { subjectId: practiceSubject.id } }">
+              去题库练习 <ArrowRight :size="16" aria-hidden="true" />
+            </RouterLink>
+          </template>
         </div>
-
-        <div v-else ref="reviewListWrapRef" class="qrev-list-wrap" @scroll.passive="handleReviewListScroll">
-          <div class="qrev-list">
-            <article v-for="item in visibleQuestions" :key="item.id" class="qrev-card">
-              <div class="qrev-chip-row">
-                <span class="qrev-chip">{{ item.unitName || item.bankName || '单元' }}</span>
-                <span class="qrev-chip type">{{ typeName(item.type) }}</span>
-              </div>
-
-              <h3 class="qrev-question" :title="item.question || item.stem">{{ item.question || item.stem }}</h3>
-
-              <div class="qrev-answer-row">
-                <span class="qrev-answer-label">正确答案：</span>
-                <strong>{{ answerDisplay(item) }}</strong>
-                <span v-if="speechItemsForQuestion(item).length" class="qrev-speech-actions">
-                  <SpeakButton
-                    v-for="speechItem in speechItemsForQuestion(item)"
-                    :key="speechItem.key"
-                    :text="speechItem.text"
-                    :lang="speechItem.lang"
-                    :label="speechItem.label"
-                    :explicit="speechItem.explicit"
-                  />
-                </span>
-              </div>
-
-              <div class="qrev-card-actions">
-                <button type="button" class="qrev-card-btn ghost" @click="removeCurrentItem(item)">
-                  {{ activeMode === 'wrong' ? '移出错题' : '取消收藏' }}
-                </button>
-                <RouterLink class="qrev-card-btn blue" :to="singleQuestionPracticePath(item)">练习此题</RouterLink>
-              </div>
-            </article>
-          </div>
-          <div v-if="visibleQuestions.length < displayQuestions.length" ref="reviewLoadMoreRef" class="qrev-load-sentinel" aria-hidden="true"></div>
+        <div v-else-if="!results.length" class="catalog-notice" role="status">
+          <SearchX :size="33" aria-hidden="true" />
+          <h3>没有找到匹配的题目</h3>
+          <button class="study-button" type="button" @click="search = ''">清除搜索</button>
         </div>
-      </main>
-    </section>
+        <ReviewQuestions
+          v-else
+          :key="[mode, selectedId, keyword].join('/')"
+          :questions="results"
+          :mode="mode"
+          :disabled="removing"
+          @remove="remove"
+        />
+      </template>
+    </SubjectDirectory>
   </section>
 </template>
 
-<script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { showToast } from 'vant';
-import { judgeAnswerKey, judgeOptionDisplay, optionKeyDisplay } from '../utils/question';
-import { api } from '../api/request';
-import SpeakButton from '../components/SpeakButton.vue';
-import { speechItemsForQuestion } from '../utils/pronunciation';
-import { initialReviewRenderCount, nextReviewRenderCount, REVIEW_SCROLL_LOAD_THRESHOLD_PX } from '../utils/reviewList';
-import '../styles/mobile-lists.css';
-import '../styles/review.css';
-
-const route = useRoute();
-const router = useRouter();
-const subjects = ref<any[]>([]);
-const wrongs = ref<any[]>([]);
-const favorites = ref<any[]>([]);
-const selectedSubjectId = ref('');
-const loading = ref(true);
-const subjectStats = ref<any>({});
-const reviewListWrapRef = ref<HTMLElement | null>(null);
-const reviewLoadMoreRef = ref<HTMLElement | null>(null);
-const visibleReviewCount = ref(0);
-let reviewScrollFrame = 0;
-let reviewLoadObserver: IntersectionObserver | null = null;
-
-const activeMode = computed(() => route.name === 'favorites' ? 'favorite' : 'wrong');
-const selectedSubject = computed(() => subjects.value.find((subject) => subject.id === selectedSubjectId.value));
-const sourceQuestions = computed(() => activeMode.value === 'favorite' ? favorites.value : wrongs.value);
-const reviewCountMap = computed(() => {
-  const map = new Map<string, number>();
-  for (const subject of subjects.value) map.set(subject.id, 0);
-  for (const item of sourceQuestions.value) {
-    const subject = subjects.value.find((row) => matchesSubject(item, row));
-    if (!subject) continue;
-    map.set(subject.id, (map.get(subject.id) || 0) + 1);
-  }
-  return map;
-});
-const displayQuestions = computed(() => sourceQuestions.value.filter((item) => matchesSubject(item, selectedSubject.value)));
-const visibleQuestions = computed(() => displayQuestions.value.slice(0, visibleReviewCount.value));
-const firstPracticePath = computed(() => {
-  const firstQuestion = displayQuestions.value[0];
-  if (!firstQuestion?.bankId) return { name: 'library' };
-  return {
-    name: 'practice',
-    params: { bankId: firstQuestion.bankId },
-    query: {
-      reviewMode: activeMode.value,
-      subjectId: selectedSubjectId.value,
-      from: activeMode.value === 'favorite' ? 'favorites' : 'wrongs'
-    }
-  };
-});
-
-onMounted(loadData);
-watch(activeMode, () => {
-  selectedSubjectId.value = firstSubjectWithData(activeMode.value);
-  void refreshSubjectStats();
-});
-watch(selectedSubjectId, () => {
-  void refreshSubjectStats();
-});
-watch(
-  () => [activeMode.value, selectedSubjectId.value],
-  () => resetVisibleReviewList({ scrollTop: true })
-);
-watch(() => displayQuestions.value.length, (length, previousLength) => {
-  if (!length || !visibleReviewCount.value || previousLength === 0) {
-    resetVisibleReviewList({ scrollTop: false });
-    return;
-  }
-  visibleReviewCount.value = Math.min(length, Math.max(initialReviewRenderCount(length), visibleReviewCount.value));
-  void nextTick(() => {
-    setupReviewLoadObserver();
-    maybeLoadMoreReviewQuestions();
-  });
-});
-
-onBeforeUnmount(() => {
-  if (reviewScrollFrame) window.cancelAnimationFrame(reviewScrollFrame);
-  reviewLoadObserver?.disconnect();
-});
-
-async function loadData() {
-  loading.value = true;
-  try {
-    const [subjectRows, wrongRows, favoriteRows] = await Promise.all([
-      api.get<any[]>('/subjects'),
-      api.get<any[]>('/practice/wrongs'),
-      api.get<any[]>('/practice/favorites')
-    ]);
-    subjects.value = subjectRows;
-    wrongs.value = wrongRows;
-    favorites.value = favoriteRows;
-    selectedSubjectId.value = firstSubjectWithData(activeMode.value);
-    await refreshSubjectStats();
-  } catch (e) {
-    showToast({ type: 'fail', message: e instanceof Error ? e.message : '复盘数据加载失败' });
-  } finally {
-    loading.value = false;
-  }
+<style scoped>
+.review-clear.study-button:hover {
+  background: #fff5f2;
+  color: #b33d24;
+  border-color: #eabdb2;
 }
 
-function selectSubject(id: string) {
-  selectedSubjectId.value = id;
+.review-empty {
+  padding: 36px 16px;
+  overflow-wrap: anywhere;
 }
 
-function resetVisibleReviewList(options: { scrollTop?: boolean } = {}) {
-  visibleReviewCount.value = initialReviewRenderCount(displayQuestions.value.length);
-  if (options.scrollTop && reviewListWrapRef.value) reviewListWrapRef.value.scrollTop = 0;
-  void nextTick(() => {
-    setupReviewLoadObserver();
-    maybeLoadMoreReviewQuestions();
-  });
+.review-symbol {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #edf4ff;
+  color: var(--accent);
 }
 
-function handleReviewListScroll() {
-  if (reviewScrollFrame) return;
-  reviewScrollFrame = window.requestAnimationFrame(() => {
-    reviewScrollFrame = 0;
-    maybeLoadMoreReviewQuestions();
-  });
+.review-empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--accent);
 }
 
-function maybeLoadMoreReviewQuestions() {
-  const container = reviewListWrapRef.value;
-  if (!container || visibleReviewCount.value >= displayQuestions.value.length) return;
-  const nearBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - REVIEW_SCROLL_LOAD_THRESHOLD_PX;
-  if (!nearBottom) return;
-
-  loadMoreReviewQuestions();
+.review-empty a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-
-function loadMoreReviewQuestions() {
-  const nextCount = nextReviewRenderCount(displayQuestions.value.length, visibleReviewCount.value);
-  if (nextCount === visibleReviewCount.value) return;
-  visibleReviewCount.value = nextCount;
-  void nextTick(() => {
-    setupReviewLoadObserver();
-    maybeLoadMoreReviewQuestions();
-  });
-}
-
-function setupReviewLoadObserver() {
-  reviewLoadObserver?.disconnect();
-  reviewLoadObserver = null;
-  if (typeof IntersectionObserver === 'undefined') return;
-  const container = reviewListWrapRef.value;
-  const target = reviewLoadMoreRef.value;
-  if (!container || !target || visibleReviewCount.value >= displayQuestions.value.length) return;
-
-  reviewLoadObserver = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) loadMoreReviewQuestions();
-  }, {
-    root: container,
-    rootMargin: `${REVIEW_SCROLL_LOAD_THRESHOLD_PX}px 0px`,
-    threshold: 0
-  });
-  reviewLoadObserver.observe(target);
-}
-
-function matchesSubject(item: any, subject: any) {
-  if (!subject) return true;
-  return item.subjectId === subject.id || item.subjectName === subject.name;
-}
-
-function subjectReviewCount(subject: any) {
-  return reviewCountMap.value.get(subject.id) || 0;
-}
-
-function firstSubjectWithData(mode: string) {
-  const rows = mode === 'favorite' ? favorites.value : wrongs.value;
-  const matched = subjects.value.find((subject) => rows.some((item) => matchesSubject(item, subject)));
-  return matched?.id || subjects.value[0]?.id || '';
-}
-
-async function refreshSubjectStats() {
-  if (!selectedSubjectId.value) {
-    subjectStats.value = {};
-    return;
-  }
-  try {
-    subjectStats.value = await api.get<any>(`/practice/stats?subjectId=${selectedSubjectId.value}`);
-  } catch {
-    subjectStats.value = {};
-  }
-}
-
-function singleQuestionPracticePath(item: any) {
-  return {
-    name: 'practice',
-    params: { bankId: item.bankId },
-    query: {
-      questionId: item.id,
-      from: activeMode.value === 'favorite' ? 'favorites' : 'wrongs'
-    }
-  };
-}
-
-function guardPractice() {
-  if (!displayQuestions.value.length) return;
-  router.push(firstPracticePath.value as any);
-}
-
-async function clearCurrentSubject() {
-  if (!displayQuestions.value.length || !selectedSubjectId.value) return;
-  const label = activeMode.value === 'wrong' ? '错题' : '收藏';
-  const ok = window.confirm(`确认清空「${selectedSubject.value?.name || '当前科目'}」下的${label}吗？`);
-  if (!ok) return;
-  try {
-    await api.delete(`/practice/${activeMode.value === 'wrong' ? 'wrongs' : 'favorites'}?subjectId=${selectedSubjectId.value}`);
-    showToast({ type: 'success', message: `${label}已清空` });
-    await loadData();
-  } catch (e) {
-    showToast({ type: 'fail', message: e instanceof Error ? e.message : `清空${label}失败` });
-  }
-}
-
-async function removeCurrentItem(item: any) {
-  try {
-    await api.delete(`/practice/${activeMode.value === 'wrong' ? 'wrongs' : 'favorites'}/${item.id}`);
-    if (activeMode.value === 'wrong') {
-      wrongs.value = wrongs.value.filter((row) => row.id !== item.id);
-    } else {
-      favorites.value = favorites.value.filter((row) => row.id !== item.id);
-    }
-    showToast({ type: 'success', message: activeMode.value === 'wrong' ? '已移出错题' : '已取消收藏' });
-    await refreshSubjectStats();
-  } catch (e) {
-    showToast({ type: 'fail', message: e instanceof Error ? e.message : '操作失败' });
-  }
-}
-
-function typeName(type: string) {
-  return ({ single: '单选题', multiple: '多选题', judge: '判断题', fill: '填空题' } as Record<string, string>)[type] || type || '题目';
-}
-
-function answerDisplay(question: any) {
-  return answerArrayDisplay(question, question.answer);
-}
-
-function answerArrayDisplay(question: any, value: unknown) {
-  const answers = Array.isArray(value) ? value.map((item: unknown) => String(item)) : [];
-  return answers
-    .map((answer: string) => {
-      const option = (question.options || []).find((item: any) => {
-        if (question.type === 'judge') return judgeAnswerKey(item.key) === judgeAnswerKey(answer) || judgeAnswerKey(item.keyLabel) === judgeAnswerKey(answer);
-        return item.key === answer || item.keyLabel === answer;
-      });
-      if (option) return `${optionKeyDisplay(option, question.type)}. ${option.text}`;
-      if (question.type === 'judge') return `${judgeAnswerKey(answer)}. ${judgeOptionDisplay(answer)}`;
-      return answer;
-    })
-    .join('，') || '';
-}
-</script>
+</style>

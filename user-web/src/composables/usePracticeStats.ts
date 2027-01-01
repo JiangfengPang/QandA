@@ -1,31 +1,31 @@
-import { computed, ref } from 'vue';
+import { computed, shallowRef } from 'vue';
 import { showConfirmDialog, showToast } from 'vant';
 import { api } from '../api/request';
 import { useAuthStore } from '../stores/auth';
-import type { LearningAdvice, StatsPayload, SubjectStat } from '../types/stats';
-import { answeredCountForDisplay, completionRateForDisplay, defaultStatsPayload } from '../types/stats';
+import type { LearningAdvice, StatsPayload } from '../types/stats';
+import { answeredCountForDisplay, completionRateForDisplay, defaultStatsPayload, gradedTotal } from '../types/stats';
 import { formatDuration } from '../utils/duration';
 import { clearPendingAnswerQueue } from '../utils/pendingAnswerQueue';
 import { requestPendingAnswerSessionFlush } from '../utils/pendingAnswerSync';
-
-export function subjectProgress(subject: SubjectStat) {
-  const total = Number(subject.totalQuestionCount || 0);
-  if (!total) return 0;
-  return Math.min(100, Math.round((Number(subject.answerCount || 0) / total) * 100));
-}
+import { clearPracticeResumesForUser } from '../utils/practiceResume';
 
 export function usePracticeStats() {
   const auth = useAuthStore();
-  const loading = ref(true);
-  const clearing = ref(false);
-  const stats = ref<StatsPayload>(defaultStatsPayload());
+  const loading = shallowRef(true);
+  const clearing = shallowRef(false);
+  const loadError = shallowRef('');
+  const stats = shallowRef<StatsPayload>(defaultStatsPayload());
+  let requestId = 0;
   const displayAnswerCount = computed(() => answeredCountForDisplay(stats.value));
+  const gradedQuestionCount = computed(() => gradedTotal(stats.value));
   const completionRate = computed(() => completionRateForDisplay(stats.value));
   const pendingAnswerUserKey = computed(() => auth.user?.id || auth.user?.email || auth.user?.username || '');
 
-  const unansweredCount = computed(() => Math.max(Number(stats.value.totalQuestionCount || 0) - displayAnswerCount.value, 0));
-  const studyDurationLabel = computed(() => formatDuration(Number(stats.value.totalDurationSeconds || 0)));
-  const answerProgressSubText = computed(() => `完成度 ${completionRate.value}%`);
+  const unansweredCount = computed(() => Math.max(gradedQuestionCount.value - displayAnswerCount.value, 0));
+  const durationParts = computed(() => {
+    const text = formatDuration(stats.value.totalDurationSeconds);
+    return Array.from(text.matchAll(/(\d+)(\D+)/g), ([, value, unit]) => ({ value, unit }));
+  });
 
   const wrongDistribution = computed(() => {
     return [...(stats.value.subjectStats || [])]
@@ -34,8 +34,6 @@ export function usePracticeStats() {
       .slice(0, 6);
   });
 
-  const hasWrongDistribution = computed(() => wrongDistribution.value.length > 0);
-
   const subjectMasteryList = computed(() => {
     return [...(stats.value.subjectStats || [])]
       .sort((a, b) => {
@@ -43,8 +41,7 @@ export function usePracticeStats() {
         const bw = Number(b.wrongQuestionCount || 0);
         if (bw !== aw) return bw - aw;
         return Number(b.answerCount || 0) - Number(a.answerCount || 0);
-      })
-      .slice(0, 8);
+      });
   });
 
   const learningAdvice = computed<LearningAdvice[]>(() => {
@@ -55,8 +52,8 @@ export function usePracticeStats() {
       advice.push({
         type: 'danger',
         icon: 'warning',
-        title: `优先复习 ${topWrong.name}`,
-        desc: `该科目当前有 ${topWrong.wrongQuestionCount || 0} 道错题，建议先进入复盘页集中处理。`
+        title: `先复习《${topWrong.name}》`,
+        desc: `还有 ${topWrong.wrongQuestionCount} 道错题，重做时试着说出每个选项的理由。`
       });
     }
 
@@ -64,26 +61,41 @@ export function usePracticeStats() {
       advice.push({
         type: 'warn',
         icon: 'percent',
-        title: '先降速度，再提正确率',
-        desc: `当前正确率为 ${stats.value.accuracy || 0}%，建议每题看完解析后再进入下一题。`
+        title: '每做完一题，先看解析',
+        desc: '试着找出遗漏的条件，再进入下一题。'
       });
     }
 
-    if (unansweredCount.value > 0) {
+    if (unansweredCount.value && !stats.value.answerCount && !displayAnswerCount.value) {
       advice.push({
         type: 'blue',
         icon: 'practice',
-        title: '继续推进未做题',
-        desc: `还有 ${unansweredCount.value} 道题未完成，可以从题库页继续顺序练习。`
+        title: '从一个熟悉的单元开始',
+        desc: '在题库里选一门课，先做几道题。每次作答后，都可以在这里查看练习进度。'
+      });
+    } else if (unansweredCount.value > 0) {
+      advice.push({
+        type: 'blue',
+        icon: 'practice',
+        title: `还有 ${unansweredCount.value} 道题未做`,
+        desc: '从正在学习的单元继续顺序练习。'
       });
     }
 
-    if (!advice.length) {
+    if (!advice.length && !gradedQuestionCount.value && stats.value.totalQuestionCount) {
+      advice.push({
+        type: 'blue',
+        icon: 'practice',
+        title: '打开题库自主复习',
+        desc: '简答题和文档可随时查看，不计入完成度和正确率。'
+      });
+    } else if (!advice.length) {
+      const finished = gradedQuestionCount.value < stats.value.totalQuestionCount ? '可判分题目已练完' : '全部题目已练完';
       advice.push({
         type: 'ok',
         icon: 'sparkle',
-        title: '当前状态不错',
-        desc: '暂时没有明显薄弱项，可以继续保持日常练习节奏。'
+        title: gradedQuestionCount.value ? finished : '暂无可练习的题目',
+        desc: stats.value.totalQuestionCount ? '用随机练习打乱题目顺序，看看哪些知识点还需要巩固。' : '题库更新后，可以在这里查看每门课的进度。'
       });
     }
 
@@ -91,14 +103,21 @@ export function usePracticeStats() {
   });
 
   async function loadStats(options: { silent?: boolean } = {}) {
+    const id = ++requestId;
     if (!options.silent) loading.value = true;
     try {
       await requestLocalPendingAnswerFlush();
-      stats.value = await api.get<StatsPayload>('/practice/stats');
+      const response = await api.get<StatsPayload>('/practice/stats');
+      if (id !== requestId) return;
+      stats.value = { ...defaultStatsPayload(), ...response };
+      loadError.value = '';
     } catch (error) {
-      showToast({ type: 'fail', message: error instanceof Error ? error.message : '统计加载失败' });
+      if (id !== requestId) return;
+      const message = error instanceof Error ? error.message : '统计加载失败，请稍后重试';
+      if (options.silent) showToast({ type: 'fail', message });
+      else loadError.value = message;
     } finally {
-      if (!options.silent) loading.value = false;
+      if (id === requestId) loading.value = false;
     }
   }
 
@@ -109,10 +128,13 @@ export function usePracticeStats() {
   }
 
   async function clearRecords() {
+    const userKey = pendingAnswerUserKey.value;
+    if (!userKey) return;
     try {
       await showConfirmDialog({
         title: '清空记录',
-        message: '将清空当前账号的答题记录、错题和收藏，是否继续？',
+        message: '将删除当前账号的答题记录、错题、收藏、练习和背题进度，包括简答题作答内容和本机草稿。清空后无法恢复。',
+        confirmButtonColor: '#bd3b3b',
         confirmButtonText: '确认清空',
         cancelButtonText: '取消'
       });
@@ -120,11 +142,14 @@ export function usePracticeStats() {
       return;
     }
 
+    if (pendingAnswerUserKey.value !== userKey) return;
     clearing.value = true;
     try {
       await api.delete('/practice/records');
-      if (pendingAnswerUserKey.value) clearPendingAnswerQueue(pendingAnswerUserKey.value);
-      showToast({ type: 'success', message: '记录已清空' });
+      clearPendingAnswerQueue(userKey);
+      const localCleared = clearPracticeResumesForUser(userKey);
+      if (localCleared) showToast({ type: 'success', message: '记录已清空' });
+      else showToast({ type: 'fail', message: '云端记录已清空，本机进度和草稿可能仍有保留。' });
       window.dispatchEvent(new Event('qanda:stats-updated'));
       await loadStats();
     } catch (error) {
@@ -137,18 +162,16 @@ export function usePracticeStats() {
   return {
     stats,
     loading,
+    loadError,
     clearing,
     displayAnswerCount,
+    gradedQuestionCount,
     completionRate,
-    unansweredCount,
-    studyDurationLabel,
-    answerProgressSubText,
+    durationParts,
     wrongDistribution,
-    hasWrongDistribution,
     subjectMasteryList,
     learningAdvice,
     loadStats,
-    requestLocalPendingAnswerFlush,
     clearRecords
   };
 }

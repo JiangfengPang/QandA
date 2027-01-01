@@ -10,7 +10,15 @@
     "test": "node --import tsx --test tests/**/*.test.ts"
   },
   "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
     "@element-plus/icons-vue": "^2.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@lucide/vue": "^1.94.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "dompurify": "^3.2.4",
     "echarts": "^5.5.1",
@@ -19,11 +27,11 @@
     "katex": "^0.17.0",
     "markdown-it": "^14.1.0",
     "pinia": "^2.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
     "vite": "^6.0.3",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0",
-    "typescript": "^5.7.2",
-    "vue-tsc": "^2.1.10",
-    "tsx": "^4.19.2"
+    "vue-tsc": "^2.1.10"
   }
 }

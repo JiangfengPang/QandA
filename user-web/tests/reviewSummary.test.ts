@@ -50,3 +50,19 @@ test('review summary uses short cache for repeated reads', async () => {
   assert.equal(first.wrongQuestionCount, 1);
   assert.equal(second.wrongQuestionCount, 1);
 });
+
+test('a late response cannot undo a review summary refresh', async () => {
+  clearReviewSummaryCache();
+  let finish!: () => void;
+  const before = fetchPracticeReviewSummary('user-a', {}, {
+    fetcher: () => new Promise(resolve => {
+      finish = () => resolve({ wrongQuestionCount: 5, favoriteCount: 0 });
+    })
+  });
+  clearReviewSummaryCache('user-a');
+  const fetcher = async () => ({ wrongQuestionCount: 0, favoriteCount: 0 });
+  await fetchPracticeReviewSummary('user-a', {}, { fetcher });
+  finish();
+  await before;
+  assert.equal((await fetchPracticeReviewSummary('user-a', {}, { fetcher })).wrongQuestionCount, 0);
+});

@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "node scripts/run-with-env.mjs --mode test node --import tsx --test src/**/*.test.ts",
     "start": "node scripts/run-with-env.mjs --mode production node dist/server.js",
+    "mail:check": "node scripts/run-with-env.mjs --mode production node dist/scripts/checkMail.js",
     "prisma:generate": "node scripts/run-with-env.mjs --mode production prisma generate",
     "prisma:migrate": "node scripts/run-with-env.mjs --mode development prisma migrate dev --name init",
     "prisma:push": "node scripts/run-with-env.mjs --mode development prisma db push",

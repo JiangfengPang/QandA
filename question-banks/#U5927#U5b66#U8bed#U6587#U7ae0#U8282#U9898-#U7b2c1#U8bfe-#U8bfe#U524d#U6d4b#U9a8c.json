@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "庄子显灵记",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "小说"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "散文"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "诗剧"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "话剧"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "college-chinese-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "季羡林",
@@ -65,12 +59,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -82,7 +74,6 @@
     {
       "id": "college-chinese-pretest-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序",
@@ -93,22 +84,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "“序”也作“叙”或称“引”，一般写在书籍或文章前面，列于书后的称为“跋”或“后序”。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "古代的序除了书序外，另有一种序是惜别赠言的文字，叫作“赠序”。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "书序的作用在于作者向读者推荐自己的著作，说明写作过程、写作目的、著作的主要内容、作者的情况等。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“赠序”的内容多是对于所赠亲友的赞许、推重或勉励之辞。"
         }
       ],

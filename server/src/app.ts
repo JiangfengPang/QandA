@@ -8,6 +8,8 @@ import practiceRouter from './routes/practice.js';
 import presenceRouter from './routes/presence.js';
 import adminRouter from './routes/admin.js';
 import { errorHandler, notFound } from './middleware/error.js';
+import { decodeBankJson, maxImportBytes } from './skills/qanda-import/scripts/format.js';
+import { fail } from './utils/http.js';
 
 function isIpv4Host(hostname: string) {
   const parts = hostname.split('.');
@@ -54,6 +56,17 @@ export function createApp() {
     return next();
   });
   app.use(cors({ origin: true, credentials: true }));
+  // Read these two requests before express.json can discard duplicate answer keys.
+  app.post(['/api/admin/import/preview', '/api/admin/import/json'],
+    express.raw({ type: 'application/json', limit: maxImportBytes }), (req, res, next) => {
+      try {
+        if (!Buffer.isBuffer(req.body)) return fail(res, '请以 application/json 提交题库。');
+        req.body = decodeBankJson(req.body);
+      } catch (error) {
+        return fail(res, error instanceof Error ? error.message : '无法读取导入文件。');
+      }
+      next();
+    });
   app.use(express.json({ limit: '5mb' }));
 
   app.use('/uploads', express.static(path.resolve(process.cwd(), env.uploadDir), {

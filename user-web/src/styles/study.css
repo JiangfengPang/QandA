@@ -1,0 +1,165 @@
+@font-face {
+  font-family: 'DM Sans Variable';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  --ink: #18253e;
+  --muted: #637087;
+  --accent: #295ce5;
+  --accent-active: #1e46bf;
+  --line: #e5eaf1;
+  --wash: #f4f7fc;
+  --study-header-height: 76px;
+  --study-gutter: clamp(24px, 5vw, 80px);
+  --study-nav-clearance: 0px;
+}
+
+html:has(.study-shell) {
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--study-header-height) + 16px);
+  scroll-padding-bottom: calc(var(--study-nav-clearance) + 16px);
+}
+
+/* Let a 320px viewport fit the page and the reserved scrollbar together. */
+:is(html, body, #app):has(.study-shell) {
+  min-width: 0;
+}
+
+html:has(.study-shell, .access-shell),
+body:has(.study-shell, .access-shell),
+#app:has(.study-shell, .access-shell) {
+  background: white;
+  overflow: visible;
+}
+
+.study-shell,
+.access-shell {
+  --van-primary-color: var(--accent);
+  color: var(--ink);
+  font: 16px/1.55 'DM Sans Variable', var(--qx-font-sans);
+  min-height: 100vh;
+  min-height: 100svh;
+  text-autospace: no-autospace;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app :is(.study-shell, .access-shell) :where(input, button, textarea, select) {
+  font-family: inherit;
+}
+
+:is(.study-shell, .access-shell) :where(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+}
+
+:is(.study-shell, .access-shell) :where(h1, h2, h3) {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+:is(.study-shell, .access-shell) :where(button, a, input, select, summary) {
+  touch-action: manipulation;
+}
+
+:is(.study-shell, .access-shell) :where(button) {
+  color: inherit;
+  padding: 0;
+}
+
+:is(.study-shell, .access-shell) :focus-visible {
+  outline: 3px solid #668af1;
+  outline-offset: 3px;
+}
+
+:is(.study-shell, .access-shell) :where(.lucide) {
+  flex: none;
+  stroke-width: 1.85;
+}
+
+.study-width {
+  width: min(1160px, 100% - max(var(--study-gutter), env(safe-area-inset-left)) - max(var(--study-gutter), env(safe-area-inset-right)));
+  margin-inline: auto;
+}
+
+.study-main {
+  padding-block: 42px calc(60px + var(--study-nav-clearance));
+}
+
+.study-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.study-heading h1 {
+  font-size: clamp(26px, 2.35vw, 32px);
+  font-weight: 680;
+  letter-spacing: -.025em;
+}
+
+.study-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #d6deeb;
+  border-radius: 9px;
+  color: var(--ink);
+  background-color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 550;
+  text-align: center;
+  transition: color .16s, border-color .16s, background-color .16s;
+}
+
+.study-button--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+@media (hover: hover) {
+  .study-button:where(:not(:disabled)):hover {
+    border-color: #a3b7e9;
+    background-color: var(--wash);
+    color: var(--accent-active);
+  }
+  .study-button--primary:where(:not(:disabled)):hover {
+    border-color: var(--accent-active);
+    background-color: var(--accent-active);
+    color: #fff;
+  }
+}
+
+.study-button:active:not(:disabled) {
+  filter: brightness(.94);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --study-gutter: clamp(16px, 5vw, 26px);
+    --study-header-height: calc(60px + env(safe-area-inset-top));
+    --study-nav-clearance: calc(66px + env(safe-area-inset-bottom));
+  }
+  .study-main { padding-block: 24px calc(32px + var(--study-nav-clearance)); }
+  .study-heading { margin-bottom: 22px; }
+  .study-button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.study-shell, .access-shell) *,
+  :is(.study-shell, .access-shell) *::before,
+  :is(.study-shell, .access-shell) *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

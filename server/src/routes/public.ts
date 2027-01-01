@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../db/prisma.js';
 import { authRequired } from '../middleware/auth.js';
 import { getBankQuestions, getSubjectQuestions } from '../services/questionService.js';
-import { effectiveQuestionCount, getBanksProgress } from '../services/progressService.js';
+import { effectiveQuestionCount, getBanksProgress, gradedQuestionCount } from '../services/progressService.js';
 import { waitForPracticeAnswersForUser } from '../services/practiceAnswerQueueService.js';
 import { ok, fail } from '../utils/http.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -103,6 +103,7 @@ router.get('/subjects/:subjectId/banks', authRequired, asyncHandler(async (req, 
       name: bank.name,
       description: bank.description,
       questionCount: effectiveQuestionCount(bank.questions),
+      gradedQuestionCount: gradedQuestionCount(bank.questions),
       answeredCount,
       correctCount,
       accuracy,

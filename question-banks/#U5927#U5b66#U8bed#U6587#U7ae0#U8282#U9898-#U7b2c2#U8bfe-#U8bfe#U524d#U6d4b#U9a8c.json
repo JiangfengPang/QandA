@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-unit-2-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言",
@@ -28,22 +27,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "语族 → 语支 → 语系 → 语言 → 方言"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "语系 → 语族 → 语支 → 语言 → 方言"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "语族 → 语系 → 语言 → 语支 → 方言"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "语系 → 语族 → 语言 → 语支 → 方言"
         }
       ],
@@ -55,7 +50,6 @@
     {
       "id": "college-chinese-unit-2-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言",
@@ -67,22 +61,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "印欧语系"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "阿尔泰诸语"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "亚非语系"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "汉藏语系"
         }
       ],
@@ -94,7 +84,6 @@
     {
       "id": "college-chinese-unit-2-pretest-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言",
@@ -106,22 +95,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "语言的客观存在形式首先是有声的口头语言"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "语言是人们说出来的话"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "语言是一个符号系统"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "语言是一种社会现象"
         }
       ],

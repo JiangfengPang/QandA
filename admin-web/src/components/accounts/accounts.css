@@ -1,0 +1,74 @@
+.accounts-page {
+  min-width: 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.accounts-page .account-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.accounts-page .account-table {
+  table-layout: fixed;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  color: #394b64;
+}
+.account-table td, .account-table th {
+  padding: 8px clamp(6px, 0.8cqw, 14px);
+  white-space: nowrap;
+}
+.account-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 42px;
+  font-weight: 500;
+  color: #52647f;
+  font-size: 13px;
+  background: var(--subtle);
+}
+.account-table th:first-child { border-radius: 8px 0 0 8px; }
+.account-table th:last-child { border-radius: 0 8px 8px 0; }
+.account-table td {
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.account-table tbody tr:hover td { background: #f8faff; }
+.account-table tbody tr.picked td { background: #f2f6ff; }
+.account-table th:last-child, .account-table td:last-child { padding-right: 14px; text-align: right; }
+.account-table .account-date { color: var(--muted); font-size: 13px; }
+.account-table .account-link {
+  color: var(--blue);
+  font-weight: 500;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.account-table .account-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.account-table .account-link.stop { color: var(--danger); }
+.account-table .account-link:disabled { color: var(--muted); opacity: .8; cursor: default; }
+.account-table .account-link:disabled:hover { text-decoration: none; }
+.account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.account-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #97a5b9; }
+.account-status.active { color: var(--green); }
+.account-status.active::before { background: #11a477; }
+.accounts-page .account-results[aria-busy=true] { opacity: .55; }
+.accounts-page .account-results { transition: opacity .14s ease; }
+.account-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}

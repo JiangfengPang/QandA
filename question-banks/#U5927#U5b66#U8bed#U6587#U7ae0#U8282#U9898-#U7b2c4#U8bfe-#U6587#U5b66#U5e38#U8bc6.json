@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《史记》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《战国策》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《资治通鉴》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《左传》"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "我国最早的国别体、纪传体、断代体史书，分别是《国语》《史记》《汉书》《春秋》是我国第一部叙事详备的编年体史书。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "我国古典文学的形式多种多样，诗歌包括诗、词、曲等，散文有叙事、记游、说理、抒情等类别，小说有笔记、传奇、平话、章回小说等体裁，戏曲有杂剧(北曲)、南曲等"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "散曲是金、元两代兴起、从“词”蜕化出来的一种歌曲，体式和词相近，较为自由，可以在字数定格外加衬字，较多地使用口语，有小令和套数两种形式"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "唐代小说称“传奇”，明代的戏剧也称“传奇”，汤显祖的《牡丹亭》就是明代传奇的杰出作品"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "李白"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "白居易"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "骆宾王"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "李商隐"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "历史剧往往注重剧情和史实的吻合，郭沫若却独辟蹊径，超越了史实的局限，以达到借古讽今的目的，如历史剧《屈原》。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "我国“五四”新文化运动以前的文学叫古典文学。在古典文学中，先秦散文、两汉史传文学、唐诗、宋词、元曲、明清小说，代表了各个时期文学的最高成就。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "我国古代有些文学形式，在不同朝代所指有别，如“传奇”，唐宋时代是指文言短篇小说，明清时代也可指戏曲作品;“乐府”，汉代可指民歌，宋代也可指词。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "唐传奇的出现，标志着我国古典小说的成熟，著名的传奇有李朝威的《莺莺传》、元稹的《柳毅传》等。"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "古体诗和近体诗是从诗的音律角度来划分的，二者的区别是:近体诗的行数、字数和用韵不固定，古体诗的行数、字数和用韵固定。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "词分小令、中调和长调，这是依据字数的多少来划分的。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "中国古代戏剧以“戏”和“曲”为主要因素，称为“戏曲”。主要包括南戏、杂剧、传奇及各种地方戏。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“赋”是我国古代一种文体，它讲求文采、韵律，兼具诗歌和散文的性质。著名的赋有杜牧的《阿房宫赋》、苏轼的《前赤壁赋》和欧阳修的《秋声赋》等。"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-4-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "4-文学常识小测试",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "马致远是元曲四大家之一"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "小李杜是指唐代诗人李白和杜甫，大李杜是指晚唐诗人李商隐和杜牧"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "建安文学“三曹”是指曹操、曹丕、曹植"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《狂人日记》是我国第一篇白话小说"
         }
       ],

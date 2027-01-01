@@ -16,7 +16,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "足够地;适当地"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "很少地"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "快速地"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "缓慢地"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "增加"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "调整;调节"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "减少"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "删除"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "债务"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "资产;财产"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "损失"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "费用"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "无能力的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "有能力的;能胜任的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "懒惰的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "忙碌的"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "扩展"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "连接"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "分散"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "压缩;精简"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "盈余"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "赤字;亏损"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "收入"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "利润"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "区分;辨别"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "混淆"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "混合"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "忽视"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "低于"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "等于"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "超过;超出"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "接近"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "模糊的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "大概的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "精确的;准确的"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "熟练;精通"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "新手状态"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "错误操作"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "业余爱好"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "are obliged to"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "look after"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "care for"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "abandon"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "get over"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "get forward to"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "get serious about"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "get through with"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "run into"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "run out of"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "run after"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "run over"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "ignore"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "mix up"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "compare with"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "distinguish between"
         }
       ],
@@ -548,7 +478,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -559,22 +488,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "failed to support"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "fresh from"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "focused only on"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "opposed to"
         }
       ],
@@ -586,7 +511,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-016",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -597,22 +521,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "always right"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "silent in"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "apologize"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "allergic to"
         }
       ],
@@ -624,7 +544,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-017",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -635,22 +554,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "surplus"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "habit"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "deficit"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "cycle"
         }
       ],
@@ -662,7 +577,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-018",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -673,22 +587,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "confuse"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "destroy"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "distinguish"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "Create"
         }
       ],
@@ -700,7 +610,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-019",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -711,22 +620,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "challenge"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "mistake"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "reward"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "asset"
         }
       ],
@@ -738,7 +643,6 @@
     {
       "id": "subject-bmu0zf-unit-x8jc3w-020",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第一单元",
@@ -749,22 +653,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "randomly"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "adequately"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "partially"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "Temporarily"
         }
       ],

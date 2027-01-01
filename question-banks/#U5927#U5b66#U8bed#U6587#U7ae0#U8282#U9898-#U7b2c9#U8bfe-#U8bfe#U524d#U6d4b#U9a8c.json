@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-9-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-课前测试题",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "教育目的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "教学观念"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "课程设置"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "教学目标"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-9-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-课前测试题",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "通专兼顾"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "通才教育"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "重“专”轻“通”"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "专才教育"
         }
       ],
@@ -100,18 +90,6 @@
       ],
       "score": 33.4,
       "question": "文章认为，整个社会长期被金钱第一、专家至上、高速发展等急功近利的观念所困扰，这使“专才”的培养大受影响，“通才”的制造仍在进行。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],

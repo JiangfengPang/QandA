@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-xu-er-pian-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序",
@@ -27,12 +26,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -44,7 +41,6 @@
     {
       "id": "college-chinese-xu-er-pian-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "天人合一",
@@ -55,12 +51,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -72,7 +66,6 @@
     {
       "id": "college-chinese-xu-er-pian-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "陈省身",
@@ -83,22 +76,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "东方与西方间的新式战争"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人与自然的冲突"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "中国文化与西方文化冲突"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "国家与国家间的新式战争"
         }
       ],
@@ -110,7 +99,6 @@
     {
       "id": "college-chinese-xu-er-pian-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "季羡林"
@@ -120,22 +108,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学界泰斗"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "国学大师"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "国宝"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文化昆仑"
         }
       ],
@@ -147,7 +131,6 @@
     {
       "id": "college-chinese-xu-er-pian-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "陈省身",
@@ -158,22 +141,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "暗示范曾作品的重大价值"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "说明自己和爱因斯坦的关系"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "说明爱因斯坦博学"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "暗示中西文化互相融会的价值"
         }
       ],
@@ -185,7 +164,6 @@
     {
       "id": "college-chinese-xu-er-pian-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "庄子显灵记",
@@ -196,22 +174,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "庄子"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "陈省身"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "季羡林"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "范曾"
         }
       ],
@@ -223,7 +197,6 @@
     {
       "id": "college-chinese-xu-er-pian-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "陈省身",
@@ -234,22 +207,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "层次明晰"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "言约旨远"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "委婉含蓄"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文辞跳荡"
         }
       ],
@@ -261,7 +230,6 @@
     {
       "id": "college-chinese-xu-er-pian-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "天人合一"
@@ -271,22 +239,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "天地与我并生，而万物与我为一"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人定胜天"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "征服自然，改造自然"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "人类在大自然面前翘尾巴"
         }
       ],
@@ -298,7 +262,6 @@
     {
       "id": "college-chinese-xu-er-pian-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "字词"
@@ -308,22 +271,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "翘尾巴 关健 灵犀"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "弊端 陶醉 报负"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "遐想 精湛 深邃"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "造旨 气概 涉及"
         }
       ],
@@ -335,7 +294,6 @@
     {
       "id": "college-chinese-xu-er-pian-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "课文主旨"
@@ -345,22 +303,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "在对待人与自然的关系问题上，东西方文化的差异"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "对范曾的著作的主要内容进行评述"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "对西方著名人物的哲学思想进行评价"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "对庄子显灵事件的评价"
         }
       ],
@@ -372,7 +326,6 @@
     {
       "id": "college-chinese-xu-er-pian-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "字音"
@@ -382,22 +335,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "弊端(bì duān) 庶几(shù jǐ)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "溽暑(rǔ shǔ) 遐想(xiá xiǎng)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "处理(chǔ lǐ) 付梓(fù zǐ)"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "灵犀(lín xī) 效颦(xiào píng)"
         }
       ],
@@ -409,7 +358,6 @@
     {
       "id": "college-chinese-xu-er-pian-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "李商隐",
@@ -420,12 +368,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -437,7 +383,6 @@
     {
       "id": "college-chinese-xu-er-pian-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "报任安书",
@@ -448,22 +393,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《论语》；《春秋》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《报仁安书》；《史记》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《训俭示康》；《资治通鉴》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《秋水》；《齐物论》"
         }
       ],
@@ -475,7 +416,6 @@
     {
       "id": "college-chinese-xu-er-pian-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序"
@@ -485,22 +425,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《兰亭集序》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《伶官传序》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《送东阳马生序》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《<呐喊>自序》"
         }
       ],
@@ -512,7 +448,6 @@
     {
       "id": "college-chinese-xu-er-pian-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "季羡林",
@@ -523,22 +458,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "科学对我们的生活产生了重大的、积极的影响"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "我们应该警惕西方人对待自然的观念"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "东方文化落后于西方文化"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "我们同五百年前的人已经不一样了"
         }
       ],
@@ -550,7 +481,6 @@
     {
       "id": "college-chinese-xu-er-pian-016",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序一",
@@ -562,12 +492,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "错误"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "正确"
         }
       ],
@@ -579,7 +507,6 @@
     {
       "id": "college-chinese-xu-er-pian-017",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "歌德",
@@ -590,12 +517,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -607,7 +532,6 @@
     {
       "id": "college-chinese-xu-er-pian-018",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "季羡林",
@@ -618,12 +542,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "错误"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "正确"
         }
       ],
@@ -635,7 +557,6 @@
     {
       "id": "college-chinese-xu-er-pian-019",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "陈省身",
@@ -646,12 +567,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "错误"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "正确"
         }
       ],
@@ -663,7 +582,6 @@
     {
       "id": "college-chinese-xu-er-pian-020",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "观点比较"
@@ -673,22 +591,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "序一作者（季羡林）读了《庄子显灵记》引发了对人与自然关系的思考，序二作者（陈省身）希望范曾再写一本《老子显灵记》。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "序一作者（季羡林）介绍了与范曾认识的经过，序二作者（陈省身）没有介绍。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "序一作者（季羡林）认为《庄子显灵记》体现了范曾哲学思想，序二作者（陈省身）认为《庄子显灵记》有杜甫诗的气概。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "序一作者（季羡林）认为西方近几百年征服自然的做法是错的，而序二作者（陈省身）则认为西方近五百年的科技发展是伟大的，改变了人类。"
         }
       ],

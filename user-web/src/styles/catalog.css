@@ -1,0 +1,34 @@
+.catalog-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(240px, 41vh, 430px);
+  gap: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.catalog-notice > svg {
+  margin-bottom: 6px;
+  color: #8495af;
+  stroke-width: 1.5;
+}
+
+.catalog-notice h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.catalog-notice p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.catalog-notice .study-button {
+  margin-top: 8px;
+}

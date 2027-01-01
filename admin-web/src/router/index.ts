@@ -20,18 +20,24 @@ const router = createRouter({
         { path: 'admins', name: '管理员账号', component: () => import('../views/AdminUserView.vue') },
         { path: 'settings', name: '安全设置', component: () => import('../views/SettingsView.vue') }
       ]
-    }
+    },
+    { path: '/:pathMatch(.*)*', redirect: '/dashboard' }
   ]
 });
 
 router.beforeEach(async (to) => {
   if (to.name === 'login') return true;
-  if (!getToken()) return { name: 'login' };
+  const login = { name: 'login', query: { redirect: to.fullPath } };
+  if (!getToken()) return login;
   const auth = useAuthStore();
   if (!auth.user) {
-    try { await auth.fetchMe(); } catch { auth.logout(); return { name: 'login' }; }
+    try { await auth.fetchMe(); } catch { auth.logout(); return login; }
   }
   return true;
+});
+
+router.afterEach((to, _, failure) => {
+  if (!failure) document.title = (to.name === 'login' ? '管理员登录' : String(to.name)) + ' · QandA 管理端';
 });
 
 export default router;

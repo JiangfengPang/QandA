@@ -37,8 +37,29 @@ const actionLabels: Record<string, string> = {
   UPDATE_QUESTION: '修改题目',
   DELETE_QUESTION: '删除题目',
   IMPORT_QUESTIONS: '导入题库',
+  UPLOAD_MARKDOWN_IMAGE: '上传文档图片',
   ADMIN_WRITE: '后台写操作'
 };
+
+// Older generic writes store the HTTP method and path as their summary.
+// Resolve their readable labels consistently for both display and search.
+const writeLabels = [
+  { method: 'PUT', path: '/api/admin/system/controls', label: '修改系统控制' },
+  { method: 'POST', path: '/api/admin/announcements', label: '新增公告' },
+  { method: 'PUT', path: '/api/admin/announcements/', label: '修改公告' },
+  { method: 'DELETE', path: '/api/admin/announcements/', label: '删除公告' },
+  { method: 'POST', path: '/api/admin/reading-passages', label: '保存阅读理解' }
+];
+
+export function auditTitle(row: { action: string; method: string; path: string; summary: string }) {
+  if (row.action !== 'ADMIN_WRITE') return row.summary;
+  return writeLabels.find(entry => row.method === entry.method && row.path.startsWith(entry.path))?.label ?? row.summary;
+}
+
+export function auditTitleMatches(keyword: string): Prisma.AdminOperationLogWhereInput[] {
+  return writeLabels.filter(entry => entry.label.includes(keyword))
+    .map(({ method, path }) => ({ action: 'ADMIN_WRITE', method, path: { startsWith: path } }));
+}
 
 function pathTarget(path: string, pattern: RegExp) {
   const value = path.match(pattern)?.[1];
@@ -73,6 +94,10 @@ function describeAdminOperation(method: string, path: string, body: unknown): Au
         summary: count ? `${label}：${count} 人` : label,
         targetType: 'student-batch'
       };
+    }
+    const tutor = typeof body === 'object' && body !== null ? (body as Record<string, unknown>).aiTutorEnabled : undefined;
+    if (typeof tutor === 'boolean') {
+      return { action: 'UPDATE_STUDENT', summary: tutor ? '授权 AI 讲题' : '撤销 AI 讲题', targetType: 'student', targetId };
     }
     const enabled = typeof body === 'object' && body !== null ? (body as Record<string, unknown>).isActive : undefined;
     return {
@@ -131,6 +156,9 @@ function describeAdminOperation(method: string, path: string, body: unknown): Au
   if (normalizedMethod === 'POST' && /\/admin\/import\/json$/.test(path)) {
     return { action: 'IMPORT_QUESTIONS', summary: '导入题库数据', targetType: 'question-bank' };
   }
+  if (normalizedMethod === 'POST' && /\/admin\/markdown\/images$/.test(path)) {
+    return { action: 'UPLOAD_MARKDOWN_IMAGE', summary: '上传文档图片', targetType: 'markdown-image' };
+  }
 
   return {
     action: 'ADMIN_WRITE',
@@ -139,7 +167,8 @@ function describeAdminOperation(method: string, path: string, body: unknown): Au
 }
 
 function changedFields(body: unknown) {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) return [];
+  // Enumerating a binary upload would allocate one field name per byte.
+  if (!body || typeof body !== 'object' || Array.isArray(body) || Buffer.isBuffer(body)) return [];
   const hidden = /(password|code|answer|stem|explanation|payload|options|raw)/i;
   return Object.keys(body as Record<string, unknown>).filter((key) => !hidden.test(key)).slice(0, 20);
 }

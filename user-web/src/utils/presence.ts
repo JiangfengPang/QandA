@@ -12,7 +12,9 @@ let heartbeatInFlight = false;
 let started = false;
 let heartbeatIntervalMs = DEFAULT_PRESENCE_HEARTBEAT_INTERVAL_MS;
 
+let onTutorAccess: ((enabled: boolean) => void) | undefined;
 type HeartbeatResponse = {
+  aiTutorEnabled?: boolean;
   alive: boolean;
   sessionId: string;
   heartbeatIntervalMs?: number;
@@ -72,6 +74,7 @@ async function sendHeartbeat(reason: string) {
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), PRESENCE_HEARTBEAT_TIMEOUT_MS);
   try {
+    const notify = onTutorAccess;
     const response = await request<HeartbeatResponse>('/presence/heartbeat', {
       method: 'POST',
       body: JSON.stringify({
@@ -81,6 +84,7 @@ async function sendHeartbeat(reason: string) {
       signal: controller.signal
     });
     updateHeartbeatInterval(response);
+    if (typeof response?.aiTutorEnabled === 'boolean' && notify === onTutorAccess) notify?.(response.aiTutorEnabled);
   } catch {
     // 在线心跳不能影响正常答题流程；下一轮心跳会继续修复状态。
   } finally {
@@ -132,7 +136,8 @@ function detachListeners() {
   window.removeEventListener('pagehide', handlePageHide);
 }
 
-export function startPresenceHeartbeat() {
+export function startPresenceHeartbeat(notify?: (enabled: boolean) => void) {
+  onTutorAccess = notify;
   if (started || !getToken()) return;
 
   started = true;
@@ -142,6 +147,7 @@ export function startPresenceHeartbeat() {
 
 export async function stopPresenceHeartbeat(options: { notify?: boolean } = {}) {
   const notify = options.notify ?? true;
+  onTutorAccess = undefined;
   const wasStarted = started;
   started = false;
 

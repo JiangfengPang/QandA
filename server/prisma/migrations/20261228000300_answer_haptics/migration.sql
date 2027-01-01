@@ -1,0 +1,1 @@
+ALTER TABLE `User` ADD COLUMN `answerHaptics` BOOLEAN NOT NULL DEFAULT true;

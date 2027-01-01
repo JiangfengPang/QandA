@@ -102,8 +102,10 @@ tar -xzf qanda-production.tar.gz
 cd qanda
 cp .env.production.example .env
 cp server/.env.production.example server/.env
-# 编辑 .env 和 server/.env，填入真实强密码、服务器 IP 或域名
+# 编辑 .env 和 server/.env，填入真实强密码、HTTPS 域名和邮件配置
+# 单独管理发信配置时，先安装 server/.env.production，见下方 QQ 邮箱验证码说明
 npm ci --no-audit --no-fund
+npm run mail:check
 npm run db:generate
 npm run db:migrate
 npm run prod:prune
@@ -156,7 +158,30 @@ sudo ALLOW_INSECURE_HTTP=1 QANDA_BOOTSTRAP_DATA=1 bash deploy/scripts/deploy-ip-
 - `.env.production.example`
 - `server/.env.production.example`
 
-不要上传或覆盖服务器真实 `.env`。
+不要把真实环境文件上传到仓库。更新程序时保留服务器已有配置。
+
+## QQ 邮箱验证码
+
+用户通过 QQ 邮箱和密码登录。注册、找回密码、修改密码和换绑邮箱使用邮件验证码。建议使用独立的发信账号，在 QQ 邮箱网页版的账号安全设置中开启 SMTP 服务并生成授权码。授权码仅用于后端发信。
+
+生产后端按进程环境变量、`server/.env.production`、`server/.env` 的顺序读取配置。可以把以下六项单独保存在 `server/.env.production`，让其他生产参数继续由 `server/.env` 提供。两个文件都不随发布包分发。开发环境仅使用开发配置。
+
+```dotenv
+SMTP_HOST="smtp.qq.com"
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=""
+SMTP_PASS=""
+SMTP_FROM=""
+```
+
+填入完整的 QQ 邮箱地址和对应的 SMTP 授权码。`SMTP_FROM` 留空时使用 `SMTP_USER`。请勿将授权码写入前端、命令行参数、示例文件或 Git。
+
+首次部署时通过 SSH 加密传输单独安装邮件配置到 `/opt/qanda/server/.env.production`。若目标文件已存在，保留其他配置，只更新所需的邮件字段。文件权限设为 `0600`，所有者应为运行后端的服务用户（默认 `qanda`）。升级时保留配置。确认服务器能出站访问 `smtp.qq.com` 的 TCP 465 端口，无需为它开入站端口。
+
+安装依赖后，在项目根目录以服务用户执行 `npm run mail:check`。源码部署需先运行 `npm run build --workspace server`，发布包已包含编译产物。该命令只验证 SMTP 配置、TLS 连接和账号认证，不需要数据库，也不会发邮件。需要实际投递时，执行 `npm run mail:check -- --send-self` 只向发件地址发送一封测试邮件，并核对收件箱与垃圾邮件。服务商接受邮件后可能仍有投递延迟。
+
+已有服务更新配置后需重启 `qanda-server`。上线验收时使用测试账号验证注册、密码登录、改密、找回密码和邮箱换绑。检查真实验证码能在 10 分钟内使用，生产接口响应不得包含开发验证码。
 
 ## 生产安全约束
 

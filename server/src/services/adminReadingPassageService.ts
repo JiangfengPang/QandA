@@ -21,6 +21,8 @@ const readingPassageSchema = z.object({
   score: z.number().min(0).max(10000).optional(),
   passageId: z.string().trim().min(1, '请输入阅读理解短文 ID').max(120),
   readingPassage: z.string().trim().min(1, '请输入阅读理解原文').max(500000),
+  // The editor submits the original group before any local additions/removals.
+  expected: z.array(z.object({ id: z.string().min(1), updatedAt: z.string().datetime() })).optional(),
   questions: z.array(readingPassageQuestionSchema).min(1, '请至少添加 1 道阅读理解小题').max(100)
 });
 
@@ -38,7 +40,7 @@ export async function getAdminReadingPassage(bankId: string, passageId: string) 
 
   const rows = await prisma.question.findMany({
     where: { bankId, type: 'reading' },
-    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
     include: { options: { orderBy: { sortOrder: 'asc' } } }
   });
   return rows.filter((row) => readingPassageId(row) === passageId);
@@ -59,60 +61,41 @@ export async function saveAdminReadingPassage(payload: unknown) {
   return prisma.$transaction(async (tx) => {
     const allReadingRows = await tx.question.findMany({
       where: { bankId: input.bankId, type: 'reading' },
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-      include: { options: { orderBy: { sortOrder: 'asc' } } }
+      select: { id: true, rawJson: true, updatedAt: true }
     });
     const existingRows = allReadingRows.filter((row) => readingPassageId(row) === input.passageId);
     const existingById = new Map(existingRows.map((row) => [row.id, row]));
-    const maxSortOrder = allReadingRows.reduce((max, row) => Math.max(max, row.sortOrder || 0), -1);
+    if (input.expected && (existingRows.length !== input.expected.length ||
+      input.expected.some(item => existingById.get(item.id)?.updatedAt.toISOString() !== item.updatedAt))) {
+      throw new HttpError('这篇阅读已被修改，请重新打开后再编辑', 409);
+    }
+    const last = await tx.question.aggregate({ where: { bankId: input.bankId }, _max: { sortOrder: true } });
+    let nextOrder = (last._max.sortOrder ?? -1) + 1;
     const usedIds = new Set<string>();
-    const savedIds: string[] = [];
 
-    for (let index = 0; index < input.questions.length; index += 1) {
-      const item = input.questions[index];
-      const existing = item.id ? existingById.get(item.id) : undefined;
-      const saved = existing
-        ? await tx.question.update({
-            where: { id: existing.id },
-            data: {
-              bankId: input.bankId,
-              legacyId: `${input.passageId}-${String(index + 1).padStart(3, '0')}`,
-              type: 'reading',
-              typeLabel: '阅读理解',
-              score: input.score ?? 0,
-              stem: input.stem,
-              answerJson: [item.answer],
-              explanation: item.explanation || null,
-              rawJson: {
-                passageId: input.passageId,
-                readingPassage: input.readingPassage,
-                readingQuestion: item.readingQuestion
-              },
-              sortOrder: existing.sortOrder,
-              isActive: true
-            }
-          })
-        : await tx.question.create({
-            data: {
-              bankId: input.bankId,
-              legacyId: `${input.passageId}-${String(index + 1).padStart(3, '0')}`,
-              type: 'reading',
-              typeLabel: '阅读理解',
-              score: input.score ?? 0,
-              stem: input.stem,
-              answerJson: [item.answer],
-              explanation: item.explanation || null,
-              rawJson: {
-                passageId: input.passageId,
-                readingPassage: input.readingPassage,
-                readingQuestion: item.readingQuestion
-              },
-              sortOrder: maxSortOrder + index + 1,
-              isActive: true
-            }
-          });
+    for (const item of input.questions) {
+      if (item.id && (!existingById.has(item.id) || usedIds.has(item.id))) {
+        throw new HttpError('小题已变更或重复，请重新打开后再编辑', 409);
+      }
+      // Only imported questions have external IDs. Renumbering siblings would
+      // break subsequent imports and could cause two items to share an ID.
+      const data = {
+        score: input.score ?? 0,
+        stem: input.stem,
+        answerJson: [item.answer],
+        explanation: item.explanation || null,
+        rawJson: {
+          passageId: input.passageId,
+          readingPassage: input.readingPassage,
+          readingQuestion: item.readingQuestion
+        }
+      };
+      const saved = item.id
+        ? await tx.question.update({ where: { id: item.id }, data })
+        : await tx.question.create({ data: {
+          ...data, bankId: input.bankId, type: 'reading', typeLabel: '阅读理解', sortOrder: nextOrder++
+        } });
       usedIds.add(saved.id);
-      savedIds.push(saved.id);
       await tx.questionOption.deleteMany({ where: { questionId: saved.id } });
       await tx.questionOption.createMany({
         data: item.options.map((option, optionIndex) => ({
@@ -129,8 +112,8 @@ export async function saveAdminReadingPassage(payload: unknown) {
     if (removedIds.length) await tx.question.deleteMany({ where: { id: { in: removedIds } } });
 
     return tx.question.findMany({
-      where: { id: { in: savedIds } },
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+      where: { id: { in: [...usedIds] } },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
       include: { options: { orderBy: { sortOrder: 'asc' } } }
     });
   });

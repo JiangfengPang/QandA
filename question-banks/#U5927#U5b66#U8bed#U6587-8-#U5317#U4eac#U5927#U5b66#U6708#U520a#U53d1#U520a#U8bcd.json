@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-8-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "班固"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "司马相如"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "司马迁"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "扬雄"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-8-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "静俟读者批判而已 (俟:看着)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "倍蓰:五倍"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "常樊然并峙于其中(樊:纷杂)"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "计学:会计学"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-8-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "戊戌变法提出废止科举主张，科举制度从此退出历史舞台"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "起源于唐太宗时期，成熟于唐玄宗时期"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "“三元及第”是指接连在乡试、会试、殿试中都考中第一名"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "宋朝时科举增设武举，采用糊名法加强考试公平性"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-8-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "“五经”指的是《诗经》《大学》《礼记》《周易》和《论语》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《易经》被誉为“群经之首，大道之源”"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "宋朝学者将《礼记》从《中庸》中抽出独立成书"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《四书》是《大学》《中庸》《礼记》《论语》"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-8-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "①④"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "①②"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "①③"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "②③"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-8-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "议论文"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "说明文"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "应用文"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "记叙文"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-8-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "强调大学的批判功能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "强调大学的科学职能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "强调大学的教育职能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "强调大的学科功能"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-8-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《战国策》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《汉书》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《史记》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《庄子》"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-8-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "本文写作背景是民国初年，中国高等教育刚刚诞生。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "“万物并育而不相害，道并行而不悖”，此句出于《大学》。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "在《<北京大学月刊>发刊词》一文中，作者主要说了发行《月刊》的三个必要性。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "在《<北京大学月刊>发刊词》一文中作者集中阐发了自己的大学理念。"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-8-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "范晔"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "班固"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "司马迁"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "陈寿"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-8-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《蔡元培全集》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《谈文学》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《旅途随笔》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《龙.虎.狗》"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-8-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学风开放，思想自由"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "规模宏大，名师众多"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "学科齐全，综合性强"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "重文轻理，倡新抑日"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmvcex-unit-8-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "普通话"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "浅近文言"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "古白话"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "古文"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmvcex-unit-8-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "全盘否定中国古代封建文化"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "诠释了自己对大学的理解"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "提倡“兼容并包，思想自由”"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "鼓励和倡导资产阶级新文化"
         }
       ],
@@ -548,7 +478,6 @@
     {
       "id": "subject-bmvcex-unit-8-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-北京大学月刊发刊词",
@@ -559,22 +488,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "胡适"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "钱锺书"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "蔡元培"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "蒋梦麟"
         }
       ],
@@ -594,18 +519,6 @@
       ],
       "score": 5,
       "question": "《<北京大学月刊>发刊词》这篇文章初次刊登于1919年《北京大学学报》。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -622,18 +535,6 @@
       ],
       "score": 5,
       "question": "蔡元培先生曾经两次去美国莱比锡大学研修。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -650,18 +551,6 @@
       ],
       "score": 5,
       "question": "蔡元培所有作品都收录于他所编的《蔡元培全集》。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -678,18 +567,6 @@
       ],
       "score": 5,
       "question": "蔡元培先生是清朝时期的进士，后担任了北京大学的校长。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -706,18 +583,6 @@
       ],
       "score": 5,
       "question": "蔡元培先生与毛泽东都是湖南人，因此毛泽东评价他是“学界泰斗人世楷模”。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],

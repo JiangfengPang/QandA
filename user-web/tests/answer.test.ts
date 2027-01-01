@@ -34,3 +34,10 @@ test('local multi blank fill comparison preserves blank order and per-blank vari
   assert.equal(isFillAnswerCorrect(['aspiration'], answer), false);
   assert.equal(isFillAnswerCorrect(['aspiration', 'aspirational', 'extra'], answer), false);
 });
+
+test('fill answers preserve consecutive choice letters as literal text', () => {
+  assert.equal(isFillAnswerCorrect(['ABC'], ['ABC']), true);
+  assert.equal(isFillAnswerCorrect(['A'], ['ABC']), false);
+  assert.equal(isFillAnswerCorrect(['AB', 'cd'], [['AB'], ['CD']]), true);
+  assert.equal(isFillAnswerCorrect(['BA', 'CD'], [['AB'], ['CD']]), false);
+});

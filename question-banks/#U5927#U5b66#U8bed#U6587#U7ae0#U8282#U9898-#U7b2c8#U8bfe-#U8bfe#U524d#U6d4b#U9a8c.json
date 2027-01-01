@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-8-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-课前测试题",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "昆明"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "重庆"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "贵阳"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "成都"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-8-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-课前测试题",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《中国哲学简史》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《中国哲学史新编》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《论道》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《中国哲学史》"
         }
       ],
@@ -100,18 +90,6 @@
       ],
       "score": 33.4,
       "question": "冯友兰的贞元六书包括《新哲学》、《新事论》、《新世训》、《新原人》、《新原道》和《新知言》六部著作‌。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],

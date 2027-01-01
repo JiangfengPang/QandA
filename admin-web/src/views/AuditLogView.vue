@@ -1,301 +1,232 @@
+<script setup lang="ts">
+import { computed, shallowRef, useTemplateRef, watch } from 'vue';
+import {
+  ArrowRightLeft, ChevronRight, CirclePlus, FilePenLine, ImageUp, Import, KeyRound, LogIn, LogOut,
+  RefreshCw, RotateCcw, ScrollText, Search, Trash2, UserRoundPen
+} from '@lucide/vue';
+import { ElButton } from 'element-plus/es/components/button/index';
+import { ElDatePicker } from 'element-plus/es/components/date-picker/index';
+import { ElInput } from 'element-plus/es/components/input/index';
+import { ElPagination } from 'element-plus/es/components/pagination/index';
+import { ElOption, ElSelect } from 'element-plus/es/components/select/index';
+import { selectDefaults } from '../components/admin/selectDefaults';
+import { ElTable, ElTableColumn } from 'element-plus/es/components/table/index';
+import PageHeader from '../components/admin/PageHeader.vue';
+import AuditDetails from '../components/system/AuditDetails.vue';
+import { useAuditLogs, type AuditRow } from '../components/system/useAuditLogs';
+import { formatDateTime } from '../utils/date';
+
+const { keyword, action, dateRange, page, pageSize, result, loading, error, filtered, refresh, reset } = useAuditLogs();
+const selected = shallowRef<AuditRow>();
+const drawerVisible = shallowRef(false);
+const toolbar = useTemplateRef('toolbar');
+watch([page, pageSize], () => toolbar.value?.scrollIntoView({ block: 'nearest' }));
+const actionNames = computed(() => new Map(result.value?.actionOptions.map(item => [item.value, item.label])));
+const records = computed(() => result.value?.rows.map(row => ({
+  ...row,
+  time: formatDateTime(row.createdAt),
+  title: operationSummary(row)
+})) || []);
+
+const icons: Record<string, typeof LogIn> = {
+  LOGIN: LogIn, LOGOUT: LogOut, CHANGE_PASSWORD: KeyRound, IMPORT_QUESTIONS: Import,
+  UPLOAD_MARKDOWN_IMAGE: ImageUp, UPDATE_ADMIN: UserRoundPen, UPDATE_STUDENT: UserRoundPen, ADMIN_WRITE: ArrowRightLeft
+};
+
+function actionIcon(action: string) {
+  if (action.startsWith('CREATE_')) return CirclePlus;
+  if (action.startsWith('DELETE_')) return Trash2;
+  return icons[action] ?? FilePenLine;
+}
+
+function operationSummary(row: AuditRow) {
+  return row.title || row.summary || actionNames.value.get(row.action) || row.action;
+}
+
+const shortcuts = [1, 7, 30].map(days => ({
+  text: days === 1 ? '今天' : '近 ' + days + ' 天',
+  value: () => {
+    const today = new Date(formatDateTime(Date.now()).slice(0, 10) + 'T00:00:00');
+    const start = new Date(today);
+    start.setDate(today.getDate() - days + 1);
+    return [start, today];
+  }
+}));
+
+function inspect(row: AuditRow) {
+  if (loading.value) return;
+  selected.value = row;
+  drawerVisible.value = true;
+}
+
+function filterByAction(value: string) {
+  drawerVisible.value = false;
+  action.value = value;
+}
+</script>
+
 <template>
-  <section class="audit-page">
-    <el-card class="audit-toolbar-card" shadow="never">
-      <div class="audit-intro">
-        <div>
-          <h2>管理员操作日志</h2>
-          <p>记录后台账号的登录、账号管理、题库维护、导入和安全设置操作。</p>
-        </div>
-        <el-button :icon="Refresh" @click="load">刷新</el-button>
-      </div>
+  <section class="admin-page">
+    <PageHeader title="操作日志" :count="error ? undefined : result?.meta.total">
+      <ElButton :loading="loading" @click="refresh">
+        <RefreshCw v-if="!loading" :size="16" />刷新
+      </ElButton>
+    </PageHeader>
+    <div ref="toolbar" class="audit-filters" role="search" aria-label="筛选操作日志">
+      <ElInput v-model="keyword" clearable class="audit-search" aria-label="搜索操作日志"
+        placeholder="管理员、操作内容或目标 ID" @keyup.enter="refresh">
+        <template #prefix><Search :size="16" /></template>
+      </ElInput>
+      <ElSelect v-model="action" v-bind="selectDefaults" filterable class="audit-type" aria-label="操作类型" placeholder="全部操作类型">
+        <ElOption label="全部操作类型" value="" />
+        <ElOption v-for="item in result?.actionOptions" :key="item.value" :label="item.label" :value="item.value" />
+      </ElSelect>
+      <ElDatePicker v-model="dateRange" type="daterange" range-separator="至" :shortcuts="shortcuts"
+        placement="bottom-end" :fallback-placements="['top-end']"
+        start-placeholder="开始日期" end-placeholder="结束日期" value-format="YYYY-MM-DD" unlink-panels />
+      <ElButton :disabled="!filtered" @click="reset"><RotateCcw :size="15" />重置</ElButton>
+    </div>
 
-      <div class="audit-filters">
-        <el-input
-          v-model="keyword"
-          clearable
-          placeholder="搜索管理员、操作内容、目标 ID"
-          style="width: 260px"
-          @keyup.enter="search"
-          @clear="search"
-        />
-        <el-select v-model="action" clearable placeholder="全部操作类型" style="width: 160px" @change="search">
-          <el-option v-for="item in actionOptions" :key="item.value" :value="item.value" :label="item.label" />
-        </el-select>
-        <el-date-picker
-          v-model="dateRange"
-          type="daterange"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          style="width: 300px"
-          @change="search"
-        />
-        <el-button type="primary" :icon="Search" @click="search">查询</el-button>
-        <el-button @click="resetFilters">重置</el-button>
-      </div>
-    </el-card>
-
-    <el-card class="audit-table-card" shadow="never">
-      <el-table v-loading="loading" :data="rows" stripe empty-text="暂无操作日志">
-        <el-table-column label="时间" width="176">
-          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-        </el-table-column>
-        <el-table-column label="管理员" min-width="150">
+    <div v-if="error" class="audit-empty" role="alert">
+      <ScrollText :size="28" />{{ error }}
+      <ElButton @click="refresh">重新加载</ElButton>
+    </div>
+    <template v-else>
+      <ElTable v-loading="loading" class="audit-table" :data="records" row-key="id" @row-click="inspect">
+        <ElTableColumn label="操作内容" min-width="220">
           <template #default="{ row }">
-            <div class="admin-cell">
-              <strong>{{ row.admin.nickname }}</strong>
-              <span>{{ row.admin.username }}</span>
+            <div class="audit-operation">
+              <i :class="{ remove: row.action.startsWith('DELETE_'), create: row.action.startsWith('CREATE_') }">
+                <component :is="actionIcon(row.action)" :size="16" aria-hidden="true" />
+              </i>
+              <div class="audit-description">
+                <strong :title="row.title">{{ row.title }}</strong>
+                <small :title="row.method + ' ' + row.path">{{ row.method }} {{ row.path }}</small>
+              </div>
             </div>
           </template>
-        </el-table-column>
-        <el-table-column label="操作类型" width="142">
+        </ElTableColumn>
+        <ElTableColumn label="管理员" min-width="122">
           <template #default="{ row }">
-            <el-tag :type="actionTagType(row.action)" effect="light">{{ actionLabel(row.action) }}</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="summary" label="操作内容" min-width="220" show-overflow-tooltip />
-        <el-table-column label="请求" min-width="210">
-          <template #default="{ row }">
-            <div class="request-cell">
-              <el-tag size="small" effect="plain">{{ row.method }}</el-tag>
-              <el-tooltip :content="row.path" placement="top">
-                <span>{{ row.path }}</span>
-              </el-tooltip>
+            <div class="audit-description">
+              <strong :title="row.admin.nickname">{{ row.admin.nickname || row.admin.username }}</strong>
+              <small v-if="row.admin.nickname && row.admin.nickname !== row.admin.username" :title="row.admin.username">
+                {{ row.admin.username }}
+              </small>
             </div>
           </template>
-        </el-table-column>
-        <el-table-column label="目标" min-width="150">
+        </ElTableColumn>
+        <ElTableColumn label="操作时间" prop="time" min-width="172" />
+        <ElTableColumn label="来源 IP" min-width="134" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.ipAddress || '—' }}</template>
+        </ElTableColumn>
+        <ElTableColumn label="结果" width="86">
           <template #default="{ row }">
-            <span v-if="row.targetId" class="target-id">{{ row.targetType || '资源' }} · {{ row.targetId }}</span>
-            <span v-else class="muted">-</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="ipAddress" label="IP 地址" width="132">
-          <template #default="{ row }">{{ row.ipAddress || '-' }}</template>
-        </el-table-column>
-        <el-table-column label="结果" width="92" align="center">
-          <template #default="{ row }">
-            <el-tag :type="row.statusCode < 400 ? 'success' : 'danger'" effect="plain">
+            <span class="audit-result" :class="{ failed: row.statusCode >= 400 }">
               {{ row.statusCode < 400 ? '成功' : '失败' }}
-            </el-tag>
+            </span>
           </template>
-        </el-table-column>
-        <el-table-column label="耗时" width="88" align="right">
-          <template #default="{ row }">{{ row.durationMs }} ms</template>
-        </el-table-column>
-      </el-table>
-
-      <el-pagination
-        class="pager"
-        layout="prev, pager, next, sizes, total"
-        :page-sizes="[20, 50, 100]"
-        :total="meta.total"
-        v-model:current-page="meta.page"
-        v-model:page-size="meta.pageSize"
-        @current-change="load"
-        @size-change="changePageSize"
-      />
-    </el-card>
+        </ElTableColumn>
+        <ElTableColumn label="耗时" width="98" align="right">
+          <template #default="{ row }">{{ row.durationMs.toLocaleString() }} ms</template>
+        </ElTableColumn>
+        <ElTableColumn width="65" align="right">
+          <template #default="{ row }">
+            <button class="audit-open" type="button" :aria-label="'查看日志详情 ' + row.title" title="查看日志详情"
+              :disabled="loading" @click.stop="inspect(row as AuditRow)"><ChevronRight :size="17" /></button>
+          </template>
+        </ElTableColumn>
+        <template #empty>
+          <div v-if="!loading" class="audit-empty" role="status">
+            <ScrollText :size="28" />
+            {{ filtered ? '没有符合条件的记录' : '暂无操作日志' }}
+            <ElButton v-if="filtered" @click="reset">清空筛选</ElButton>
+          </div>
+        </template>
+      </ElTable>
+      <footer v-if="result?.meta.total" class="audit-pagination">
+        <span>共 {{ result.meta.total.toLocaleString('zh-CN') }} 条记录</span>
+        <ElPagination v-model:current-page="page" v-model:page-size="pageSize" layout="sizes, prev, pager, next"
+          :page-sizes="[10, 20, 50, 100]" :total="result.meta.total" :disabled="loading" />
+      </footer>
+    </template>
+    <AuditDetails v-if="selected" v-model="drawerVisible" :row="selected"
+      :label="actionNames.get(selected.action) || selected.action" :title="operationSummary(selected)"
+      :can-filter="action !== selected.action && actionNames.has(selected.action)" @filter="filterByAction" />
   </section>
 </template>
 
-<script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
-import { Refresh, Search } from '@element-plus/icons-vue';
-import { ElButton } from 'element-plus/es/components/button/index';
-import { ElCard } from 'element-plus/es/components/card/index';
-import { ElDatePicker } from 'element-plus/es/components/date-picker/index';
-import { ElInput } from 'element-plus/es/components/input/index';
-import { ElMessage } from 'element-plus/es/components/message/index';
-import { ElPagination } from 'element-plus/es/components/pagination/index';
-import { ElOption, ElSelect } from 'element-plus/es/components/select/index';
-import { ElTable, ElTableColumn } from 'element-plus/es/components/table/index';
-import { ElTag } from 'element-plus/es/components/tag/index';
-import { ElTooltip } from 'element-plus/es/components/tooltip/index';
-import { api } from '../api/request';
-import { formatDateTime } from '../utils/date';
-
-type AuditRow = {
-  id: string;
-  action: string;
-  summary: string;
-  method: string;
-  path: string;
-  targetType?: string;
-  targetId?: string;
-  ipAddress?: string;
-  statusCode: number;
-  durationMs: number;
-  createdAt: string;
-  admin: { id: string; username: string; nickname: string };
-};
-
-const loading = ref(false);
-const rows = ref<AuditRow[]>([]);
-const keyword = ref('');
-const action = ref('');
-const dateRange = ref<[Date, Date] | null>(null);
-const actionOptions = ref<Array<{ value: string; label: string }>>([]);
-const meta = reactive({ page: 1, pageSize: 20, total: 0 });
-
-function actionLabel(value: string) {
-  return actionOptions.value.find((item) => item.value === value)?.label || value;
-}
-
-function actionTagType(value: string) {
-  if (value.startsWith('DELETE')) return 'danger';
-  if (value === 'LOGIN' || value.startsWith('CREATE') || value === 'IMPORT_QUESTIONS') return 'success';
-  if (value === 'CHANGE_PASSWORD' || value === 'UPDATE_ADMIN') return 'warning';
-  return 'info';
-}
-
-function buildQuery() {
-  const params = new URLSearchParams({
-    page: String(meta.page),
-    pageSize: String(meta.pageSize)
-  });
-  if (keyword.value.trim()) params.set('keyword', keyword.value.trim());
-  if (action.value) params.set('action', action.value);
-  if (dateRange.value) {
-    const start = new Date(dateRange.value[0]);
-    const end = new Date(dateRange.value[1]);
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-    params.set('startAt', start.toISOString());
-    params.set('endAt', end.toISOString());
-  }
-  return params.toString();
-}
-
-async function load() {
-  loading.value = true;
-  try {
-    const data = await api.get<{
-      rows: AuditRow[];
-      actionOptions: Array<{ value: string; label: string }>;
-      meta: typeof meta;
-    }>(`/admin/audit-logs?${buildQuery()}`);
-    rows.value = data.rows;
-    actionOptions.value = data.actionOptions;
-    Object.assign(meta, data.meta);
-  } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '操作日志加载失败');
-  } finally {
-    loading.value = false;
-  }
-}
-
-function search() {
-  meta.page = 1;
-  load();
-}
-
-function resetFilters() {
-  keyword.value = '';
-  action.value = '';
-  dateRange.value = null;
-  search();
-}
-
-function changePageSize() {
-  meta.page = 1;
-  load();
-}
-
-onMounted(load);
-</script>
-
 <style scoped>
-.audit-page {
-  max-width: 1680px;
-  margin: 0 auto;
-}
-
-.audit-toolbar-card,
-.audit-table-card {
-  border: 1px solid #e4eaf2;
-  border-radius: 10px;
-}
-
-.audit-toolbar-card {
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, #ffffff 0%, #f7faff 100%);
-}
-
-.audit-intro {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.audit-intro h2 {
-  margin: 0;
-  color: #111827;
-  font-size: 22px;
-}
-
-.audit-intro p {
-  margin: 7px 0 0;
-  color: #64748b;
-}
-
 .audit-filters {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid #e9eef6;
 }
-
-.audit-table-card :deep(.el-card__body) {
-  padding: 0 0 18px;
+.audit-filters .audit-search { width: clamp(258px, 24vw, 360px); }
+.audit-filters .audit-type { width: 171px; }
+.audit-filters :deep(.el-range-editor.el-input__wrapper) { flex: 0 0 284px; width: 284px; }
+.audit-table { font-variant-numeric: tabular-nums; overflow: clip; }
+.audit-table :deep(.el-table__header-wrapper) { position: sticky; top: 0; z-index: 3; }
+.audit-table :deep(.el-table__row) { cursor: pointer; }
+.audit-operation {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 }
-
-.admin-cell strong,
-.admin-cell span {
+.audit-operation i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  color: var(--blue);
+  background: var(--soft);
+  border-radius: 9px;
+}
+.audit-operation .remove { color: var(--danger); background: #fff0f0; }
+.audit-operation .create { color: var(--green); background: #e5f7f0; }
+.audit-description { min-width: 0; line-height: 1.45; }
+.audit-description > * {
   display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-
-.admin-cell strong {
-  color: #1f2937;
+.audit-description strong { color: var(--ink); font-weight: 550; }
+.audit-description small { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.audit-result { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--green); }
+.audit-result::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.audit-result.failed { color: var(--danger); }
+.audit-open {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
 }
-
-.admin-cell span {
-  margin-top: 3px;
-  color: #94a3b8;
-  font-size: 12px;
+.audit-open:hover, .audit-open:focus-visible { color: var(--blue); background: var(--soft); }
+.audit-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 280px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
-
-.request-cell {
+.audit-pagination {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.request-cell > span {
-  overflow: hidden;
-  color: #64748b;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.target-id {
-  display: block;
-  overflow: hidden;
-  color: #475569;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pager {
-  padding: 0 18px;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
 }
 </style>

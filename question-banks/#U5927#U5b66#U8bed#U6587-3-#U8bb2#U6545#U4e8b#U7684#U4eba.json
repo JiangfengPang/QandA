@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-xu-er-pian-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《红高粱》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《透明的红萝卜》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《秋水》"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "college-chinese-xu-er-pian-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "作者围绕自己的创作历程，讲述了影响自己创作的一些主要因素，点点滴滴汇聚成一个个鲜活可感的故事，令人听来真实可信。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "演讲开始便回忆自己幼年的经历，这些往事内容丰富，主题鲜明，侧重点明晰，这样安排的目的是巧妙交代母亲对自己的人生的巨大影响，紧紧抓住听众的心。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "这篇演讲既是作者的获奖感言，也是作者自己在用讲故事的方式讲述自己成长及写作的心路历程，意在劝诫大家:一个人的成功不是一帆风顺的，要经受许多磨难才能有所成就。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "作者以讲故事开始，以讲故事结尾。文末作者说“今后的岁月里，我将继续讲我的故事”，这种既顾及到演讲的重点，又巧妙的结尾，让听众清楚所述的主要内容，看似无心，实则巧妙安排。"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "college-chinese-xu-er-pian-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "“用心阅读”"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "“用耳朵阅读”"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "“用感觉阅读”"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“用嘴巴阅读”"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "college-chinese-xu-er-pian-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "第三个"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "第一个"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "第二个"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "最后一个"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "college-chinese-xu-er-pian-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "慷慨大方"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "遵守规则"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "同情弱者"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "学会宽容"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "college-chinese-xu-er-pian-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《红高粱》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《秋水》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《檀香刑》"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "college-chinese-xu-er-pian-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "姑姑的形象"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "题目“讲故事的人”"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "小说《秋水》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“小说必须虚构”的观点"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "college-chinese-xu-er-pian-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "莫言认为《透明的红萝卜》是他的作品中最有象征性、最意味深长的一部。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《透明的红萝卜》的那个“浑身漆黑、具有超人的忍受痛苦的能力和超人的感受能力的孩子”更贴近莫言的灵魂。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "姑姑担心我成为一个耍贫嘴的孩子。她经常提醒我少说话，希望我能做一个沉默寡言、安稳大方的孩子,所以给作者起名叫莫言。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "在村子里，一个贫嘴的孩子，是招人厌烦的，有时候还会给自己和家庭带来麻烦。"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "college-chinese-xu-er-pian-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《秋水》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《生死疲劳》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《红楼梦》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《透明的红萝卜》"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "college-chinese-xu-er-pian-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《秋水》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《蛙》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《檀香刑》"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "college-chinese-xu-er-pian-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "一个作家必须要有一块属于自己的地方"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "一个作家必须要打破常规创作"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "一个作家必须要有国际视野"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "一个作家必须要擅于运用艺术加工手段"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "college-chinese-xu-er-pian-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《蛙》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《母亲》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《天堂蒜薹之歌》"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "college-chinese-xu-er-pian-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《鱼》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《牛》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《蛙》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《氓》"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "college-chinese-xu-er-pian-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "创作风格相似"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "两位作家私交甚密"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "选择的题材相近"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "影响者和被影响者灵魂深处的相似之处"
         }
       ],
@@ -548,7 +478,6 @@
     {
       "id": "college-chinese-xu-er-pian-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -559,22 +488,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "过早辍学"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "无意中多算买菜老人一毛钱"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "打碎了暖水壶"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "母亲因拣麦穗而遭看守人的没收与耳光"
         }
       ],
@@ -586,7 +511,6 @@
     {
       "id": "college-chinese-xu-er-pian-016",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -597,22 +521,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《红高粱》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《生死疲劳》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《蛙》"
         }
       ],
@@ -624,7 +544,6 @@
     {
       "id": "college-chinese-xu-er-pian-017",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -635,22 +554,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "感念母亲为人处世的态度对“我”的影响，表达对母亲的敬意"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "表现母亲以及普天下所有母亲所拥有的优秀品质与伟大精神"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "连讲了母亲的七件事，证明自己是个能讲故事、会讲故事的人"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "回忆了自己成长过程中的苦难岁月，真实再现中国的社会现实"
         }
       ],
@@ -662,7 +577,6 @@
     {
       "id": "college-chinese-xu-er-pian-018",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -673,22 +587,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "关注创作的时代背景"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "小说家在写作时，把所有的人都当作人来写"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "通过各种艺术加工手段"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "虚拟事件发生的起因"
         }
       ],
@@ -700,7 +610,6 @@
     {
       "id": "college-chinese-xu-er-pian-019",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -711,22 +620,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "强烈的现实主义关怀和深刻的人文思考"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "受他人赞扬或贬低的影响"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "直面现实，反思历史，对社会现象进行深刻的剖析与质疑"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "独立自主的思考立场和道德勇气"
         }
       ],
@@ -738,7 +643,6 @@
     {
       "id": "college-chinese-xu-er-pian-020",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "序二篇",
@@ -749,22 +653,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《蛙》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《丰乳肥臀》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《秋水》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《天堂蒜薹之歌》"
         }
       ],

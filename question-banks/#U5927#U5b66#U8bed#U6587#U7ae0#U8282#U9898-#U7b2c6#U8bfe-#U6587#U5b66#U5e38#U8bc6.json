@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -27,12 +26,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "左雌右雄"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "左雄右雌"
         }
       ],
@@ -44,7 +41,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -55,12 +51,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "鸟宿池边树，僧敲月下门。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "独行潭底影，数息树边身。"
         }
       ],
@@ -72,7 +66,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -83,17 +76,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "妻子把头发束起来"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "丈夫把头发束起来"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "把夫妻头发束在一起"
         }
       ],
@@ -105,7 +95,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -116,12 +105,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "鉴真"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "玄奘"
         }
       ],
@@ -133,7 +120,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -144,22 +130,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "众多宫殿"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "大草原"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "盛产羊毛的地方"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "美丽的地方"
         }
       ],
@@ -171,7 +153,6 @@
     {
       "id": "subject-bmvcex-unit-6-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "6-文学常识小测试",
@@ -182,12 +163,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "十个"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "十二个"
         }
       ],

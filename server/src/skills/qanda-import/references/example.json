@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "subject": { "name": "英语" },
+  "unit": { "name": "词汇与阅读" },
+  "questions": [
+    {
+      "type": "single",
+      "question": "哪个单词表示“海岸”？",
+      "options": [
+        { "key": "A", "text": "coast" },
+        { "key": "B", "text": "forest" }
+      ],
+      "answer": ["A"],
+      "explanation": "coast 指陆地与海洋相接的地带，意思是“海岸”。forest 指“森林”。"
+    },
+    {
+      "type": "multiple",
+      "question": "哪些单词表示交通工具？",
+      "options": [
+        { "key": "A", "text": "bus" },
+        { "key": "B", "text": "park" },
+        { "key": "C", "text": "train" }
+      ],
+      "answer": ["A", "C"],
+      "explanation": "bus 是公共汽车，train 是火车，两者都能运送乘客。park 作名词时表示公园，属于地点。"
+    },
+    {
+      "type": "judge",
+      "question": "“summer”表示“冬天”。",
+      "answer": ["B"],
+      "explanation": "summer 表示夏天，winter 表示冬天。"
+    },
+    {
+      "type": "fill",
+      "question": "依次写出“秋天”和“冬天”的英文单词。",
+      "blanks": [
+        { "label": "1", "answer": ["autumn", "fall"] },
+        { "label": "2", "answer": ["winter"] }
+      ],
+      "explanation": "第一空的“秋天”可以写 autumn 或 fall，后者在美式英语中很常见。第二空的“冬天”对应 winter，注意按题目给出的季节顺序填写。"
+    },
+    {
+      "type": "reading",
+      "passageId": "mia-summer-trip",
+      "question": "阅读短文，选择正确答案。",
+      "readingPassage": "Mia takes a train to the coast every summer.",
+      "readingQuestion": "How does Mia get to the coast?",
+      "options": [
+        { "key": "A", "text": "By bus." },
+        { "key": "B", "text": "By train." }
+      ],
+      "answer": ["B"],
+      "explanation": "原文中 takes a train 意为“乘火车”。to the coast 说明目的地，题目问的是交通方式，所以应选 By train。"
+    },
+    {
+      "type": "short",
+      "question": "请用英语写出两句话，分别描述夏天和冬天的天气。",
+      "answer": "It is hot in summer.\nIt is cold in winter.",
+      "explanation": "描述天气时可用 It is 加形容词，再用 in 加季节名。示例中的 hot 和 cold 分别描述炎热和寒冷，两句话各写一个季节即可。"
+    }
+  ]
+}

@@ -16,7 +16,6 @@
     {
       "id": "psych-ch5-hw-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第五章-课后作业",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "“我不好-你好”"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "“我不好-你不好”"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "“我好-你不好”"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“我好-你好”"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "psych-ch5-hw-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第五章-课后作业",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "第一个层次，是最浅层的，包括饮食喜好、着装习惯、兴趣爱好等"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "第二个层次，是次浅层的，即对人、事、政治时局的态度、观点等"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "第三个层次，是次深层的，指与同事、领导的关系，与家人、朋友的关系，以及自己的想法、感受和“三观”等"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "第四个层次，是最深层的，主要指个人的隐私，包括一些不能为外人道的事情、想法和感受等"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "psych-ch5-hw-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第五章-课后作业",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "多使用“我”开头的句子来进行陈述，少使用“你”开头的句子进行陈述"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "冲突发生时，学会坦率地谈话"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "冲突发生时，应避免去触及那些强烈的情绪感受"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "尽量多描述对方的行为及对自己的影响，避免评价对方是怎样的人"
         }
       ],
@@ -138,18 +123,6 @@
       ],
       "score": 12.5,
       "question": "每个人在关系中，都更喜欢接受，而不喜欢付出。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -166,18 +139,6 @@
       ],
       "score": 12.5,
       "question": "那些与他人保有疏离型界限的个体，是自我分化水平高的体现，因为他们常对他人的情感诉求较少，也更独立自主。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -194,18 +155,6 @@
       ],
       "score": 12.5,
       "question": "冲突往往有破坏关系的作用，所以能避免冲突的话就尽量避免。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -222,18 +171,6 @@
       ],
       "score": 12.5,
       "question": "发生在上下级间的冲突，与发生在同学/同事/同辈间的冲突是一样的，都去做坦诚的沟通就好了。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -250,18 +187,6 @@
       ],
       "score": 12.5,
       "question": "“我好-你好”是最为理想的人际交往心理模式，处在这种模式中的人，既能够接纳自己，也愿意欣赏他人。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],

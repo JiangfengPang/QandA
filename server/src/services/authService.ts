@@ -17,6 +17,8 @@ export type UserPreferences = {
   autoShowExplanation: boolean;
   autoAddWrong: boolean;
   autoAdvanceOnCorrect: boolean;
+  answerHaptics: boolean;
+  autoAdvanceSeconds: 1 | 1.5 | 2 | 5;
   questionFontSize: 'small' | 'standard' | 'large';
   showQuestionOverview: boolean;
   speechVoiceKey: string;
@@ -59,6 +61,8 @@ function normalizePreferences(input: Partial<UserPreferences>): Partial<UserPref
   if (typeof input.autoShowExplanation === 'boolean') data.autoShowExplanation = input.autoShowExplanation;
   if (typeof input.autoAddWrong === 'boolean') data.autoAddWrong = input.autoAddWrong;
   if (typeof input.autoAdvanceOnCorrect === 'boolean') data.autoAdvanceOnCorrect = input.autoAdvanceOnCorrect;
+  if (typeof input.answerHaptics === 'boolean') data.answerHaptics = input.answerHaptics;
+  if (input.autoAdvanceSeconds !== undefined) data.autoAdvanceSeconds = input.autoAdvanceSeconds;
   if (typeof input.showQuestionOverview === 'boolean') data.showQuestionOverview = input.showQuestionOverview;
   if (input.questionFontSize && questionFontSizes.includes(input.questionFontSize)) data.questionFontSize = input.questionFontSize;
   if (typeof input.speechVoiceKey === 'string') data.speechVoiceKey = input.speechVoiceKey.trim().slice(0, 220);
@@ -340,7 +344,10 @@ export function publicUser(user: {
   isActive: boolean;
   autoShowExplanation?: boolean;
   autoAddWrong?: boolean;
+  aiTutorEnabled?: boolean;
   autoAdvanceOnCorrect?: boolean;
+  answerHaptics?: boolean;
+  autoAdvanceSeconds?: number;
   questionFontSize?: string;
   showQuestionOverview?: boolean;
   speechVoiceKey?: string;
@@ -355,10 +362,13 @@ export function publicUser(user: {
     role: user.role,
     isActive: user.isActive,
     createdAt: user.createdAt,
+    aiTutorEnabled: user.aiTutorEnabled === true,
     preferences: {
       autoShowExplanation: user.autoShowExplanation ?? true,
       autoAddWrong: user.autoAddWrong ?? true,
       autoAdvanceOnCorrect: user.autoAdvanceOnCorrect ?? true,
+      answerHaptics: user.answerHaptics ?? true,
+      autoAdvanceSeconds: user.autoAdvanceSeconds ?? 2,
       questionFontSize: questionFontSizes.includes(user.questionFontSize as UserPreferences['questionFontSize'])
         ? user.questionFontSize
         : 'standard',

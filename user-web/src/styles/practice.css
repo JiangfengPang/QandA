@@ -1524,8 +1524,10 @@
   }
 }
 
-/* Python 题：正确答案 Markdown 展示区 */
+/* Markdown 文档 */
 .app-frame.is-practice-frame .qx-python-answer-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin-top: 14px;
   border: 1px solid #dbeafe;
   border-radius: 18px;
