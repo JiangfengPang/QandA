@@ -2,7 +2,7 @@ import type { Prisma } from '@prisma/client';
 import { env } from '../config/env.js';
 import { prisma } from '../db/prisma.js';
 import { HttpError } from '../utils/http.js';
-import { submitPracticeAnswer } from './practiceRecordService.js';
+import { assertGradedBatch, submitPracticeAnswer } from './practiceRecordService.js';
 import { getPracticeAnswerWorkerPaused } from './systemControlService.js';
 import { normalizeRawAnswerInput } from '../utils/answerNormalization.js';
 
@@ -159,6 +159,7 @@ function dedupeQueueInputs(userId: string, items: PracticeAnswerQueueInput[]) {
 export async function enqueuePracticeAnswerSubmissions(userId: string, items: PracticeAnswerQueueInput[]) {
   if (!shouldUseQueue() || !items.length) return { accepted: 0, inserted: 0, results: [] };
 
+  await assertGradedBatch(items);
   const rows = dedupeQueueInputs(userId, items);
 
   if (!rows.length) return { accepted: 0, inserted: 0, results: [] };
@@ -272,6 +273,7 @@ export async function enqueuePracticeAnswerSessionSubmission(userId: string, inp
   if (!practiceSessionId) throw new HttpError('练习会话标识不能为空', 400);
   if (!clientSubmissionId) throw new HttpError('提交标识不能为空', 400);
 
+  await assertGradedBatch(input.answers);
   const answers = dedupeSessionAnswers(practiceSessionId, input.answers);
   if (!answers.length) return { accepted: 0, queued: 0, submissionStatus: 'empty', results: [] };
 
@@ -410,12 +412,23 @@ async function markQueueItemFailed(item: QueueItem, error: unknown) {
   console.error(`Practice answer queue item ${item.id} ${label}: ${truncateError(error)}`);
 }
 
+// An editor can change the question type after enqueue. Skip that entry while
+// still committing the rest of the session, without adding a grade or duration.
+async function submitQueuedAnswer(...args: Parameters<typeof submitPracticeAnswer>) {
+  try {
+    return await submitPracticeAnswer(...args);
+  } catch (error) {
+    if (error instanceof HttpError && error.code === 'UNGRADED_QUESTION') return null;
+    throw error;
+  }
+}
+
 async function processQueueItem(item: QueueItem) {
   const locked = await lockQueueItem(item);
   if (!locked) return 'skipped' as const;
 
   try {
-    await submitPracticeAnswer(
+    await submitQueuedAnswer(
       item.userId,
       item.questionId,
       normalizeSelected(item.selectedJson),
@@ -518,6 +531,7 @@ async function processSessionQueueItem(item: SessionQueueItem) {
     const answers = dedupeSessionAnswers(item.practiceSessionId, normalizeSessionQueueAnswers(item.answersJson));
     if (!answers.length) throw new HttpError('练习会话没有可提交答案', 400);
 
+    let answerCount = 0;
     let correctCount = 0;
     let durationSeconds = 0;
     for (const answer of answers) {
@@ -530,7 +544,7 @@ async function processSessionQueueItem(item: SessionQueueItem) {
         if (!renewed.count) return 'skipped' as const;
         item.lockedAt = renewedAt;
       }
-      const result = await submitPracticeAnswer(
+      const result = await submitQueuedAnswer(
         item.userId,
         answer.questionId,
         normalizeSelected(answer.selected),
@@ -538,12 +552,14 @@ async function processSessionQueueItem(item: SessionQueueItem) {
         answer.clientAnswerId,
         { kind: 'session', id: item.id, lockedAt: item.lockedAt! }
       );
+      if (!result) continue;
+      answerCount += 1;
       if (result.correct) correctCount += 1;
       durationSeconds += clampDurationSeconds(answer.durationSeconds);
     }
 
     const completed = await markSessionQueueItemProcessed(item, {
-      answerCount: answers.length,
+      answerCount,
       correctCount,
       durationSeconds
     });

@@ -95,6 +95,8 @@ const preferencesSchema = z.object({
   autoShowExplanation: z.boolean().optional(),
   autoAddWrong: z.boolean().optional(),
   autoAdvanceOnCorrect: z.boolean().optional(),
+  answerHaptics: z.boolean().optional(),
+  autoAdvanceSeconds: z.union([z.literal(1), z.literal(1.5), z.literal(2), z.literal(5)]).optional(),
   questionFontSize: z.enum(['small', 'standard', 'large']).optional(),
   showQuestionOverview: z.boolean().optional(),
   speechVoiceKey: z.string().max(220).optional()
@@ -153,6 +155,10 @@ router.post(
   async (req, res) => {
     try {
       const input = loginSchema.parse(req.body);
+      // The dedicated HTTPS listeners set the client header before proxying requests.
+      if (input.adminOnly && getClientFromRequest(req) !== 'admin') {
+        return fail(res, '请从管理端登录', 403);
+      }
       if (!input.adminOnly) await assertUserLoginAllowed();
       const data = await loginUser(input);
       setAuthCookies(res, data.token, data.csrfToken, data.audience);

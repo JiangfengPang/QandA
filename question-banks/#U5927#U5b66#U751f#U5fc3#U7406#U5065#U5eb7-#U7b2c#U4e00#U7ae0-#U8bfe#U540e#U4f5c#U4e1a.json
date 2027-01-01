@@ -1,24 +1,22 @@
 {
-  "id": "subject-psych-health-ch1",
-  "name": "大学生心理健康-第一章-课后作业",
-  "description": "第一章 课后作业，题量 34，满分 100。",
+  "version": 1,
+  "source": "大学生心理健康-第一章-课后作业（subject-psych-health-ch1） · 第一章 课后作业，题量 34，满分 100。",
+  "subject": {
+    "id": "subject-m2kuvf",
+    "name": "大学生心理健康",
+    "description": "",
+    "color": "#48cd23"
+  },
+  "unit": {
+    "id": "unit-uqrkqh",
+    "name": "第一章-课后作业",
+    "description": ""
+  },
   "questions": [
     {
       "id": "psych-ch1-hw-001",
       "type": "judge",
       "question": "采用科学方法开展研究是心理学的一个标志性特征。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -35,18 +33,6 @@
       "id": "psych-ch1-hw-002",
       "type": "judge",
       "question": "人人都是心理学家，没必要学习科学心理学知识。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -63,18 +49,6 @@
       "id": "psych-ch1-hw-003",
       "type": "judge",
       "question": "心理健康受生物、心理和社会等三个方面因素的共同影响。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -91,18 +65,6 @@
       "id": "psych-ch1-hw-004",
       "type": "judge",
       "question": "心理健康素养是指一个人维护和促进自身心理健康的能力。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -119,18 +81,6 @@
       "id": "psych-ch1-hw-005",
       "type": "judge",
       "question": "一个人的心理健康素养纯属个人私事，对家庭、社会、国家等没有影响。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -147,18 +97,6 @@
       "id": "psych-ch1-hw-006",
       "type": "judge",
       "question": "成功的助人经历一定有助于促进个体心理健康素养的发展。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -175,18 +113,6 @@
       "id": "psych-ch1-hw-007",
       "type": "judge",
       "question": "社会心理健康服务资源不影响个体心理健康素养的发展。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -203,18 +129,6 @@
       "id": "psych-ch1-hw-008",
       "type": "judge",
       "question": "大学生在心理健康领域的亲历体验对提升其心理健康素养具有关键作用。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -231,18 +145,6 @@
       "id": "psych-ch1-hw-009",
       "type": "judge",
       "question": "心理疾病污名会在很大程度上妨碍患者寻求帮助。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -259,18 +161,6 @@
       "id": "psych-ch1-hw-010",
       "type": "judge",
       "question": "冯岚怀疑自己患有心理疾病，到一所有名的中医院挂了专家号。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -287,18 +177,6 @@
       "id": "psych-ch1-hw-011",
       "type": "judge",
       "question": "赵远接受药物治疗一个月后，自感效果良好，当前状态相对稳定，于是停止治疗。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -315,18 +193,6 @@
       "id": "psych-ch1-hw-012",
       "type": "judge",
       "question": "只有患有心理疾病的人才会去接受心理咨询。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -343,18 +209,6 @@
       "id": "psych-ch1-hw-013",
       "type": "judge",
       "question": "心理咨询可以帮助一个人对自己有新的理解。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -371,18 +225,6 @@
       "id": "psych-ch1-hw-014",
       "type": "judge",
       "question": "如果我的朋友遇到困扰跟我倾诉，我提供的建议越多越好。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -399,18 +241,6 @@
       "id": "psych-ch1-hw-015",
       "type": "judge",
       "question": "真正想自杀的人并不会告诉别人他想自杀。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -427,18 +257,6 @@
       "id": "psych-ch1-hw-016",
       "type": "judge",
       "question": "如果朋友要你不要对别人说她有自杀的想法，否则她就立刻去死，那你一定不可以和别人说。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -458,17 +276,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "提升人类的存在价值"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "提升人类的思维效率"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "提升人类的生活质量"
         }
       ],
@@ -490,17 +305,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "个人经验"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "科学研究"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "心理科学"
         }
       ],
@@ -522,17 +334,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "十全十美的绝对状态"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "良好的适应与发展状态"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "个人需要基本满足的状态"
         }
       ],
@@ -554,17 +363,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "乐于面对挫折"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "乐于改变环境"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "乐于改变自己"
         }
       ],
@@ -586,17 +392,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "生物因素"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "心理因素"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "社会因素"
         }
       ],
@@ -618,17 +421,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "行动能力"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人生境界"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "行为习惯"
         }
       ],
@@ -650,17 +450,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "心理健康问题"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "现实生活困难"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "心理健康服务"
         }
       ],
@@ -682,17 +479,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "父母教养方式"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "自助与助人经历"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "个人阅读水平"
         }
       ],
@@ -714,17 +508,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "医院"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "媒体"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "学校"
         }
       ],
@@ -746,17 +537,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "转变思想观念"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "获得更多信息"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "增加人际互动"
         }
       ],
@@ -778,22 +566,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "精神分裂症"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "抑郁障碍"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "双相情感障碍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "焦虑障碍"
         }
       ],
@@ -815,22 +599,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "精神分裂症"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "抑郁障碍"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "双相情感障碍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "焦虑障碍"
         }
       ],
@@ -852,22 +632,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "精神分裂症"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "抑郁障碍"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "双相情感障碍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "焦虑障碍"
         }
       ],
@@ -889,22 +665,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "精神分裂症"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "抑郁障碍"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "双相情感障碍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "焦虑障碍"
         }
       ],
@@ -926,22 +698,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "有心理问题者无须为心理问题的原因负责，也无须为心理问题的解决负责"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "有心理问题者无须为心理问题的原因负责，但须为心理问题的解决负责"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "有心理问题者须为心理问题的原因负部分责任，但无须为心理问题的解决负责"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "有心理问题者须为心理问题的原因负部分责任，也须为心理问题的解决负责"
         }
       ],
@@ -963,22 +731,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "唉，你爸爸也有他的局限吧"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "你感觉不到他的关心，挺生气的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "我觉得你跟你爸爸的沟通有问题"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "我觉得我爸爸有时候也这样"
         }
       ],
@@ -1000,22 +764,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "真诚地表达自己"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "服从咨询师的所有要求"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "向咨询师反馈效果"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "与咨询师合作制订咨询目标"
         }
       ],
@@ -1037,22 +797,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "在网络上搜索自杀的方法"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "告诉家人自己所有银行卡的密码"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "被诊断为抑郁症，不想吃药"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "和朋友说“我觉得死了也没什么大不了的”"
         }
       ],

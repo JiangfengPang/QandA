@@ -6,6 +6,7 @@ function vendorChunk(id: string) {
 
   if (id.includes('/node_modules/zrender/')) return 'zrender';
   if (id.includes('/node_modules/echarts/')) return 'echarts';
+  if (id.includes('/node_modules/@lezer/')) return 'markdown-parser';
   if (/(markdown-it|highlight\.js|katex|dompurify)/.test(id)) return 'markdown';
 
   return undefined;

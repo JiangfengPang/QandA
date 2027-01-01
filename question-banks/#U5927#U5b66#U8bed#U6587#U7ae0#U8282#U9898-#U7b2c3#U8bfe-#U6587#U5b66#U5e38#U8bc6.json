@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "100元"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "500元"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "200元"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "50元"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "任人唯亲"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "指鹿为马"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "知人善用"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "白马非马"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "巫"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "乌"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "肖"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "萧"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "十八种厨具"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "使用十八种兵器的技能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "十八种武术动作"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "十八般手艺"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "戎"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "戌"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "戊"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "戍"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-3-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "3-文学常识小测验",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "男角"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "女角"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "花旦"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "丑角"
         }
       ],

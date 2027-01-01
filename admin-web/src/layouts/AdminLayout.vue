@@ -1,108 +1,97 @@
-<template>
-  <el-container class="admin-layout">
-    <el-aside width="220px" class="admin-sidebar">
-      <div class="admin-brand">
-        <img src="/qanda-logo.png" alt="QandA" />
-        <div>
-          <strong>QandA</strong>
-          <span>管理系统</span>
-        </div>
-      </div>
-
-      <el-scrollbar class="admin-menu-wrap">
-        <el-menu router :default-active="$route.path" class="admin-menu" background-color="transparent" text-color="#c7d2fe" active-text-color="#ffffff">
-          <el-menu-item index="/workspace">
-            <el-icon><FolderOpened /></el-icon>
-            <span>题库工作台</span>
-          </el-menu-item>
-          <el-menu-item index="/dashboard">
-            <el-icon><DataAnalysis /></el-icon>
-            <span>仪表盘</span>
-          </el-menu-item>
-          <el-menu-item index="/activity">
-            <el-icon><TrendCharts /></el-icon>
-            <span>活跃度监控</span>
-          </el-menu-item>
-          <el-menu-item index="/announcements">
-            <el-icon><Bell /></el-icon>
-            <span>公告管理</span>
-          </el-menu-item>
-          <el-menu-item index="/users">
-            <el-icon><User /></el-icon>
-            <span>答题用户</span>
-          </el-menu-item>
-          <el-menu-item index="/admins">
-            <el-icon><User /></el-icon>
-            <span>管理员账号</span>
-          </el-menu-item>
-          <el-menu-item index="/audit-logs">
-            <el-icon><Document /></el-icon>
-            <span>操作日志</span>
-          </el-menu-item>
-          <el-menu-item index="/settings">
-            <el-icon><Setting /></el-icon>
-            <span>安全设置</span>
-          </el-menu-item>
-        </el-menu>
-      </el-scrollbar>
-    </el-aside>
-
-    <el-container class="admin-main-shell">
-      <el-header class="admin-header">
-        <div class="header-left">
-          <el-breadcrumb separator="/">
-            <el-breadcrumb-item>后台管理</el-breadcrumb-item>
-            <el-breadcrumb-item>{{ title }}</el-breadcrumb-item>
-          </el-breadcrumb>
-          <h1>{{ title }}</h1>
-        </div>
-        <div class="header-right">
-          <el-tag effect="plain" type="warning">生产加固版</el-tag>
-          <el-button plain @click="logout">
-            <el-icon><SwitchButton /></el-icon>
-            退出登录
-          </el-button>
-        </div>
-      </el-header>
-
-      <nav class="admin-mobile-nav" aria-label="管理端导航">
-        <RouterLink to="/workspace">题库</RouterLink>
-        <RouterLink to="/dashboard">仪表盘</RouterLink>
-        <RouterLink to="/activity">活跃度</RouterLink>
-        <RouterLink to="/announcements">公告</RouterLink>
-        <RouterLink to="/users">用户</RouterLink>
-        <RouterLink to="/admins">管理员</RouterLink>
-        <RouterLink to="/audit-logs">日志</RouterLink>
-        <RouterLink to="/settings">安全</RouterLink>
-      </nav>
-
-      <el-main class="admin-content">
-        <RouterView />
-      </el-main>
-    </el-container>
-  </el-container>
-</template>
-
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { Bell, DataAnalysis, Document, FolderOpened, Setting, SwitchButton, TrendCharts, User } from '@element-plus/icons-vue';
-import { ElBreadcrumb, ElBreadcrumbItem } from 'element-plus/es/components/breadcrumb/index';
-import { ElButton } from 'element-plus/es/components/button/index';
-import { ElAside, ElContainer, ElHeader, ElMain } from 'element-plus/es/components/container/index';
-import { ElIcon } from 'element-plus/es/components/icon/index';
-import { ElMenu, ElMenuItem } from 'element-plus/es/components/menu/index';
-import { ElScrollbar } from 'element-plus/es/components/scrollbar/index';
-import { ElTag } from 'element-plus/es/components/tag/index';
-import { useAuthStore } from '../stores/auth';
+import { computed, onBeforeUnmount, shallowRef, useTemplateRef, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { PanelLeftClose, PanelLeftOpen } from '@lucide/vue';
+import AdminNavigation from '../components/admin/AdminNavigation.vue';
+import AccountMenu from '../components/admin/AccountMenu.vue';
+import QuickJump from '../components/admin/QuickJump.vue';
+import { dismissScrolledSelect } from '../components/admin/selectDefaults';
 
 const route = useRoute();
-const router = useRouter();
-const auth = useAuthStore();
-const title = computed(() => String(route.name || '题库工作台'));
+const content = useTemplateRef('content');
+const inDesk = computed(() => route.path === '/workspace');
+const laptop = window.matchMedia('(max-width: 1180px)');
+const narrow = shallowRef(laptop.matches);
+const manual = shallowRef<boolean>();
+const compact = computed(() => manual.value ?? (inDesk.value || narrow.value));
+const toggleTitle = computed(() => compact.value ? '展开导航' : '收起导航');
+const preferenceKey = computed(() => inDesk.value ? 'qanda-desk-nav' : 'qanda-admin-nav');
 
-async function logout() {
-  await auth.logout();
-  router.push('/login');
+function restore() {
+  narrow.value = laptop.matches;
+  manual.value = undefined;
+  if (narrow.value) return;
+  try {
+    const value = localStorage.getItem(preferenceKey.value);
+    if (value) manual.value = value === 'compact';
+  } catch { /* Use the layout default without local storage. */ }
 }
+function toggle() {
+  manual.value = !compact.value;
+  if (!narrow.value) {
+    try { localStorage.setItem(preferenceKey.value, manual.value ? 'compact' : 'full'); } catch { /* session only */ }
+  }
+}
+laptop.addEventListener('change', restore);
+onBeforeUnmount(() => laptop.removeEventListener('change', restore));
+watch(inDesk, restore, { immediate: true });
+watch(() => route.path, () => {
+  if (narrow.value) manual.value = undefined;
+  content.value?.scrollTo(0, 0);
+});
 </script>
+
+<template>
+  <div class="admin-layout" :class="{ small: compact, overlay: narrow && !compact }">
+    <button v-if="narrow && !compact" class="nav-shade" aria-label="关闭导航" @click="toggle"></button>
+    <AdminNavigation :compact="compact" />
+    <header class="admin-bar">
+      <button type="button" class="admin-icon toggle-nav" :aria-label="toggleTitle" :title="toggleTitle"
+        :aria-expanded="!compact" @click="toggle">
+        <component :is="compact ? PanelLeftOpen : PanelLeftClose" :size="19" />
+      </button>
+      <div v-show="inDesk" id="workspace-tools"></div>
+      <QuickJump v-if="!inDesk" />
+      <AccountMenu />
+    </header>
+    <main ref="content" class="admin-content" :class="{ workspace: inDesk }" @scroll="dismissScrolledSelect">
+      <RouterView />
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.admin-layout {
+  --bar: 64px;
+  --pad: clamp(24px, 2.55vw, 40px);
+  --nav: 216px;
+  height: 100dvh;
+  display: grid;
+  grid-template: 'sidebar header' var(--bar) 'sidebar main' minmax(0,1fr) / var(--nav) minmax(0,1fr);
+}
+.admin-layout.small, .admin-layout.overlay { --nav: 72px; }
+.admin-nav { grid-area: sidebar; }
+.overlay .admin-nav { position: fixed; z-index: 100; inset: 0 auto 0 0; width: 216px; }
+.nav-shade { position: fixed; z-index: 90; inset: 0; background: #192d5329; border: 0; }
+.admin-bar {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--pad) 0 calc(var(--pad) - 8px);
+}
+.toggle-nav { flex: none; }
+#workspace-tools { display: flex; flex: 1; min-width: 0; align-items: center; gap: 14px; }
+.admin-content {
+  grid-area: main;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 30px var(--pad) 40px;
+}
+.admin-content:not(.workspace) > :deep(.admin-page) { max-width: 1650px; margin-inline: auto; }
+.admin-content.workspace { overflow: hidden; padding: 0; }
+@media(max-height: 800px) { .admin-layout { --bar: 58px; } .admin-content:not(.workspace) { padding-top: 23px; } }
+@media(max-width: 1000px) { .admin-layout { --pad: 18px; } .admin-bar { gap: 10px; } }
+</style>

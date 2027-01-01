@@ -1,0 +1,4 @@
+interface:
+  display_name: "QandA 题库导入"
+  short_description: "整理带答案的题目，逐题补全解析，生成可导入 QandA 的 JSON 题库"
+  default_prompt: "请使用 $qanda-import 整理我提供的题目和标准答案，保留有效解析，逐题补全其余解析，生成可导入的 JSON 文件并校验。"

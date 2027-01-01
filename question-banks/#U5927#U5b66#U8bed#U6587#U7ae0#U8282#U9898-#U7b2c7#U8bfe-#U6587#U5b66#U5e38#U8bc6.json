@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "北京、西安、成都、开封、南京、杭州"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "北京、西安、洛阳、开封、南京、杭州"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "北京、西安、开封、南京、洛阳、武汉"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "北京、西安、天津、洛阳、杭州、开封"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "鄂绣"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "豫绣"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "蜀绣"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "赣绣"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "国别史"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "编年史"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "编年体通史"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "纪传体通史"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "九华山"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "普陀山"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "武当山"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "峨眉山"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "三个月"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "三年"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "三十年"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "三个季度"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "山东"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "甘肃"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "河南"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "陕西"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "道教、儒教、基督教"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "儒教、佛教、道教"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "佛教、基督教、伊斯兰教"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "佛教、道教、基督教"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "元宵节，端午节，春节"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "清明节，中秋节，春节"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "春节，元旦，中秋节"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "春节，端午节，中秋节"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "五六十岁"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "六七十岁"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "八九十岁"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "七八十岁"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "黄花"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "丁香花"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "菊花"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "腊梅花"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "34 个"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "31 个"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "30 个"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "29 个"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "宋朝"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "唐朝"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "元朝"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "清朝"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《嫦娥奔月》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《山海经》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《田螺姑娘》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《孟姜女》"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "东晋"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "东汉"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "西晋"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "西汉"
         }
       ],
@@ -548,7 +478,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -559,22 +488,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "霸王别姬"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "楚汉相争"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "文姬归汉"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "苏武牧羊"
         }
       ],
@@ -586,7 +511,6 @@
     {
       "id": "subject-bmvcex-unit-7-literature-016",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "7-文学常识小测试",
@@ -597,22 +521,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "唐玄宗"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "唐高宗"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "唐太宗"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "唐中宗"
         }
       ],

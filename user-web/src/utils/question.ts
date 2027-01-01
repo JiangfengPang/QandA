@@ -1,4 +1,4 @@
-export type QuestionType = 'single' | 'multiple' | 'judge' | 'fill' | 'python' | string;
+export type QuestionType = 'single' | 'multiple' | 'judge' | 'fill' | 'short' | 'reading' | 'python' | string;
 
 export type QuestionOption = {
   key?: string;
@@ -46,7 +46,25 @@ export function optionKeyDisplay(option: Partial<NormalizedQuestionOption> | Que
 export function questionTypeText(questionOrType: any) {
   const type = typeof questionOrType === 'object' && questionOrType !== null ? questionOrType.type : questionOrType;
   const label = typeof questionOrType === 'object' && questionOrType !== null ? questionOrType.typeLabel : '';
-  return label || ({ single: '单选', multiple: '多选', judge: '判断', fill: '填空', python: 'Python题', reading: '阅读理解' } as Record<string, string>)[type] || '题目';
+  // Existing documents keep their original storage type and may have a saved default label.
+  if (type === 'python') {
+    const custom = String(label ?? '').trim();
+    return !custom || /^python\s*题$/i.test(custom) ? 'Markdown 文档' : custom;
+  }
+  return label || ({ single: '单选', multiple: '多选', judge: '判断', fill: '填空', short: '简答', reading: '阅读理解' } as Record<string, string>)[type] || '题目';
+}
+
+export function questionTypeBadge(question: { type?: string; typeLabel?: string | null } | null) {
+  const label = questionTypeText(question);
+  if (question?.type === 'python' || label.endsWith('题') || label === '题目') return label;
+  return `${label}题`;
+}
+
+export function documentMarkdown(question?: { answer?: unknown; pythonAnswer?: string } | null) {
+  const source = Array.isArray(question?.answer) ? question.answer : [];
+  const blocks = source.filter((value): value is string => typeof value === 'string' && !!value.trim());
+  // Keep indentation in Markdown code blocks, including the very first line.
+  return blocks.join('\n\n') || question?.pythonAnswer || '';
 }
 
 export function difficultyText(difficulty: string) {

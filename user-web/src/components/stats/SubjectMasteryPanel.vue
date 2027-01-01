@@ -1,36 +1,49 @@
-<template>
-  <article class="qstat-panel qstat-mastery-panel">
-    <div class="qstat-panel-head">
-      <div>
-        <h2>科目掌握列表</h2>
-        <p>用列表展示进度，比堆图表更适合复习。</p>
-      </div>
-      <RouterLink class="qstat-review-link" to="/library">去题库</RouterLink>
-    </div>
-
-    <div class="qstat-subject-list">
-      <div v-for="subject in subjects" :key="subject.id" class="qstat-subject-card">
-        <div class="qstat-subject-main">
-          <strong>{{ subject.name }}</strong>
-          <span>已做 {{ subject.answerCount || 0 }} / {{ subject.totalQuestionCount || 0 }} 题</span>
-        </div>
-        <div class="qstat-subject-progress">
-          <i><b :style="{ width: `${subjectProgress(subject)}%` }"></b></i>
-        </div>
-        <div class="qstat-subject-meta">
-          <span>正确率 <b>{{ subject.accuracy || 0 }}%</b></span>
-          <span>错题 <b>{{ subject.wrongQuestionCount || 0 }}</b></span>
-          <span>收藏 <b>{{ subject.favoriteCount || 0 }}</b></span>
-        </div>
-      </div>
-      <div v-if="!subjects.length" class="qstat-empty-tip">暂无科目数据。</div>
-    </div>
-  </article>
-</template>
-
 <script setup lang="ts">
-import type { SubjectStat } from '../../types/stats';
-import { subjectProgress } from '../../composables/usePracticeStats';
+import { ChevronRight } from '@lucide/vue';
+import SubjectCover from '../SubjectCover.vue';
+import { completionRateForDisplay, gradedTotal, type SubjectStat } from '../../types/stats';
 
-defineProps<{ subjects: SubjectStat[] }>();
+defineProps<{ subjects: SubjectStat[]; bankCount: number }>();
 </script>
+
+<template>
+  <section class="report-subjects">
+    <div class="report-heading">
+      <h2>科目进度</h2>
+      <span>{{ subjects.length }} 个科目，{{ bankCount }} 个单元</span>
+    </div>
+    <div v-if="!subjects.length" class="report-status">暂无科目</div>
+    <template v-else>
+      <div class="report-row report-column-labels" aria-hidden="true">
+        <span>科目</span>
+        <span>已做 / 可判分题</span>
+        <span>正确率</span>
+        <span>错题</span>
+        <span>收藏</span>
+      </div>
+      <ul class="report-subject-list">
+        <li v-for="subject in subjects" :key="subject.id" class="report-row">
+          <RouterLink class="report-subject" :to="{ name: 'library', query: { subjectId: subject.id } }">
+            <SubjectCover :id="subject.id" :name="subject.name" :color="subject.color" class="report-cover" />
+            <span>{{ subject.name }}</span>
+            <ChevronRight :size="17" aria-hidden="true" />
+          </RouterLink>
+          <div v-if="gradedTotal(subject)" class="report-count">
+            <span class="report-meter" aria-hidden="true">
+              <span :style="{ width: `${completionRateForDisplay(subject)}%` }"></span>
+            </span>
+            <span><span class="report-mobile-label">已做 </span>{{ subject.answerCount }} / {{ gradedTotal(subject) }}</span>
+          </div>
+          <span v-else class="report-count">{{ subject.totalQuestionCount ? '不计进度' : '暂无题目' }}</span>
+          <span><span class="report-mobile-label">正确率 </span>{{ subject.answerCount ? `${subject.accuracy}%` : '—' }}</span>
+          <RouterLink :to="{ name: 'wrongs', query: { subjectId: subject.id } }" :aria-label="`${subject.name}错题 ${subject.wrongQuestionCount} 道`">
+            <span class="report-mobile-label">错题 </span>{{ subject.wrongQuestionCount }}
+          </RouterLink>
+          <RouterLink :to="{ name: 'favorites', query: { subjectId: subject.id } }" :aria-label="`${subject.name}收藏 ${subject.favoriteCount} 道`">
+            <span class="report-mobile-label">收藏 </span>{{ subject.favoriteCount }}
+          </RouterLink>
+        </li>
+      </ul>
+    </template>
+  </section>
+</template>

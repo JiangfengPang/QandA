@@ -1,8 +1,12 @@
+import { tutorHandler, tutorHistory } from '../services/aiTutor.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { sessionSnapshotSchema } from '../utils/practiceSessionSchema.js';
 import { authRequired } from '../middleware/auth.js';
 import {
+  assertGradedBatch,
+  UngradedQuestionError,
   clearFavoriteQuestions,
   clearPracticeRecords,
   clearWrongQuestions,
@@ -29,6 +33,8 @@ import {
 
 const router = Router();
 router.use(authRequired);
+router.get('/tutor/history', asyncHandler(tutorHistory));
+router.post('/tutor', asyncHandler(tutorHandler));
 
 const selectedAnswerSchema = z.union([
   z.string().max(5000),
@@ -149,6 +155,7 @@ router.post('/answers', async (req, res, next) => {
 router.post('/answers/batch', async (req, res, next) => {
   try {
     const input = answerBatchSchema.parse(req.body);
+    if (!env.practiceAnswerQueueEnabled) await assertGradedBatch(input.answers);
     if (input.practiceSessionId) {
       const clientSubmissionId = input.clientSubmissionId || `${input.practiceSessionId}:${Date.now()}`;
       if (!env.practiceAnswerQueueEnabled) {
@@ -212,6 +219,10 @@ router.post('/answers/batch', async (req, res, next) => {
       results: input.answers.map((item) => queuedAnswerResultWithStatus(item, statusByClientAnswerId.get(item.clientAnswerId) || 'queued'))
     });
   } catch (error) {
+    // An offline client can retry the rest of a batch after a question changes type.
+    if (error instanceof UngradedQuestionError) {
+      return res.status(error.status).json({ code: error.code, message: error.message, data: { questionIds: error.questionIds } });
+    }
     return next(error);
   }
 });

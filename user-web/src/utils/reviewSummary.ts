@@ -71,7 +71,7 @@ export async function fetchPracticeReviewSummary(
   if (pendingRequest) return pendingRequest;
 
   const fetcher = options.fetcher || ((url: string) => api.get<PracticeReviewSummary>(url));
-  const request = fetcher(reviewSummaryUrl(scope))
+  const request: Promise<PracticeReviewSummary> = fetcher(reviewSummaryUrl(scope))
     .then((value) => {
       const normalized = {
         wrongQuestionCount: Number(value?.wrongQuestionCount || 0),
@@ -80,11 +80,11 @@ export async function fetchPracticeReviewSummary(
         queuedAnswerCount: Number(value?.queuedAnswerCount || value?.pendingAnswerCount || 0),
         syncing: Boolean(value?.syncing)
       };
-      cache.set(key, { expiresAt: Date.now() + ttlMs, value: normalized });
+      if (pending.get(key) === request) cache.set(key, { expiresAt: Date.now() + ttlMs, value: normalized });
       return normalized;
     })
     .finally(() => {
-      pending.delete(key);
+      if (pending.get(key) === request) pending.delete(key);
     });
 
   pending.set(key, request);

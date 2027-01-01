@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -27,17 +26,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "仲夏"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "暮春"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "初春"
         }
       ],
@@ -49,7 +45,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -60,17 +55,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "图穷匕见"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "指鹿为马"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "奇货可居"
         }
       ],
@@ -82,7 +74,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -93,12 +84,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "三百首"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "三百零五首"
         }
       ],
@@ -110,7 +99,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -121,17 +109,14 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "器械表演"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "舞蹈动作"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "面部表情"
         }
       ],
@@ -143,7 +128,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -154,12 +138,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "不能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "能"
         }
       ],
@@ -171,7 +153,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -182,12 +163,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "孙武"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "孙膑"
         }
       ],
@@ -199,7 +178,6 @@
     {
       "id": "subject-bmvcex-unit-5-literature-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-文学常识小测验",
@@ -210,12 +188,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "张九龄"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "王勃"
         }
       ],

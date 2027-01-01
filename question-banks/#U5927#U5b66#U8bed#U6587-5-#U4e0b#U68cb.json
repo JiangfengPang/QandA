@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-5-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "生死关头"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "剑拔弩张"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "旗鼓相当"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "不拘小节"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-5-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "林语堂"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "胡适"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "胡秋原"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "梁实秋"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-5-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "其中一个下棋人感谢他。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "下棋的两人一起打他。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "下棋的人一起嘲笑他没水平。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "另一个下棋人也夸奖他。"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-5-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "观者无得失心"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "观棋就是斗牛、斗鸡、斗蟋蟀"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "如看斗牛、斗鸡、斗蟋蟀一般"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "观棋是有趣的事，"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-5-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "托尔斯泰"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "莎士比亚"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "普鲁斯特"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "乔伊斯"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-5-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《槐园梦忆》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《雅舍小品》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《边城》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《梁实秋散文选》"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-5-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "抓耳挠腮 náo"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "阒不见人 qù"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "自怨自艾 ài"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "排闼 tà"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-5-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "同归于尽:一起死亡或一同毁灭。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "长吁短叹:因伤感、烦闷、痛苦等不住地唉声叹气。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "无关痛痒:既不痛也不痒。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "索然寡味:毫无意味或毫无兴致的样子，索然无味。"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-5-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "小说创作"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "诗歌创作"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "戏剧创作"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "散文创作"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-5-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "略胜一筹"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "构心斗角"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "长须短叹"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "干尽杀绝"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-5-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "下起棋来可以不顾性命。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "原来性情急躁易怒，可是下棋能够让他变得缓和平静。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "和人争权夺利、招摇撞骗。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "下棋打了起来。"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-5-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "顶真"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "夸张"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "比喻"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "排比"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmvcex-unit-5-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "忻然 jīn"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "中肯 zhōng"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "嗤之以鼻 chī"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "髀肉复生 pí"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmvcex-unit-5-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-下棋",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《蛙》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《生死疲劳》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《雅舍小品》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《红高粱》"
         }
       ],
@@ -556,18 +486,6 @@
       ],
       "score": 5,
       "question": "《下棋》作者是梁实秋，他是文学家、翻译家，本文选自《雅舍小品全集》，体裁是散文(小品文)。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -584,18 +502,6 @@
       ],
       "score": 5,
       "question": "《下棋》中作者的弈棋观，同时也是作者的人生观是:干什么事情既不能太张扬，也不可太低调，都要把握一个度，讲究不即不离，用中和的态度来对待生活。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -612,18 +518,6 @@
       ],
       "score": 5,
       "question": "本文以诙谐幽默的笔法和细致的观察，淋漓尽致地描绘了下棋时的人性百态，写出了作者对人生境界的品味和反思。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -640,18 +534,6 @@
       ],
       "score": 5,
       "question": "《雅舍小品》的作者是梁实秋。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -668,18 +550,6 @@
       ],
       "score": 5,
       "question": "梁实秋的散文集《雅舍小品》中的文章，谈的是人生中的凡人小事。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -696,18 +566,6 @@
       ],
       "score": 5,
       "question": "文中说两个人下棋时先是神情潇洒，“如神仙中人”，后来棋势吃紧，便剑拔弩张，“如斗鹌鹑”，这是用了对比和比喻的修辞手法。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],

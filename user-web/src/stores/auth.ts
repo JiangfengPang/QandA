@@ -7,6 +7,8 @@ export type UserPreferences = {
   autoShowExplanation: boolean;
   autoAddWrong: boolean;
   autoAdvanceOnCorrect: boolean;
+  answerHaptics: boolean;
+  autoAdvanceSeconds: 1 | 1.5 | 2 | 5;
   questionFontSize: 'small' | 'standard' | 'large';
   showQuestionOverview: boolean;
   speechVoiceKey: string;
@@ -21,6 +23,7 @@ export type UserInfo = {
   role: string;
   isActive?: boolean;
   createdAt?: string;
+  aiTutorEnabled?: boolean;
   preferences: UserPreferences;
 };
 
@@ -28,6 +31,8 @@ const defaultPreferences = (): UserPreferences => ({
   autoShowExplanation: true,
   autoAddWrong: true,
   autoAdvanceOnCorrect: true,
+  answerHaptics: true,
+  autoAdvanceSeconds: 2,
   questionFontSize: 'standard',
   showQuestionOverview: true,
   speechVoiceKey: ''
@@ -80,7 +85,8 @@ export const useAuthStore = defineStore('auth', {
       return api.put<{ changed: boolean }>('/auth/password', { newPassword, code });
     },
     async updatePreferences(preferences: Partial<UserPreferences>) {
-      this.user = normalizeUser(await api.put<UserInfo>('/auth/preferences', preferences));
+      const updated = await api.put<UserInfo>('/auth/preferences', preferences);
+      if (this.user?.id === updated.id) this.user = normalizeUser(updated);
       return this.user;
     },
     async logout() {

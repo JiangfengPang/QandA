@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "寅出卯归，赏月游玩"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "巳出酉归，避月如仇"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "寅出酉归，避月如仇"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "巳出卯归，赏月游玩"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "跻入人丛(通“挤”，挤进)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "灯火优傒(优伶和仆役)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "峨冠盛筵(高冠)"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "竹肉相发(竹子和肉)"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "看月而人不见其看月之态 / 秦王恐其破璧"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "亦船亦声歌，名妓闲僧 / 亦步亦趋"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "向之浅斟低唱者出 / 则无望民之多于邻国也"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "以五类看之 / 焉用亡郑以陪邻"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "西湖之风土民情"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "杭州观月之盛况"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "西湖月色之美景"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文人赏月之清雅"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "二更以前，西湖边人声和鼓乐声嘈杂喧闹，如同水波涌腾、大地震荡。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "七月半这天晚上，杭人爱虚名，一群群人争相出城，多赏把守城门的士卒一些小费。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "杭人游湖喜欢在上午十点左右出门，下午六点左右回来，躲避月亮如同躲避仇人。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "杭人游湖时，大船小船一起靠岸，人们能看到美丽的景致，也能欣赏到月光下的西湖。"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "文章采用了对比的手法，将五类看月之人进行对比，突出了不同人的情态格调。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "作者通过描写七月半西湖的热闹景象，表达了对繁华世俗生活的喜爱和向往。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "文中先写杭人游湖的喧闹嘈杂，后写自己等人在人散之后看月的情景，形成鲜明对比，衬托出作者清高雅洁的情怀。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "作者在入清以后写这篇追忆明末杭州风习的小品，勾画出一幅人情世态，蕴含着国破家亡的悲愤。"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "名妓闲僧"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "文人雅士"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "达官贵人"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "名娃闺秀"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "批判"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "赞赏"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "同情"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "羡慕"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《陶庵梦忆》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《琅嬛文集》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《夜航船》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《西湖梦寻》"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-10-pretest-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-课前测试题",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "“名为看月而实不见月者”，这类人是达官贵人，他们坐在楼船上，吹箫击鼓，摆着盛大的酒席，只是为了附庸风雅。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "“看月而人不见其看月之态，亦不作意看月者”，这是作者最欣赏的一类人，他们是作者自己和好友佳人，他们看月是真正的享受，不刻意做作。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "“身在月下而实不看月者”，指的是名娃闺秀，她们带着娈童，在船台上团团而坐，左盼右顾，只是来凑个热闹。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "“亦看月而欲人看其看月者”，是那些名妓闲僧，他们希望别人关注他们看月的姿态，以显示自己的高雅。"
         }
       ],

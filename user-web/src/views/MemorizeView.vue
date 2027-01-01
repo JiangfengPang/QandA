@@ -15,7 +15,7 @@
         <div class="qx-practice-desktop-header">
           <div class="qx-quiz-header-row">
             <div class="qx-quiz-title-block">
-              <span class="qx-quiz-device">背题模式 · 只看题目和正确答案</span>
+              <span class="qx-quiz-device">背题模式 · 只看题目和答案</span>
               <h1>{{ desktopTitle }}</h1>
             </div>
             <div class="qx-quiz-header-side">
@@ -72,6 +72,7 @@
                     <span class="qx-question-inline-count">{{ currentNumber }}/{{ totalProgressCount }}、</span>
                     <PythonMarkdown
                       v-if="isMarkdownStem"
+                      :preview-images="currentQuestion.type === 'python'"
                       class="qx-question-title qx-question-title-markdown qx-markdown-answer"
                       :markdown="questionStem(currentQuestion)"
                     />
@@ -80,6 +81,7 @@
                 </div>
               </div>
 
+              <TutorButton :question="currentQuestion" answered />
               <div
                 v-if="isReadingQuestion"
                 class="qx-reading-layout is-sheet-expanded"
@@ -145,9 +147,15 @@
 
               <section v-else class="qx-memorize-answer-card">
                 <div class="qx-memorize-answer-head">
-                  <span>正确答案</span>
+                  <span>{{ currentQuestion.type === 'python' ? '文档正文' : currentQuestion.type === 'short' ? '参考答案' : '正确答案' }}</span>
                 </div>
-                <PythonMarkdown class="qx-memorize-answer-body" :markdown="answerDisplay(currentQuestion)" />
+                <div v-if="currentQuestion.type === 'short'" class="qx-memorize-answer-body short-reference">{{ currentQuestion.answer[0] }}</div>
+                <PythonMarkdown
+                  v-else
+                  class="qx-memorize-answer-body"
+                  :preview-images="currentQuestion.type === 'python'"
+                  :markdown="answerDisplay(currentQuestion)"
+                />
                 <div v-if="currentAnswerSpeechItems.length" class="qx-answer-speech-actions qx-memorize-speech-actions">
                   <SpeakButton
                     v-for="item in currentAnswerSpeechItems"
@@ -217,8 +225,9 @@ import { api } from '../api/request';
 import QxIcon from '../components/QxIcon.vue';
 import SpeakButton from '../components/SpeakButton.vue';
 import { useVisualViewportHeight } from '../composables/useVisualViewportHeight';
+import TutorButton from '../components/practice/TutorButton.vue';
 import { useAuthStore } from '../stores/auth';
-import { judgeAnswerKey, judgeOptionDisplay, normalizeOptions, optionKeyDisplay, questionTypeText } from '../utils/question';
+import { documentMarkdown, judgeAnswerKey, judgeOptionDisplay, normalizeOptions, optionKeyDisplay, questionTypeBadge } from '../utils/question';
 import {
   canGoToPreviousQuestion,
   getQuestionDisplayGroups,
@@ -290,16 +299,12 @@ const remoteMemorizeResumeSaver = createRemotePracticeResumeSaveController({
   },
   onSaved: (sent, savedSnapshot) => {
     const currentSnapshot = readPracticeResume(sent.key);
-    if (savedSnapshot && practiceResumeUpdatedAt(currentSnapshot) <= practiceResumeUpdatedAt(sent.snapshot)) {
+    if (currentSnapshot && savedSnapshot && practiceResumeUpdatedAt(currentSnapshot) <= practiceResumeUpdatedAt(sent.snapshot)) {
       writePracticeResumeSnapshot(sent.key, savedSnapshot);
     }
   }
 });
-const currentQuestionTypeBadge = computed(() => {
-  const label = questionTypeText(currentQuestion.value);
-  if (label.endsWith('题') || label === '题目') return label;
-  return `${label}题`;
-});
+const currentQuestionTypeBadge = computed(() => questionTypeBadge(currentQuestion.value));
 const isMarkdownStem = computed(() => {
   const question = currentQuestion.value;
   if (!question) return false;
@@ -487,9 +492,10 @@ function officialAnswer(question: any) {
 }
 
 function answerDisplay(question: any) {
+  if (question?.type === 'python') return documentMarkdown(question) || '暂无文档内容。';
   const values = officialAnswer(question);
   if (!values.length) return '本题暂未录入正确答案。';
-  if (question?.type === 'fill' || question?.type === 'python') return values.join('\n\n');
+  if (question?.type === 'fill') return values.join('\n\n');
 
   const options = normalizeOptions(question?.options || []);
   return values
@@ -513,3 +519,7 @@ function isCorrectReadingOption(option: any) {
 }
 
 </script>
+
+<style scoped>
+.short-reference { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

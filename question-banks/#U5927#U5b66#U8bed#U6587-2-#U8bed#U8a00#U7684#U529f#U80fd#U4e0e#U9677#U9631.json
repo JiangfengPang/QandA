@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-language-function-traps-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "王蒙",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "双刃剑"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "言过其实"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "言不尽意"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "狗屎化效应"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "college-chinese-language-function-traps-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "演讲稿",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "外松内紧"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "亦庄亦谐"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "极具煽情"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "取譬引喻"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "college-chinese-language-function-traps-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "王蒙",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "《班主任》"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "《踌躇的季节》"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "《组织部来了个年轻人》"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "《活动变人形》"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "college-chinese-language-function-traps-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "文体",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "以上都不是"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "一篇散文"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "一篇演讲词"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "一篇记叙文"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "college-chinese-language-function-traps-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "论证方法",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "演绎法"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "类比法"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "递进法"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "归纳法"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "college-chinese-language-function-traps-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "medium",
       "tags": [
         "语言陷阱",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "文不尽言"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "言过其实"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "扼杀创造"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "落入俗套"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "college-chinese-language-function-traps-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "巴尔扎克",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "写作是语言本身推着他走"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "故事发生情节推动着他写"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "他将故事写在草稿纸上然后进行整理"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "他脑中装着故事"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "college-chinese-language-function-traps-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言陷阱",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "扼杀创造"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "言过其实"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "落入俗套"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "文不尽言"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "college-chinese-language-function-traps-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言功能"
@@ -330,22 +289,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "产生意义"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "工具"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "排比"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "话语"
         }
       ],
@@ -357,7 +312,6 @@
     {
       "id": "college-chinese-language-function-traps-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言审美",
@@ -368,12 +322,10 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "正确"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "错误"
         }
       ],
@@ -385,7 +337,6 @@
     {
       "id": "college-chinese-language-function-traps-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "语言功能",
@@ -396,22 +347,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "认知思维功能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "文化传播功能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "传递信息功能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "人际互动功能"
         }
       ],
@@ -423,7 +370,6 @@
     {
       "id": "college-chinese-language-function-traps-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "契诃夫",
@@ -434,22 +380,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "语言的创造功能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "语言的心理功能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "语言文字的修辞功能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "语言的信仰功能"
         }
       ],
@@ -461,7 +403,6 @@
     {
       "id": "college-chinese-language-function-traps-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "社会情感",
@@ -472,22 +413,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "意境"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "社会情感"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "内涵"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "语气"
         }
       ],
@@ -499,7 +436,6 @@
     {
       "id": "college-chinese-language-function-traps-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "芙蓉女儿诔",
@@ -510,22 +446,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "语言的审美宣泄功能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "语言的浪漫功能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "语言的记忆功能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "语言的交际功能"
         }
       ],
@@ -545,18 +477,6 @@
       ],
       "score": 5,
       "question": "语言形成了感情。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -573,18 +493,6 @@
       ],
       "score": 5,
       "question": "语言可以编造世界。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -601,18 +509,6 @@
       ],
       "score": 5,
       "question": "语言只是一种工具。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -629,18 +525,6 @@
       ],
       "score": 5,
       "question": "当语言以及文字脱离了生活、脱离了真实、脱离了真情以后，它就会变成一个反面的东西。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -657,18 +541,6 @@
       ],
       "score": 5,
       "question": "好的、成功的语言表达和文字表达，一定不会面临被异化的命运。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -685,18 +557,6 @@
       ],
       "score": 5,
       "question": "语言文字还有一个陷阱，就是语言文字它可以反过来主宰我们，扼杀我们的创造性，扼杀我们活泼的生机。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],

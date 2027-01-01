@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-literary-common-sense-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "天人合一",
@@ -28,22 +27,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "老子"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "庄子"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "张载"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "孟子"
         }
       ],
@@ -55,7 +50,6 @@
     {
       "id": "college-chinese-literary-common-sense-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "婵娟",
@@ -67,22 +61,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "月亮"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "姻缘"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "太阳"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "美人"
         }
       ],
@@ -94,7 +84,6 @@
     {
       "id": "college-chinese-literary-common-sense-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "屠苏",
@@ -106,22 +95,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "苏州"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "房屋"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "酒"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "庄稼"
         }
       ],
@@ -133,7 +118,6 @@
     {
       "id": "college-chinese-literary-common-sense-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "拱手礼",
@@ -145,22 +129,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "左手在外"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "右手在外"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "双手交叉"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "左手在上"
         }
       ],
@@ -172,7 +152,6 @@
     {
       "id": "college-chinese-literary-common-sense-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "三十六计",
@@ -184,22 +163,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "浑水摸鱼"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "反戈一击"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "笑里藏刀"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "反客为主"
         }
       ],
@@ -211,7 +186,6 @@
     {
       "id": "college-chinese-literary-common-sense-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "京剧脸谱",
@@ -223,22 +197,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "忠耿正直"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "刚愎自用"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "卑鄙无耻"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "凶狠残暴"
         }
       ],

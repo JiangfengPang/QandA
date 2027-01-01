@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-9-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "梗概gěng gài;嗜好shì hǎo"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "足跛bó;一隅yīyú"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "舍本逐末shě běn zhuó mò;敷衍塞责fū yǎn sè zé"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "隔 阂gé hé ;隔膜gé mó"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-9-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "蔡元培"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "梅贻琦"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "雷海宗"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "胡适"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-9-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "大学期间，通专不能兼顾，因为人的能力有限。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "这是一篇论治学上的“专”与“通”关系的短文。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "文章谈及治学与人生关系的大文章。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "为造就“通人”，关键在力倡“通才教育”"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-9-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "注意补充身体营养。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "对学问建立广泛的兴趣。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "经常去做心理咨询。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "认真钻研本学科学问。"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-9-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "牛顿和达尔文非常了不起。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "在自然科学领域，伟大的人物不需要了解其他的学科。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "牛顿比达尔文更厉害。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "在自然科学领域，凡是伟大的人物都是对整个学问都感兴趣的人。"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-9-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "主要问题是人才数量不够。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "学校pei'y培养的人才大多不合格，不能满足社会需要。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "人才培养的责任与教育当局及大学教师无关。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "社会上人才充足。"
         }
       ],
@@ -244,7 +214,6 @@
     {
       "id": "subject-bmvcex-unit-9-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -255,22 +224,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "就是完美的人。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "就是指“通人”"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "就是只通自己本学科领域学问的人。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "就是专家。"
         }
       ],
@@ -282,7 +247,6 @@
     {
       "id": "subject-bmvcex-unit-9-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -293,22 +257,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学者们自身的思想认识不够。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "学者们自己没有多余的时间精力。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "高等教育制度导致的。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "大学的教学水平不高。"
         }
       ],
@@ -320,7 +280,6 @@
     {
       "id": "subject-bmvcex-unit-9-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -331,22 +290,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "基本的课程开设情况不理想。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "课程设置本末倒置"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "大学课程开设的数量不足。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "本科开设的课程过难。"
         }
       ],
@@ -358,7 +313,6 @@
     {
       "id": "subject-bmvcex-unit-9-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -369,22 +323,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "本末倒置"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "雕虫小技"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "眼光短浅"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "舍本逐末"
         }
       ],
@@ -396,7 +346,6 @@
     {
       "id": "subject-bmvcex-unit-9-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -407,22 +356,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "各门学问之间差距非常大。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "为了研究的便利。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "人的精力有限。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "整个学问体系庞大复杂，分门别类有利于开展研究。"
         }
       ],
@@ -434,7 +379,6 @@
     {
       "id": "subject-bmvcex-unit-9-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -445,22 +389,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "叼虫小技"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "考据将"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "应接不暇"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "略知梗慨"
         }
       ],
@@ -472,7 +412,6 @@
     {
       "id": "subject-bmvcex-unit-9-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -483,22 +422,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "这个专家专业水平不高。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "作者认为这样的“专家”并不是更高层次的“大家”。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "这种专家只专注于自身学科领域的学问。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "这是作者生活中真实的例子。"
         }
       ],
@@ -510,7 +445,6 @@
     {
       "id": "subject-bmvcex-unit-9-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -521,22 +455,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "这个科学家不认真做实验。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "这个科学家是个残疾人。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "这个科学家可能在专业领域成就很高。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "这个科学家非常了解外界的世界。"
         }
       ],
@@ -548,7 +478,6 @@
     {
       "id": "subject-bmvcex-unit-9-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "9-专家与通人",
@@ -559,22 +488,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "暴虎冯河、心胸狭窄之人。"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "只关注自己研究方向、立场的人。"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "躲在墙角，不问世事的人。"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "目光短浅、无主见之人。"
         }
       ],
@@ -594,18 +519,6 @@
       ],
       "score": 5,
       "question": "根据文章，我们知道对知识学问的学习和探索，需要分门别类去进行，所以不必太关注其他学科领域的知识。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -622,18 +535,6 @@
       ],
       "score": 5,
       "question": "很多专家经常会发表出一些幼稚的言论主要就是因为他们没有把自身学科领域的学问学好。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -650,18 +551,6 @@
       ],
       "score": 5,
       "question": "根据作者所述，社会上很多人追求专家的头衔，这是当时的一大社会问题。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -678,18 +567,6 @@
       ],
       "score": 5,
       "question": "本文作者的主要观点就是希望我们不要甘于做井底之蛙，应该有更广阔的视野和胸怀。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -706,18 +583,6 @@
       ],
       "score": 5,
       "question": "本位作者雷海宗先生是一个历史学家，但是他对其他领域包括教育领域也都深有研究。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],

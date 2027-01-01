@@ -1,59 +1,94 @@
+<script setup lang="ts">
+import { computed, useTemplateRef, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { RefreshCw, Search, ShieldCheck } from '@lucide/vue';
+import { ElButton } from 'element-plus/es/components/button/index';
+import { ElInput } from 'element-plus/es/components/input/index';
+import { useAuthStore } from '../stores/auth';
+import { formatDateTime } from '../utils/date';
+import PageHeader from '../components/admin/PageHeader.vue';
+import AccountIdentity from '../components/accounts/AccountIdentity.vue';
+import AccountPager from '../components/accounts/AccountPager.vue';
+import AccountState from '../components/accounts/AccountState.vue';
+import { useAccounts } from '../components/accounts/useAccounts';
+import { useAccountActions } from '../components/accounts/useAccountActions';
+import '../components/accounts/accounts.css';
+
+const auth = useAuthStore();
+const { search, applySearch, page, size, filtered, result, busy, error, reload } =
+  useAccounts('admins', useRouter());
+const { updating, toggle } = useAccountActions(reload, () => busy.value);
+const locked = computed(() => busy.value || updating.value);
+const toolbar = useTemplateRef('toolbar');
+watch([page, size], () => toolbar.value?.scrollIntoView({ block: 'nearest' }));
+</script>
+
 <template>
-  <section>
-    <div class="toolbar">
-      <el-input v-model="keyword" placeholder="搜索管理员账号/QQ邮箱/昵称" clearable style="width:320px" @keyup.enter="load" />
-      <el-button @click="load">搜索</el-button>
+  <section class="admin-page accounts-page">
+    <PageHeader title="管理员账号" :count="result?.meta.total">
+      <ElButton :disabled="locked" :loading="busy" @click="reload">
+        <span class="account-controls"><RefreshCw v-if="!busy" :size="15" />刷新</span>
+      </ElButton>
+    </PageHeader>
+
+    <div ref="toolbar" class="account-toolbar">
+      <ElInput v-model="search" class="admin-search" clearable :prefix-icon="Search" :disabled="updating"
+        aria-label="搜索管理员" placeholder="搜索账号、昵称或邮箱" @keyup.enter="applySearch" />
+      <RouterLink class="security" to="/settings"><ShieldCheck :size="16" />安全设置</RouterLink>
     </div>
-    <el-card>
-      <el-table :data="rows" stripe>
-        <el-table-column prop="username" label="管理员账号" min-width="160" />
-        <el-table-column prop="email" label="QQ 邮箱" min-width="190">
-          <template #default="{row}">{{ row.email || '-' }}</template>
-        </el-table-column>
-        <el-table-column prop="nickname" label="昵称" min-width="150" />
-        <el-table-column label="类型" width="120">
-          <template #default>
-            <el-tag type="danger">管理员</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="isActive" label="状态" width="100">
-          <template #default="{row}"><el-switch v-model="row.isActive" @change="toggle(row)" /></template>
-        </el-table-column>
-        <el-table-column label="创建时间" min-width="190">
-          <template #default="{row}">{{ formatDateTime(row.createdAt) }}</template>
-        </el-table-column>
-      </el-table>
-      <el-pagination class="pager" layout="prev, pager, next, total" :total="meta.total" :page-size="meta.pageSize" v-model:current-page="meta.page" @current-change="load" />
-    </el-card>
+
+    <div class="account-results" :inert="locked" :aria-busy="busy">
+      <table class="account-table" aria-label="管理员账号">
+        <colgroup>
+          <col style="width: 28%" /><col /><col style="width: 14%" /><col style="width: 21%" /><col style="width: 12%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">昵称与账号</th>
+            <th scope="col">QQ 邮箱</th>
+            <th scope="col">账号状态</th>
+            <th scope="col">创建时间</th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in result?.rows" :key="row.id">
+            <td><AccountIdentity :account="row" :current="row.id === auth.user?.id" /></td>
+            <td class="address" :title="row.email || undefined">{{ row.email || '未绑定邮箱' }}</td>
+            <td>
+              <span class="account-status" :class="{ active: row.isActive }">
+                {{ row.isActive ? '已启用' : '已停用' }}
+              </span>
+            </td>
+            <td class="account-date">{{ formatDateTime(row.createdAt) }}</td>
+            <td>
+              <RouterLink v-if="row.id === auth.user?.id" class="account-link self-info"
+                to="/settings?tab=password">修改密码</RouterLink>
+              <button v-else class="account-link" :class="{ stop: row.isActive }" :disabled="locked"
+                @click="toggle(row)">{{ row.isActive ? '停用账号' : '启用账号' }}</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <AccountState v-if="!result?.rows.length" :busy="busy" :filtered="filtered" :error="error" name="管理员账号"
+      @retry="reload" @reset="search = ''" />
+    <AccountPager v-else v-model:page="page" v-model:size="size" :total="result.meta.total" :disabled="locked" />
   </section>
 </template>
-<script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
-import { ElButton } from 'element-plus/es/components/button/index';
-import { ElCard } from 'element-plus/es/components/card/index';
-import { ElInput } from 'element-plus/es/components/input/index';
-import { ElMessage } from 'element-plus/es/components/message/index';
-import { ElPagination } from 'element-plus/es/components/pagination/index';
-import { ElSwitch } from 'element-plus/es/components/switch/index';
-import { ElTable, ElTableColumn } from 'element-plus/es/components/table/index';
-import { ElTag } from 'element-plus/es/components/tag/index';
-import { api } from '../api/request';
-import { formatDateTime } from '../utils/date';
 
-const rows = ref<any[]>([]);
-const keyword = ref('');
-const meta = reactive({ page: 1, pageSize: 20, total: 0 });
-
-async function load() {
-  const data = await api.get<any>(`/admin/admins?page=${meta.page}&pageSize=${meta.pageSize}&keyword=${encodeURIComponent(keyword.value)}`);
-  rows.value = data.rows;
-  Object.assign(meta, data.meta);
+<style scoped>
+.admin-search { max-width: 320px; }
+.security {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 14px;
 }
-
-async function toggle(row: any) {
-  await api.patch(`/admin/admins/${row.id}`, { isActive: row.isActive });
-  ElMessage.success('已更新');
-}
-
-onMounted(load);
-</script>
+.security:hover { text-decoration: underline; text-underline-offset: 4px; }
+.address { overflow: hidden; text-overflow: ellipsis; }
+.self-info { text-decoration: none; }
+</style>

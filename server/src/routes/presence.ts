@@ -56,6 +56,7 @@ router.post('/heartbeat', asyncHandler(async (req, res) => {
 
   return ok(res, {
     alive: true,
+    aiTutorEnabled: req.auth!.aiTutorEnabled,
     sessionId,
     lastSeenAt: session.lastSeenAt,
     throttled: Boolean(session.throttled),

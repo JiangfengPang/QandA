@@ -25,7 +25,10 @@ export type RecentBank = {
 export type SubjectStat = {
   id: string;
   name: string;
+  color?: string | null;
+  bankCount?: number;
   totalQuestionCount: number;
+  gradedQuestionCount?: number;
   answerCount: number;
   correctCount: number;
   wrongCount?: number;
@@ -36,6 +39,7 @@ export type SubjectStat = {
 
 export type StatsPayload = {
   totalQuestionCount: number;
+  gradedQuestionCount?: number;
   subjectCount: number;
   bankCount: number;
   answerCount: number;
@@ -85,15 +89,35 @@ export const defaultStatsPayload = (): StatsPayload => ({
   recentBank: null
 });
 
-export function answeredCountForDisplay(stats: Pick<StatsPayload, 'totalQuestionCount' | 'answerCount' | 'pendingAnswerCount'>) {
-  const total = Math.max(0, Number(stats.totalQuestionCount || 0));
-  const answered = Math.max(0, Number(stats.answerCount || 0));
-  const pending = Math.max(0, Number(stats.pendingAnswerCount || 0));
-  return total ? Math.min(total, answered + pending) : answered + pending;
+type ProgressCounts = Pick<SubjectStat, 'totalQuestionCount' | 'gradedQuestionCount' | 'answerCount'> & {
+  pendingAnswerCount?: number;
+};
+
+// Older API responses have only a catalog total. An explicit zero means that
+// the content is available for study but none of it contributes to progress.
+export function gradedTotal(stats: Pick<ProgressCounts, 'totalQuestionCount' | 'gradedQuestionCount'>) {
+  return Math.max(0, Number(stats.gradedQuestionCount ?? stats.totalQuestionCount) || 0);
 }
 
-export function completionRateForDisplay(stats: Pick<StatsPayload, 'totalQuestionCount' | 'answerCount' | 'pendingAnswerCount'>) {
-  const total = Math.max(0, Number(stats.totalQuestionCount || 0));
+export function bankProgress(bank: { questionCount: number; gradedQuestionCount?: number; answeredCount: number }) {
+  const graded = bank.gradedQuestionCount ?? bank.questionCount;
+  return {
+    graded,
+    completed: graded > 0 && bank.answeredCount >= graded,
+    unfinished: bank.answeredCount < graded
+  };
+}
+
+export function answeredCountForDisplay(stats: ProgressCounts) {
+  const total = gradedTotal(stats);
+  const answered = Math.max(0, Number(stats.answerCount || 0));
+  const pending = Math.max(0, Number(stats.pendingAnswerCount || 0));
+  if (!total && stats.gradedQuestionCount == null) return answered + pending;
+  return Math.min(total, answered + pending);
+}
+
+export function completionRateForDisplay(stats: ProgressCounts) {
+  const total = gradedTotal(stats);
   if (!total) return 0;
   return Math.min(100, Math.round((answeredCountForDisplay(stats) / total) * 100));
 }

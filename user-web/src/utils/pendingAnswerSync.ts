@@ -1,4 +1,4 @@
-import { api, postKeepalive } from '../api/request';
+import { api, ApiError, postKeepalive } from '../api/request';
 import {
   dedupePendingAnswerRecords,
   readPendingAnswerQueue,
@@ -161,17 +161,38 @@ export function postPendingAnswerSessionKeepalive(records: PendingAnswerRecord[]
 
 export type PendingAnswerSyncOptions = PendingAnswerBatchOptions & {
   onAccepted?: (records: PendingAnswerRecord[], data: PendingAnswerBatchResponse) => void;
+  onUngraded?: (records: PendingAnswerRecord[]) => void;
 };
 
 export async function syncPendingAnswerSessions(userKey: string, records: PendingAnswerRecord[], options: PendingAnswerSyncOptions = {}) {
   let acceptedCount = 0;
   for (const chunk of buildPendingAnswerChunks(records, options)) {
-    const data = await api.post<PendingAnswerBatchResponse>('/practice/answers/batch', chunk.payload);
-    if (data.accepted !== chunk.records.length) throw new Error('部分答案尚未确认，请重试');
-    removePendingAnswersByClientAnswerIds(userKey, chunk.records.map((record) => record.clientAnswerId));
-    acceptedCount += chunk.records.length;
-    options.onAccepted?.(chunk.records, data);
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event('qanda:stats-updated'));
+    let pending = chunk.records;
+    while (pending.length) {
+      let data: PendingAnswerBatchResponse;
+      try {
+        data = await api.post<PendingAnswerBatchResponse>('/practice/answers/batch', chunk.payload);
+      } catch (error) {
+        // Only discard specific items the server confirmed are now ungraded.
+        if (!(error instanceof ApiError) || error.code !== 'UNGRADED_QUESTION') throw error;
+        const ids = (error.payload as { data?: { questionIds?: unknown } })?.data?.questionIds;
+        if (!Array.isArray(ids)) throw error;
+        const changed = new Set(ids);
+        const removed = pending.filter(item => changed.has(item.questionId));
+        if (!removed.length) throw error;
+        removePendingAnswersByClientAnswerIds(userKey, removed.map(item => item.clientAnswerId));
+        options.onUngraded?.(removed);
+        pending = pending.filter(item => !changed.has(item.questionId));
+        chunk.payload.answers = chunk.payload.answers.filter(item => !changed.has(item.questionId));
+        continue;
+      }
+      if (data.accepted !== pending.length) throw new Error('部分答案尚未确认，请重试');
+      removePendingAnswersByClientAnswerIds(userKey, pending.map((record) => record.clientAnswerId));
+      acceptedCount += pending.length;
+      options.onAccepted?.(pending, data);
+      if (typeof window !== 'undefined') window.dispatchEvent(new Event('qanda:stats-updated'));
+      break;
+    }
   }
   return acceptedCount;
 }

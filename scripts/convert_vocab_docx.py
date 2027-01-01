@@ -195,8 +195,8 @@ def make_question(unit: dict[str, Any], item: dict[str, str], index: int, subjec
         "tags": [unit["name"], section, "词汇"],
         "score": 1,
         "question": f"{item['meaning']}\n\n请写出对应的英文候选词 / 短语。",
-        "answer": [item["term"]],
         "explanation": "\n".join(explanation_lines),
+        "blanks": [{"label": "1", "answer": [item["term"]]}],
     }
 
 

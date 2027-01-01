@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "时光飞逝"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人生如梦"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "时间宝贵"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "速度飞快"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "往者不可谏，来者犹可追"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "祸兮，福之所倚，福兮，祸之所伏"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "失之东隅，收之桑榆"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "人无远虑，必有近忧"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "望梅止渴"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "画饼充饥"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "背水一战"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "四面楚歌"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "道家"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "儒家"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "法家"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "名家"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "制作竹简的一道工序"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "加工新茶的一种方法"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "制作陶器的一道工序"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "制作丝绸的一道工序"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-8-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "8-文学常识小测验",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "鱼"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "鸡"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "鹤"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "鹅"
         }
       ],

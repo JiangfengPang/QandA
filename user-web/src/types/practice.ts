@@ -4,6 +4,7 @@ export type PracticeSessionRecord = {
   answer: string[];
   explanation: string;
   clientAnswerId?: string;
+  durationSeconds?: number;
   syncStatus?: 'pending' | 'synced' | 'failed';
 };
 

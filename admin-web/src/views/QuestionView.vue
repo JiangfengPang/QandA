@@ -19,53 +19,30 @@
       </el-table>
       <el-pagination class="pager" layout="prev, pager, next, total" :total="meta.total" :page-size="meta.pageSize" v-model:current-page="meta.page" @current-change="load" />
     </el-card>
-    <el-dialog v-model="visible" :title="form.id ? '编辑题目' : '新增题目'" width="980px">
+    <el-dialog v-model="visible" :title="form.id ? '编辑题目' : '新增题目'" :width="form.type === 'python' ? 'min(1280px, 96vw)' : '980px'" destroy-on-close @closed="uploading = false">
       <el-form label-width="108px">
         <el-form-item label="题库"><el-select v-model="form.bankId" filterable style="width:100%"><el-option v-for="b in banks" :key="b.id" :label="`${b.subjectName} / ${b.name}`" :value="b.id" /></el-select></el-form-item>
         <el-form-item label="类型">
-          <el-select v-model="form.type">
+          <el-select v-model="form.type" :disabled="uploading">
             <el-option label="单选" value="single" />
             <el-option label="多选" value="multiple" />
             <el-option label="判断" value="judge" />
             <el-option label="填空" value="fill" />
-            <el-option label="Python题" value="python" />
+            <el-option label="Markdown 文档" value="python" />
             <el-option label="阅读理解" value="reading" />
           </el-select>
         </el-form-item>
-        <el-form-item label="题干">
-          <el-input v-model="form.stem" type="textarea" :rows="4" :placeholder="form.type === 'reading' ? '请输入阅读理解总题干，例如 Read the passage and choose the best answer.' : '请输入题目内容，Python题可使用 Markdown'" />
+        <el-form-item :label="form.type === 'python' ? '文档标题' : '题干'">
+          <el-input v-model="form.stem" type="textarea" :rows="form.type === 'python' ? 1 : 4"
+            :placeholder="form.type === 'python' ? '请输入文档标题' : form.type === 'reading' ? '请输入阅读理解总题干，例如 Read the passage and choose the best answer.' : '请输入题目内容'" />
         </el-form-item>
-        <el-form-item v-if="form.type === 'python'" label="题干预览">
-          <div class="markdown-preview-box admin-markdown-body" v-html="renderedQuestionStem" @click="handleMarkdownCopyClick"></div>
-        </el-form-item>
-
         <template v-if="form.type === 'python'">
-          <el-form-item label="正确答案">
-            <div class="markdown-editor-grid">
-              <div class="markdown-editor-pane">
-                <div class="markdown-editor-title">Markdown 原文</div>
-                <el-input
-                  v-model="form.pythonAnswerMarkdown"
-                  type="textarea"
-                  :rows="18"
-                  placeholder="支持 Markdown。代码请使用 ```python 代码块包起来。"
-                />
-              </div>
-              <div class="markdown-preview-pane">
-                <div class="markdown-editor-title">实时预览</div>
-                <div class="markdown-preview-box admin-markdown-body" v-html="renderedPythonAnswer" @click="handleMarkdownCopyClick"></div>
-              </div>
-            </div>
+          <el-form-item label="显示标签">
+            <el-input v-model="form.typeLabel" maxlength="40" placeholder="默认显示 Markdown 文档" />
           </el-form-item>
-          <el-form-item label="填写示例">
-            <div class="markdown-help">
-              <div>### 参考答案</div>
-              <div>```python</div>
-              <div>print("hello")</div>
-              <div>```</div>
-              <div>### 答案解析</div>
-              <div>这里写解题思路。</div>
-            </div>
+          <el-form-item label="文档正文">
+            <MarkdownDocument v-if="visible" v-model="form.markdown" :title="form.stem" :disabled="false"
+              style="height: 56vh" @uploading="uploading = $event" />
           </el-form-item>
         </template>
 
@@ -128,60 +105,45 @@
 
         <el-form-item label="分值"><el-input-number v-model="form.score" :min="0" /></el-form-item>
       </el-form>
-      <template #footer><el-button @click="visible=false">取消</el-button><el-button type="primary" @click="save">保存</el-button></template>
+      <template #footer><el-button @click="visible=false">取消</el-button><el-button type="primary" :disabled="uploading" @click="save">保存</el-button></template>
     </el-dialog>
   </section>
 </template>
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { defineAsyncComponent, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage } from 'element-plus/es/components/message/index';
 import { ElMessageBox } from 'element-plus/es/components/message-box/index';
 import { api } from '../api/request';
 import FillAnswerEditor from '../components/FillAnswerEditor.vue';
 import { isMultiFillAnswer, normalizeFillAnswerPayload } from '../utils/fillAnswers';
-import { decodeMarkdownCode, renderMarkdown } from '../utils/markdown';
+import { documentBody, documentLabel } from '../components/workspace/types';
+const MarkdownDocument = defineAsyncComponent(() => import('../components/workspace/MarkdownDocument.vue'));
+const uploading = ref(false);
 const rows=ref<any[]>([]), banks=ref<any[]>([]), visible=ref(false), bankId=ref(''), keyword=ref(''); const meta=reactive({page:1,pageSize:20,total:0});
-const form=reactive<any>({id:'',bankId:'',type:'single',stem:'',score:0,answer:[],fillAnswerValue:[],fillMode:'single',explanation:'',options:[],pythonAnswerMarkdown:'',readingPassage:'',readingQuestion:''});
-const renderedQuestionStem = computed(() => renderMarkdown(form.stem || ''));
-const renderedPythonAnswer = computed(() => renderMarkdown(form.pythonAnswerMarkdown || ''));
+const form=reactive<any>({id:'',bankId:'',type:'single',stem:'',score:0,answer:[],fillAnswerValue:[],fillMode:'single',explanation:'',options:[],markdown:'',typeLabel:'',readingPassage:'',readingQuestion:''});
 async function loadBanks(){ banks.value=await api.get('/admin/banks'); }
 async function load(){ const qs=new URLSearchParams({page:String(meta.page),pageSize:String(meta.pageSize)}); if(bankId.value) qs.set('bankId',bankId.value); if(keyword.value) qs.set('keyword',keyword.value); const data=await api.get<any>(`/admin/questions?${qs}`); rows.value=data.rows; Object.assign(meta,data.meta); }
 
-async function handleMarkdownCopyClick(event: MouseEvent) {
-  const target = event.target as HTMLElement | null;
-  const button = target?.closest<HTMLButtonElement>('[data-md-copy="code"]');
-  if (!button) return;
-  const code = decodeMarkdownCode(button.dataset.code || '');
-  if (!code) return;
-  try {
-    await navigator.clipboard.writeText(code);
-    ElMessage.success('代码已复制');
-  } catch {
-    ElMessage.error('复制失败');
-  }
-}
-
-function questionTypeLabel(type:string){ return ({single:'单选',multiple:'多选',judge:'判断',fill:'填空',python:'Python题',reading:'阅读理解'} as Record<string,string>)[type] || type || '题目'; }
-function answerSummary(row:any){ if(row.type==='python') return 'Markdown答案'; if(Array.isArray(row.answerJson) && row.answerJson.some((item:any)=>Array.isArray(item))) return row.answerJson.map((item:any)=>Array.isArray(item)?item.join(' / '):String(item)).join('；'); return Array.isArray(row.answerJson) ? row.answerJson.join('、') : ''; }
+function questionTypeLabel(type:string){ return ({single:'单选',multiple:'多选',judge:'判断',fill:'填空',python:'Markdown 文档',reading:'阅读理解'} as Record<string,string>)[type] || type || '题目'; }
+function answerSummary(row:any){ if(row.type==='python') return '文档正文'; if(Array.isArray(row.answerJson) && row.answerJson.some((item:any)=>Array.isArray(item))) return row.answerJson.map((item:any)=>Array.isArray(item)?item.join(' / '):String(item)).join('；'); return Array.isArray(row.answerJson) ? row.answerJson.join('、') : ''; }
 function applyJudgeOptions(){ form.options=[{label:'A',content:'正确'},{label:'B',content:'错误'}]; form.answer=form.answer.map((item:string)=>String(item).toLowerCase()==='true'||item==='正确'||item==='对'?'A':String(item).toLowerCase()==='false'||item==='错误'||item==='错'?'B':item).filter((item:string)=>item==='A'||item==='B').slice(0,1); }
 function ensureChoiceOptions(){ if(!Array.isArray(form.options) || form.options.length===0) form.options=[{label:'A',content:''},{label:'B',content:''}]; }
 function addOption(){ if(form.type==='judge') return applyJudgeOptions(); ensureChoiceOptions(); const label=String.fromCharCode(65+form.options.length); form.options.push({label,content:''}); }
-function resetPythonAnswer(){ if(!form.pythonAnswerMarkdown) form.pythonAnswerMarkdown='### 参考答案\n\n```python\n# 在这里填写正确答案代码\nprint("hello")\n```\n\n### 答案解析\n\n这里填写解题思路。'; }
 function fillAnswerArray(){
   return normalizeFillAnswerPayload(form.fillAnswerValue, form.fillMode);
 }
-function openCreate(){ Object.assign(form,{id:'',bankId:bankId.value || banks.value[0]?.id || '',type:'single',stem:'',score:0,answer:[],fillAnswerValue:[],fillMode:'single',explanation:'',options:[{label:'A',content:''},{label:'B',content:''}],pythonAnswerMarkdown:'',readingPassage:'',readingQuestion:''}); visible.value=true; }
-function openEdit(row:any){ const answers=Array.isArray(row.answerJson)?row.answerJson:[]; const multiFill=isMultiFillAnswer(answers); const raw=row.rawJson && typeof row.rawJson==='object' ? row.rawJson : {}; Object.assign(form,{id:row.id,bankId:row.bankId,type:row.type,stem:row.stem,score:row.score,answer:answers,fillAnswerValue:row.type==='fill'?normalizeFillAnswerPayload(answers,multiFill?'multi':'single'):[],fillMode:multiFill?'multi':'single',explanation:row.explanation||'',options:(row.options||[]).map((o:any)=>({label:o.label,content:o.content})),pythonAnswerMarkdown:row.type==='python'?String(answers[0]||''):'',readingPassage:row.type==='reading'?String(raw.readingPassage||''):'',readingQuestion:row.type==='reading'?String(raw.readingQuestion||''):''}); if(form.type==='judge') applyJudgeOptions(); visible.value=true; }
+function openCreate(){ Object.assign(form,{id:'',bankId:bankId.value || banks.value[0]?.id || '',type:'single',stem:'',score:0,answer:[],fillAnswerValue:[],fillMode:'single',explanation:'',options:[{label:'A',content:''},{label:'B',content:''}],markdown:'',typeLabel:'',readingPassage:'',readingQuestion:''}); visible.value=true; }
+function openEdit(row:any){ const answers=Array.isArray(row.answerJson)?row.answerJson:[]; const multiFill=isMultiFillAnswer(answers); const raw=row.rawJson && typeof row.rawJson==='object' ? row.rawJson : {}; Object.assign(form,{id:row.id,bankId:row.bankId,type:row.type,stem:row.stem,score:row.score,answer:answers,fillAnswerValue:row.type==='fill'?normalizeFillAnswerPayload(answers,multiFill?'multi':'single'):[],fillMode:multiFill?'multi':'single',explanation:row.explanation||'',options:(row.options||[]).map((o:any)=>({label:o.label,content:o.content})),markdown:row.type==='python'?documentBody({answerJson:answers}):'',typeLabel:documentLabel(row.typeLabel),readingPassage:row.type==='reading'?String(raw.readingPassage||''):'',readingQuestion:row.type==='reading'?String(raw.readingQuestion||''):''}); if(form.type==='judge') applyJudgeOptions(); visible.value=true; }
 async function save(){
   if(!form.bankId) return ElMessage.warning('请选择题库');
-  if(!String(form.stem||'').trim()) return ElMessage.warning('请输入题干');
-  if(form.type==='python' && !String(form.pythonAnswerMarkdown||'').trim()) return ElMessage.warning('请输入正确答案 Markdown');
+  if(!String(form.stem||'').trim()) return ElMessage.warning(form.type==='python'?'请输入文档标题':'请输入题干');
+  if(form.type==='python' && !String(form.markdown||'').trim()) return ElMessage.warning('请输入文档正文');
   if(form.type==='reading' && !String(form.readingPassage||'').trim()) return ElMessage.warning('请输入阅读理解原文');
   if(form.type==='reading' && !String(form.readingQuestion||'').trim()) return ElMessage.warning('请输入阅读理解小题题干');
   if(form.type==='reading' && (!Array.isArray(form.answer) || form.answer.length!==1)) return ElMessage.warning('请选择一个正确答案');
   if(form.type==='fill' && fillAnswerArray().length===0) return ElMessage.warning('请至少填写一个正确答案');
   const payload=form.type==='python'
-    ? {bankId:form.bankId,type:form.type,stem:form.stem,score:form.score,answer:[form.pythonAnswerMarkdown],explanation:'',options:[]}
+    ? {bankId:form.bankId,type:form.type,stem:form.stem,score:form.score,answer:[form.markdown],typeLabel:documentLabel(form.typeLabel),explanation:form.explanation,options:[]}
     : form.type==='reading'
       ? {bankId:form.bankId,type:form.type,stem:form.stem,score:form.score,answer:form.answer.slice(0,1),explanation:form.explanation,options:form.options,readingPassage:form.readingPassage,readingQuestion:form.readingQuestion}
     : form.type==='fill'
@@ -189,6 +151,6 @@ async function save(){
     : {bankId:form.bankId,type:form.type,stem:form.stem,score:form.score,answer:form.answer,explanation:form.explanation,options:form.options};
   form.id?await api.put(`/admin/questions/${form.id}`,payload):await api.post('/admin/questions',payload); ElMessage.success('已保存'); visible.value=false; load(); }
 async function remove(id:string){ await ElMessageBox.confirm('确认删除这道题？','危险操作'); await api.delete(`/admin/questions/${id}`); ElMessage.success('已删除'); load(); }
-watch(()=>form.type,(type)=>{ if(type==='judge') applyJudgeOptions(); if(type==='python') resetPythonAnswer(); if(type==='fill'){ form.options=[]; form.answer=[]; if(!form.fillMode) form.fillMode='single'; } if(type==='single'||type==='multiple'||type==='reading') ensureChoiceOptions(); if(type==='reading') form.answer=form.answer.slice(0,1); });
+watch(()=>form.type,(type)=>{ if(type==='judge') applyJudgeOptions(); if(type==='fill'){ form.options=[]; form.answer=[]; if(!form.fillMode) form.fillMode='single'; } if(type==='single'||type==='multiple'||type==='reading') ensureChoiceOptions(); if(type==='reading') form.answer=form.answer.slice(0,1); });
 onMounted(async()=>{ await loadBanks(); await load(); });
 </script>

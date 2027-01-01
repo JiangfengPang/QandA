@@ -4,7 +4,11 @@ import type { TestContext } from 'node:test';
 import { prisma } from '../db/prisma.js';
 import { env } from '../config/env.js';
 import { HttpError } from '../utils/http.js';
-import { enqueuePracticeAnswerSessionSubmission, markSessionQueueItemProcessed, markSessionQueueItemFailed, waitForPracticeAnswersForUser } from './practiceAnswerQueueService.js';
+import {
+  drainPracticeAnswerQueueForUser, enqueuePracticeAnswerSessionSubmission, enqueuePracticeAnswerSubmissions,
+  markSessionQueueItemProcessed, markSessionQueueItemFailed, waitForPracticeAnswersForUser
+} from './practiceAnswerQueueService.js';
+import { submitPracticeAnswer } from './practiceRecordService.js';
 import { invalidateSystemControlsCache } from './systemControlService.js';
 
 const answer = (id: string) => ({ questionId: `q-${id}`, clientAnswerId: `a-${id}`, selected: ['A'], durationSeconds: 1 });
@@ -19,6 +23,13 @@ function stub(t: TestContext, target: any, key: string, implementation: (...args
 
 function harness(t: TestContext, startEmpty = false) {
   env.practiceAnswerQueueEnabled = true;
+  const ungraded = new Set<string>();
+  stub(t, prisma.question, 'findMany', async ({ where }) => where.id.in
+    .filter((id: string) => ungraded.has(id)).map((id: string) => ({ id, type: 'short' })));
+  stub(t, prisma.question, 'findFirst', async ({ where }) => {
+    return { id: where.id, type: ungraded.has(where.id) ? 'short' : 'single', options: [{ label: 'A' }], answerJson: ['A'] };
+  });
+  stub(t, prisma.user, 'findUnique', async () => ({ autoAddWrong: true }));
   let row: any = startEmpty ? null : { id: 'job', userId: 'user', practiceSessionId: 'session',
     clientSubmissionId: 'submit-0', answersJson: [answer('0')], payloadVersion: 1,
     status: 'pending', retryCount: 0, lockedAt: null };
@@ -46,8 +57,40 @@ function harness(t: TestContext, startEmpty = false) {
     if (data.payloadVersion?.increment) row.payloadVersion = version + data.payloadVersion.increment;
     return { count: 1 };
   });
-  return { get row() { return row; }, sessionWrites };
+  return { get row() { return row; }, sessionWrites, ungraded };
 }
+
+test('short answers cannot be scored directly or accepted into either queue', async (t) => {
+  const h = harness(t, true);
+  h.ungraded.add('q-1');
+  const items = [answer('0'), answer('1')];
+  await assert.rejects(submitPracticeAnswer('user', 'q-1', ['A']), /简答题/);
+  await assert.rejects(enqueuePracticeAnswerSubmissions('user', items), /简答题/);
+  await assert.rejects(enqueuePracticeAnswerSessionSubmission('user', { ...input('0'), answers: items }), /简答题/);
+  assert.equal(h.row, null);
+  assert.deepEqual(h.sessionWrites, []);
+});
+
+test('a pending session skips questions converted to short answers and still scores the others', async (t) => {
+  const h = harness(t);
+  await enqueuePracticeAnswerSessionSubmission('user', input('1'));
+  h.ungraded.add('q-0');
+  invalidateSystemControlsCache();
+  stub(t, prisma.systemSetting, 'findUnique', async () => null);
+  stub(t, prisma.practiceAnswerQueueItem, 'findMany', async () => []);
+  stub(t, prisma.practiceAnswerQueueItem, 'updateMany', async () => ({ count: 0 }));
+  stub(t, prisma.practiceAnswerSubmissionQueue, 'findMany', async () => [structuredClone(h.row)]);
+  stub(t, prisma, '$queryRaw', async () => [h.row]);
+  stub(t, prisma.userAnswer, 'findUnique', async () => null);
+  const saved: string[] = [];
+  stub(t, prisma.userAnswer, 'create', async ({ data }) => saved.push(data.questionId));
+  assert.deepEqual(await drainPracticeAnswerQueueForUser('user'), { processedCount: 1, failedCount: 0 });
+  assert.deepEqual(saved, ['q-1']);
+  const summary = h.sessionWrites.at(-1);
+  assert.equal(summary.answerCount, 1);
+  assert.equal(summary.correctCount, 1);
+  assert.equal(summary.durationSeconds, 1);
+});
 
 test('simultaneous appends retain every accepted answer', async (t) => {
   const h = harness(t);

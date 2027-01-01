@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-5-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-课前小测试",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "戏剧"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "小说"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "诗歌"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "散文"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-5-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-课前小测试",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "简洁成癖"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "不喜修饰"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "文白交融"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "长短句并用"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-5-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "5-课前小测试",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "作品有着分明的民族意识、爱国情怀和家国之恋"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "注重追求精神的愉悦"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "不太关注与表现人性"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "常常以调侃、幽默的笔调来砧砭时弊"
         }
       ],

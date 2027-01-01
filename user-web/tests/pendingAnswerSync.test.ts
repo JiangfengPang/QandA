@@ -38,6 +38,29 @@ test('a failed later chunk retains only unacknowledged answers', async (t) => {
   assert.deepEqual(readPendingAnswerQueue(user, null).map((row) => row.clientAnswerId), ['a-500']);
 });
 
+test('a question converted to a reference does not block siblings or later sessions', async t => {
+  const user = 'converted-question';
+  const records = [record(1), record(2), { ...record(3), practiceSessionId: 'later' }];
+  writePendingAnswerQueue(user, records, null);
+  const calls: string[][] = [];
+  t.mock.method(globalThis, 'fetch', async (_url, init) => {
+    const ids = JSON.parse(String(init?.body)).answers.map((item: { questionId: string }) => item.questionId);
+    calls.push(ids);
+    if (ids.includes('q-1')) return Response.json({ code: 'UNGRADED_QUESTION', data: { questionIds: ['q-1'] } }, { status: 400 });
+    return Response.json({ code: 0, data: { accepted: ids.length, results: [] } });
+  });
+  const accepted: string[] = [];
+  const removed: string[] = [];
+  assert.equal(await syncPendingAnswerSessions(user, records, {
+    onAccepted: rows => accepted.push(...rows.map(row => row.questionId)),
+    onUngraded: rows => removed.push(...rows.map(row => row.questionId))
+  }), 2);
+  assert.deepEqual(calls, [['q-1', 'q-2'], ['q-2'], ['q-3']]);
+  assert.deepEqual(accepted, ['q-2', 'q-3']);
+  assert.deepEqual(removed, ['q-1']);
+  assert.deepEqual(readPendingAnswerQueue(user, null), []);
+});
+
 test('keepalive sends one bounded request and retains every answer for retry', (t) => {
   const records = Array.from({ length: 501 }, (_, i) => record(i, '汉'.repeat(1000)));
   const user = 'keepalive-regression';

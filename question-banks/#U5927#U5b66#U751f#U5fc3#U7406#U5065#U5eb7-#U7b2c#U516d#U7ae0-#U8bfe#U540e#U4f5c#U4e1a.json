@@ -24,18 +24,6 @@
       ],
       "score": 3.2,
       "question": "性别认同仅由生理因素决定，与环境无关。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -52,18 +40,6 @@
       ],
       "score": 3.2,
       "question": "性别刻板印象虽能简化认知，但可能限制个体发展。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -80,18 +56,6 @@
       ],
       "score": 3.2,
       "question": "性取向的多元化是现代社会才出现的现象。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -108,18 +72,6 @@
       ],
       "score": 3.2,
       "question": "同性恋曾被视为精神疾病，目前已被医学和心理学界明确排除在疾病范畴之外。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -136,18 +88,6 @@
       ],
       "score": 3.2,
       "question": "性传播疾病仅通过性接触传播，日常接触(如共用餐具)不会感染。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -164,18 +104,6 @@
       ],
       "score": 3.2,
       "question": "相貌和身材是两人是否能成为恋人的决定性因素。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -192,18 +120,6 @@
       ],
       "score": 3.2,
       "question": "美好的爱情在于是否遇到“对的人”，只要遇到对的人就会美满幸福。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -220,18 +136,6 @@
       ],
       "score": 3.2,
       "question": "依恋类型可以改变，即使是不安全型依恋的人，仍然可能得到幸福美满的爱情。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -248,18 +152,6 @@
       ],
       "score": 3.2,
       "question": "即使两人的价值观存在差异，只要有良好的沟通，仍然可能获得满意的爱情。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -276,18 +168,6 @@
       ],
       "score": 3.2,
       "question": "恋爱关系中对恋人表达的愤怒、轻视等负面情感，可以被同等程度的赞美、喜爱等正面情感抵消。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -304,18 +184,6 @@
       ],
       "score": 3.2,
       "question": "每一种婚姻形态都是和当时的社会生产力水平相匹配的，家庭观也是。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -332,18 +200,6 @@
       ],
       "score": 3.2,
       "question": "家庭的内部结构中，子系统(如夫妻子系统、亲子子系统)的边界模糊可能导致家庭成员角色混乱或冲突。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -360,18 +216,6 @@
       ],
       "score": 3.2,
       "question": "家庭与外部系统的边界越封闭，家庭功能通常越健康。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -388,18 +232,6 @@
       ],
       "score": 3.2,
       "question": "家庭生命周期理论认为，所有家庭都必然按照固定顺序经历相同的阶段。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -416,18 +248,6 @@
       ],
       "score": 3.2,
       "question": "当家庭中的孩子出现问题，往往意味着父母有问题。( )",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -444,18 +264,6 @@
       ],
       "score": 3.2,
       "question": "每一种婚姻形态都是和当时的社会生产力水平相匹配的，家庭观也是。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -472,18 +280,6 @@
       ],
       "score": 3.2,
       "question": "家庭生命周期理论认为，所有家庭都必然按照固定顺序经历相同的阶段。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -492,7 +288,6 @@
     {
       "id": "psych-ch6-hw-018",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -503,22 +298,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "父母对儿童玩具的性别化选择"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "学校教师对男女学生的不同关注"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "同伴群体中“性别隔离”的玩耍模式"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "个体的身高与体重差异"
         }
       ],
@@ -530,7 +321,6 @@
     {
       "id": "psych-ch6-hw-019",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -541,22 +331,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "必然伴随身体伤害"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "权力滥用与地位不平等"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "仅发生在陌生人之间"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "属于刑事犯罪范畴"
         }
       ],
@@ -568,7 +354,6 @@
     {
       "id": "psych-ch6-hw-020",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -579,22 +364,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "性接触是主要传播途径"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "共用注射器可能传播"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "拥抱、握手会传播"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "母婴垂直传播可能发生"
         }
       ],
@@ -606,7 +387,6 @@
     {
       "id": "psych-ch6-hw-021",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -617,22 +397,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "激情"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "承诺"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "价值观"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "亲密"
         }
       ],
@@ -644,7 +420,6 @@
     {
       "id": "psych-ch6-hw-022",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -655,22 +430,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "情感支持功能"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "教育与社会化功能"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "生理养育功能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "经济支持功能"
         }
       ],
@@ -682,7 +453,6 @@
     {
       "id": "psych-ch6-hw-023",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -693,22 +463,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "家庭成员的角色分工"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "家庭的经济收入水平"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "家庭的权力等级"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "家庭的沟通模式"
         }
       ],
@@ -720,7 +486,6 @@
     {
       "id": "psych-ch6-hw-024",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -731,22 +496,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "边界应当完全开放，允许所有成员自由参与所有子系统"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "健康的家庭需要清晰但灵活的边界，既保护子系统功能又允许必要互动"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "边界越严格，家庭功能越健康"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "子系统边界与家庭功能无关"
         }
       ],
@@ -758,7 +519,6 @@
     {
       "id": "psych-ch6-hw-025",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -769,22 +529,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "夫妻因育儿压力产生冲突"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "父母因子女离家感到失落，需重新定义婚姻关系"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "青少年子女与父母权力斗争加剧"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "老年夫妻面临丧偶风险"
         }
       ],
@@ -796,7 +552,6 @@
     {
       "id": "psych-ch6-hw-026",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -807,22 +562,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "家庭成员间沟通开放且相互支持"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "家庭规则僵化，无法适应变化"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "冲突后能有效修复关系"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "角色分工灵活，随需求调整"
         }
       ],
@@ -834,7 +585,6 @@
     {
       "id": "psych-ch6-hw-027",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -845,22 +595,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "冲突后主动和解"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "回避所有冲突"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "允许成员表达差异"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "定期开家庭会议并沟通"
         }
       ],
@@ -872,7 +618,6 @@
     {
       "id": "psych-ch6-hw-028",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -883,22 +628,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "外貌"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "相互性"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "人格"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "相似性"
         }
       ],
@@ -913,7 +654,6 @@
     {
       "id": "psych-ch6-hw-029",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -924,22 +664,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "感知到伴侣真心关心自己的程度"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "感知到伴侣理解自己的程度"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "感知到伴侣欣赏自己的程度"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "感知到伴侣满足自己要求的程度"
         }
       ],
@@ -953,7 +689,6 @@
     {
       "id": "psych-ch6-hw-030",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -964,22 +699,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "接纳双方观念存在差异这一事实"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "坚决捍卫自己的婚恋自由立场"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "思考父母家庭观与其经历的匹配性"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "与父母勤沟通，合理表达自己的想法"
         }
       ],
@@ -993,7 +724,6 @@
     {
       "id": "psych-ch6-hw-031",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第六章-课后作业",
@@ -1004,22 +734,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "某个家庭成员的问题往往反映了家庭系统的失衡"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "当家庭增加一名新成员，每个家庭成员都需要随之做出调整"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "家庭问题通常由某一成员的个人缺陷导致，应重点针对该成员进行干预"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "家庭是一个动态的整体，其功能不等于各成员部分的简单相加"
         }
       ],

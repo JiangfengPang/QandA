@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 const sessionRecordSchema = z.object({
   correct: z.boolean(),
+  durationSeconds: z.number().int().min(0).max(1800).optional(),
   userAnswer: z.array(z.string().max(5000)).max(20).default([]),
   answer: z.array(z.string().max(5000)).max(20).default([]),
   explanation: z.string().max(20_000).default(''),
@@ -17,6 +18,7 @@ export const sessionSnapshotSchema = z.object({
   questionId: z.string().trim().min(1).max(191),
   questionIds: z.array(z.string().trim().min(1).max(191)).min(1).max(5000),
   sessionRecords: z.record(z.string().trim().min(1).max(191), sessionRecordSchema).default({}),
+  reviewedShortAnswers: z.record(z.string().trim().min(1).max(191), z.string().max(5000)).optional(),
   updatedAt: z.string().trim().max(80).optional().default('')
 }).strict().superRefine((value, context) => {
   if (value.currentIndex >= value.questionIds.length) {

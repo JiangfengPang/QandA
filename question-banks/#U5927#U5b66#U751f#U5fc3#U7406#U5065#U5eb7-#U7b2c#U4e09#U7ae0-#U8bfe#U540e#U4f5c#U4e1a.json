@@ -24,18 +24,6 @@
       ],
       "score": 12.5,
       "question": "个体在每个发展阶段，都会出现一个特定的有待解决的发展危机。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -52,18 +40,6 @@
       ],
       "score": 12.5,
       "question": "人一出生就有自我意识。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -80,18 +56,6 @@
       ],
       "score": 12.5,
       "question": "学习导致的变化是永久性的。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -108,18 +72,6 @@
       ],
       "score": 12.5,
       "question": "婴儿到了一定阶段开始会走路，就是学习。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -136,18 +88,6 @@
       ],
       "score": 12.5,
       "question": "“杀一做百”蕴含的学习原理是观察学习。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -156,7 +96,6 @@
     {
       "id": "psych-ch3-hw-006",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第三章-课后作业",
@@ -167,22 +106,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "自我认同延缓"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "自我认同扩散"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "自我认同早闭"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "自我认同获得"
         }
       ],
@@ -197,7 +132,6 @@
     {
       "id": "psych-ch3-hw-007",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第三章-课后作业",
@@ -208,22 +142,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "安全型依恋"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "焦虑—回避型依恋"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "焦虑—抗拒型依恋"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "混乱型依恋"
         }
       ],
@@ -238,7 +168,6 @@
     {
       "id": "psych-ch3-hw-008",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第三章-课后作业",
@@ -249,22 +178,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学习态度"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "学习动机"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "智力"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "意志"
         }
       ],

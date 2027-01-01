@@ -3,7 +3,8 @@ import { env } from '../config/env.js';
 import { prisma } from '../db/prisma.js';
 import { addDays, dayStart } from '../utils/date.js';
 import { buildDateBuckets, dateBucketCaseSql } from '../utils/sqlDateBuckets.js';
-import { effectiveQuestionCount, effectiveQuestionCountsByBank, summarizeEffectiveAnswers } from './progressService.js';
+import { UNGRADED_QUESTION_TYPES } from '../utils/answerNormalization.js';
+import { effectiveQuestionCountsByBank, gradedQuestionCount, summarizeEffectiveAnswers } from './progressService.js';
 
 type ScopedQuestionFilter = Prisma.QuestionWhereInput;
 
@@ -52,6 +53,10 @@ type PracticeReviewSummary = {
 };
 
 const reviewSummaryCache = new Map<string, { expiresAt: number; value?: PracticeReviewSummary; promise?: Promise<PracticeReviewSummary> }>();
+
+export function invalidateCatalogReviewSummaries() {
+  reviewSummaryCache.clear();
+}
 
 export function invalidatePracticeReviewSummaryCache(userId: string) {
   for (const key of reviewSummaryCache.keys()) {
@@ -178,7 +183,7 @@ async function countPendingPracticeAnswers(userId: string, questionFilter: Scope
 }
 
 export async function getPracticeStats(userId: string, subjectId?: string) {
-  const questionFilter = buildQuestionFilter(subjectId);
+  const questionFilter = { ...buildQuestionFilter(subjectId), type: { notIn: UNGRADED_QUESTION_TYPES } };
   const today = dayStart(new Date());
   const trendStart = addDays(today, -6);
   const tomorrow = addDays(today, 1);
@@ -199,7 +204,7 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
     prisma.subject.findMany({
       where: { isActive: true, ...(subjectId ? { id: subjectId } : {}) },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-      select: { id: true, name: true }
+      select: { id: true, name: true, color: true }
     }),
     prisma.bank.findMany({
       where: subjectId
@@ -240,6 +245,7 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
       INNER JOIN \`Bank\` b ON b.\`id\` = q.\`bankId\`
       INNER JOIN \`Subject\` s ON s.\`id\` = b.\`subjectId\`
       WHERE ua.\`userId\` = ${userId}
+        AND q.\`type\` NOT IN (${Prisma.join(UNGRADED_QUESTION_TYPES)})
         AND q.\`isActive\` = 1
         AND b.\`isActive\` = 1
         AND s.\`isActive\` = 1
@@ -268,6 +274,7 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
         INNER JOIN \`Bank\` b ON b.\`id\` = q.\`bankId\`
         INNER JOIN \`Subject\` s ON s.\`id\` = b.\`subjectId\`
         WHERE ua.\`userId\` = ${userId}
+          AND q.\`type\` NOT IN (${Prisma.join(UNGRADED_QUESTION_TYPES)})
           AND q.\`isActive\` = 1
           AND b.\`isActive\` = 1
           AND s.\`isActive\` = 1
@@ -290,6 +297,7 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
         INNER JOIN \`Bank\` b ON b.\`id\` = q.\`bankId\`
         INNER JOIN \`Subject\` s ON s.\`id\` = b.\`subjectId\`
         WHERE ua.\`userId\` = ${userId}
+          AND q.\`type\` NOT IN (${Prisma.join(UNGRADED_QUESTION_TYPES)})
           AND ua.\`createdAt\` >= ${trendStart}
           AND ua.\`createdAt\` < ${tomorrow}
           AND q.\`isActive\` = 1
@@ -342,10 +350,14 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
   const answerSummary = answerSummaryRows[0] || { answerRecordCount: 0, totalDurationSeconds: 0 };
   const summary = summarizeEffectiveAnswers(effectiveQuestions, latestAnswerRecords, scopedWrongRecords);
   const totalBySubject = new Map<string, number>();
+  const gradedBySubject = new Map<string, number>();
+  const bankCountBySubject = new Map<string, number>();
   const favoriteBySubject = new Map<string, number>();
 
   for (const bank of banks) {
-    totalBySubject.set(bank.subjectId, (totalBySubject.get(bank.subjectId) || 0) + effectiveQuestionCount(bank.questions));
+    bankCountBySubject.set(bank.subjectId, (bankCountBySubject.get(bank.subjectId) || 0) + 1);
+    totalBySubject.set(bank.subjectId, (totalBySubject.get(bank.subjectId) || 0) + (effectiveCountsByBank.get(bank.id) || 0));
+    gradedBySubject.set(bank.subjectId, (gradedBySubject.get(bank.subjectId) || 0) + gradedQuestionCount(bank.questions));
   }
   for (const row of favoriteSubjectRows) {
     favoriteBySubject.set(row.subjectId, toNumber(row.favoriteCount));
@@ -362,7 +374,10 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
     return {
       id: subject.id,
       name: subject.name,
+      color: subject.color,
+      bankCount: bankCountBySubject.get(subject.id) || 0,
       totalQuestionCount: totalBySubject.get(subject.id) || 0,
+      gradedQuestionCount: gradedBySubject.get(subject.id) || 0,
       answerCount: latestSummary.answerCount,
       correctCount: latestSummary.correctCount,
       wrongCount: latestSummary.wrongCount,
@@ -378,7 +393,7 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
     .slice(0, 4);
 
   const subjectOverview = subjectStats.reduce((acc, item) => {
-    const total = Number(item.totalQuestionCount || 0);
+    const total = item.gradedQuestionCount;
     const answered = Number(item.answerCount || 0);
     if (!total || !answered) {
       acc.notStarted += 1;
@@ -412,7 +427,8 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
     pendingAnswerCount,
     queuedAnswerCount: pendingAnswerCount,
     syncing: pendingAnswerCount > 0,
-    totalQuestionCount: banks.reduce((sum, bank) => sum + effectiveQuestionCount(bank.questions), 0),
+    totalQuestionCount: subjectStats.reduce((sum, subject) => sum + subject.totalQuestionCount, 0),
+    gradedQuestionCount: subjectStats.reduce((sum, subject) => sum + subject.gradedQuestionCount, 0),
     subjectCount: subjects.length,
     bankCount: banks.length,
     totalDurationSeconds: toNumber(answerSummary.totalDurationSeconds),
@@ -425,10 +441,11 @@ export async function getPracticeStats(userId: string, subjectId?: string) {
 }
 
 async function loadPracticeReviewSummary(userId: string, scope: PracticeReviewSummaryScope = {}): Promise<PracticeReviewSummary> {
-  const questionFilter = buildReviewQuestionFilter(scope);
+  const allQuestions = buildReviewQuestionFilter(scope);
+  const questionFilter = { ...allQuestions, type: { notIn: UNGRADED_QUESTION_TYPES } };
   const [wrongQuestionCount, favoriteCount, queuedAnswerCount] = await Promise.all([
     prisma.wrongQuestion.count({ where: { userId, question: questionFilter } }),
-    prisma.userFavorite.count({ where: { userId, question: questionFilter } }),
+    prisma.userFavorite.count({ where: { userId, question: allQuestions } }),
     countPendingPracticeAnswers(userId, questionFilter)
   ]);
 

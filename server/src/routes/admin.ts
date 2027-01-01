@@ -1,25 +1,28 @@
-import { Router, type Request } from 'express';
+import { raw, Router, type Request } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { UserRole, type UserRole as UserRoleType } from '../utils/roles.js';
 import { prisma } from '../db/prisma.js';
 import { adminRequired, authRequired } from '../middleware/auth.js';
-import { importLegacyBankJson } from '../services/importService.js';
+import { importLegacyBankJson, previewLegacyBankJson } from '../services/importService.js';
+import { maxShortAnswerLength } from '../skills/qanda-import/scripts/format.js';
 import { fail, ok, pageMeta, toInt, HttpError } from '../utils/http.js';
 import { validatePasswordStrength } from '../utils/passwordPolicy.js';
 import { normalizeJudgeAnswerArray, normalizeJudgeOptionsForStorage } from '../utils/judge.js';
-import { normalizeAnswerForObjectiveType } from '../utils/answerNormalization.js';
+import { markdownDocumentBody, normalizeAnswerForObjectiveType, UNGRADED_QUESTION_TYPES } from '../utils/answerNormalization.js';
 import { createToken } from '../services/authService.js';
 import { setAuthCookies } from '../utils/cookie.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
-import { adminAuditMiddleware, getAdminActionOptions } from '../services/adminAuditService.js';
+import { adminAuditMiddleware, auditTitle, auditTitleMatches, getAdminActionOptions } from '../services/adminAuditService.js';
+import { MAX_MARKDOWN_IMAGE_BYTES, saveMarkdownImage } from '../services/markdownImageStorage.js';
 import {
   getAdminActivityDetail,
   getAdminActivityStats,
   getAdminActivitySummary
 } from '../services/adminAnalyticsService.js';
 import { getAdminDashboardStats } from '../services/adminDashboardService.js';
+import { invalidateCatalogReviewSummaries } from '../services/practiceStatsService.js';
 import { getAdminReadingPassage, saveAdminReadingPassage } from '../services/adminReadingPassageService.js';
 import { getPracticeAnswerQueueMonitor } from '../services/practiceAnswerQueueService.js';
 import { getSystemControls, serializeSystemControls, updateSystemControls } from '../services/systemControlService.js';
@@ -34,7 +37,48 @@ import {
 
 const router = Router();
 router.use(authRequired, adminRequired);
+const importRequest = z.object({
+  payload: z.unknown(),
+  subjectId: z.string().min(1).max(191).optional(),
+  bankId: z.string().min(1).max(191).optional()
+}).strict();
+const confirmImportRequest = importRequest.extend({
+  expected: z.object({ version: z.string().min(1) }).passthrough()
+});
+
+router.post('/import/preview', asyncHandler(async (req, res) => {
+  try {
+    const parsed = importRequest.safeParse(req.body);
+    if (!parsed.success) return fail(res, '请用 payload 提供题库文件，并检查导入目标。');
+    const { payload, subjectId, bankId } = parsed.data;
+    return ok(res, await previewLegacyBankJson(payload, { subjectId, bankId }));
+  } catch (error) {
+    return fail(res, error instanceof Error ? error.message : '无法预览导入内容');
+  }
+}));
 router.use(adminAuditMiddleware);
+
+const readMarkdownImage = raw({ type: 'image/*', limit: MAX_MARKDOWN_IMAGE_BYTES, inflate: false });
+router.post('/markdown/images', (req, res, next) => {
+  readMarkdownImage(req, res, error => {
+    if (error?.status === 413) return fail(res, '单张图片不能超过 5 MB', 413);
+    if (error) return fail(res, '读取图片失败，请重新选择图片', 400);
+    next();
+  });
+}, asyncHandler(async (req, res) => {
+  const url = await saveMarkdownImage(req.body, req.get('content-type'));
+  return ok(res, { url });
+}));
+
+// Hiding or removing material changes the visible review counts for every affected student.
+router.use(['/subjects', '/banks', '/questions', '/import/json', '/reading-passages'], (req, res, next) => {
+  if (['POST', 'PUT', 'DELETE'].includes(req.method)) {
+    res.once('finish', () => {
+      if (res.statusCode < 300) invalidateCatalogReviewSummaries();
+    });
+  }
+  next();
+});
 
 let systemHealthCache: { expiresAt: number; value: unknown } | null = null;
 
@@ -76,7 +120,8 @@ function userBaseWhere(req: Request) {
     role: UserRole.STUDENT,
     ...(status === 'active' ? { isActive: true } : {}),
     ...(status === 'inactive' ? { isActive: false } : {}),
-    ...recentActiveWhere(recentActive),
+    // Both the inactive window and keyword can contain OR groups.
+    ...(recentActive ? { AND: recentActiveWhere(recentActive) } : {}),
     ...(Object.keys(createdAt).length ? { createdAt } : {}),
     ...(keyword ? { OR: [{ email: { contains: keyword } }, { nickname: { contains: keyword } }] } : {})
   } satisfies Prisma.UserWhereInput;
@@ -158,6 +203,7 @@ router.get('/audit-logs', asyncHandler(async (req, res) => {
     ...(keyword ? {
       OR: [
         { summary: { contains: keyword } },
+        ...auditTitleMatches(keyword),
         { path: { contains: keyword } },
         { targetId: { contains: keyword } },
         { admin: { username: { contains: keyword } } },
@@ -191,7 +237,7 @@ router.get('/audit-logs', asyncHandler(async (req, res) => {
   ]);
 
   return ok(res, {
-    rows,
+    rows: rows.map(row => ({ ...row, title: auditTitle(row) })),
     actionOptions: getAdminActionOptions(),
     meta: pageMeta(page, pageSize, total)
   });
@@ -229,6 +275,7 @@ router.get('/users', asyncHandler(async (req, res) => {
         nickname: true,
         role: true,
         isActive: true,
+        aiTutorEnabled: true,
         createdAt: true,
         lastActiveAt: true
       }
@@ -236,22 +283,23 @@ router.get('/users', asyncHandler(async (req, res) => {
   ]);
 
   const userIds = rows.map((row) => row.id);
+  const graded = { userId: { in: userIds }, question: { type: { notIn: UNGRADED_QUESTION_TYPES } } };
   const [answerStats, correctStats, wrongStats, favoriteStats] = userIds.length ? await Promise.all([
     prisma.userAnswer.groupBy({
       by: ['userId'],
-      where: { userId: { in: userIds } },
+      where: graded,
       _count: { _all: true },
       _sum: { durationSeconds: true },
       _max: { createdAt: true }
     }),
     prisma.userAnswer.groupBy({
       by: ['userId'],
-      where: { userId: { in: userIds }, isCorrect: true },
+      where: { ...graded, isCorrect: true },
       _count: { _all: true }
     }),
     prisma.wrongQuestion.groupBy({
       by: ['userId'],
-      where: { userId: { in: userIds } },
+      where: graded,
       _count: { _all: true }
     }),
     prisma.userFavorite.groupBy({
@@ -310,15 +358,16 @@ router.get('/users/:id', asyncHandler(async (req, res) => {
   });
   if (!user || user.role !== UserRole.STUDENT) return fail(res, '答题用户不存在', 404);
 
+  const graded = { userId: user.id, question: { type: { notIn: UNGRADED_QUESTION_TYPES } } };
   const [answerCount, correctCount, duration, lastAnswer, wrongCount, favoriteCount, recentAnswers] = await Promise.all([
-    prisma.userAnswer.count({ where: { userId: user.id } }),
-    prisma.userAnswer.count({ where: { userId: user.id, isCorrect: true } }),
-    prisma.userAnswer.aggregate({ where: { userId: user.id }, _sum: { durationSeconds: true } }),
-    prisma.userAnswer.findFirst({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
-    prisma.wrongQuestion.count({ where: { userId: user.id } }),
+    prisma.userAnswer.count({ where: graded }),
+    prisma.userAnswer.count({ where: { ...graded, isCorrect: true } }),
+    prisma.userAnswer.aggregate({ where: graded, _sum: { durationSeconds: true } }),
+    prisma.userAnswer.findFirst({ where: graded, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
+    prisma.wrongQuestion.count({ where: graded }),
     prisma.userFavorite.count({ where: { userId: user.id } }),
     prisma.userAnswer.findMany({
-      where: { userId: user.id },
+      where: graded,
       orderBy: { createdAt: 'desc' },
       take: 10,
       select: {
@@ -404,11 +453,13 @@ router.patch('/users/batch', asyncHandler(async (req, res) => {
 
 router.patch('/users/:id', asyncHandler(async (req, res) => {
   const schema = z.object({
+    aiTutorEnabled: z.boolean().optional(),
     isActive: z.boolean().optional(),
     nickname: z.string().max(NICKNAME_MAX_CHARS, `昵称不能超过 ${NICKNAME_MAX_CHARS} 个字符`).optional()
   });
   const input = schema.parse(req.body);
-  const data: { isActive?: boolean; nickname?: string } = {};
+  const data: { isActive?: boolean; nickname?: string; aiTutorEnabled?: boolean } = {};
+  if (input.aiTutorEnabled !== undefined) data.aiTutorEnabled = input.aiTutorEnabled;
   if (typeof input.isActive === 'boolean') data.isActive = input.isActive;
   if (typeof input.nickname !== 'undefined') {
     data.nickname = assertAllowedNickname(input.nickname, { emptyMessage: '昵称不能为空' });
@@ -418,7 +469,7 @@ router.patch('/users/:id', asyncHandler(async (req, res) => {
   const user = await prisma.user.update({
     where: { id: req.params.id },
     data,
-    select: { id: true, email: true, nickname: true, role: true, isActive: true, createdAt: true, lastActiveAt: true }
+    select: { id: true, email: true, nickname: true, role: true, isActive: true, aiTutorEnabled: true, createdAt: true, lastActiveAt: true }
   });
   return ok(res, { ...user, nicknameViolation: hasForbiddenNickname(user.nickname) });
 }));
@@ -521,7 +572,7 @@ const bankDisplayOrder = [{ sortOrder: 'asc' as const }, { createdAt: 'asc' as c
 
 router.get('/tree', asyncHandler(async (_req, res) => {
   const subjects = await prisma.subject.findMany({
-    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     include: {
       banks: {
         orderBy: bankDisplayOrder,
@@ -630,9 +681,16 @@ router.get('/subjects', asyncHandler(async (_req, res) => {
   return ok(res, rows.map((item) => ({ ...item, bankCount: item._count.banks })));
 }));
 
+const subjectSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  description: z.string().optional(),
+  color: z.string().trim().max(32).nullish(),
+  sortOrder: z.number().optional(),
+  isActive: z.boolean().optional()
+});
+
 router.post('/subjects', asyncHandler(async (req, res) => {
-  const schema = z.object({ name: z.string().min(1), description: z.string().optional(), color: z.string().optional(), sortOrder: z.number().optional() });
-  const input = schema.parse(req.body);
+  const input = subjectSchema.parse(req.body);
   const sortOrder = input.sortOrder ?? await getNextSubjectSortOrder();
   const subject = await prisma.subject.create({ data: { ...input, sortOrder } });
   return ok(res, subject, '创建成功');
@@ -659,8 +717,7 @@ router.put('/subjects/sort-order', asyncHandler(async (req, res) => {
 }));
 
 router.put('/subjects/:id', asyncHandler(async (req, res) => {
-  const schema = z.object({ name: z.string().min(1), description: z.string().optional(), color: z.string().optional(), sortOrder: z.number().optional(), isActive: z.boolean().optional() });
-  const input = schema.parse(req.body);
+  const input = subjectSchema.partial().parse(req.body);
   const subject = await prisma.subject.update({ where: { id: req.params.id }, data: input });
   return ok(res, subject, '保存成功');
 }));
@@ -680,9 +737,16 @@ router.get('/banks', asyncHandler(async (req, res) => {
   return ok(res, rows.map((bank) => ({ ...bank, subjectName: bank.subject.name, questionCount: bank._count.questions })));
 }));
 
+const bankSchema = z.object({
+  subjectId: z.string().trim().min(1),
+  name: z.string().trim().min(1).max(180),
+  description: z.string().optional(),
+  sortOrder: z.number().optional(),
+  isActive: z.boolean().optional()
+});
+
 router.post('/banks', asyncHandler(async (req, res) => {
-  const schema = z.object({ subjectId: z.string(), name: z.string().min(1), description: z.string().optional(), sortOrder: z.number().optional(), isActive: z.boolean().optional() });
-  const input = schema.parse(req.body);
+  const input = bankSchema.parse(req.body);
   const sortOrder = input.sortOrder ?? await getNextBankSortOrder(input.subjectId);
   const bank = await prisma.bank.create({ data: { ...input, sortOrder } });
   return ok(res, bank, '创建成功');
@@ -710,8 +774,7 @@ router.put('/banks/sort-order', asyncHandler(async (req, res) => {
 }));
 
 router.put('/banks/:id', asyncHandler(async (req, res) => {
-  const schema = z.object({ subjectId: z.string().optional(), name: z.string().min(1).optional(), description: z.string().optional(), sortOrder: z.number().optional(), isActive: z.boolean().optional() });
-  const input = schema.parse(req.body);
+  const input = bankSchema.partial().parse(req.body);
   const bank = await prisma.bank.update({ where: { id: req.params.id }, data: input });
   return ok(res, bank, '保存成功');
 }));
@@ -733,22 +796,28 @@ router.get('/questions', asyncHandler(async (req, res) => {
   const pageSize = Math.min(toInt(req.query.pageSize, 20), 100);
   const bankId = String(req.query.bankId || '').trim();
   const keyword = String(req.query.keyword || '').trim();
-  const type = String(req.query.type || '').trim();
-  const where: any = {};
-  if (bankId) where.bankId = bankId;
-  if (type) where.type = type;
-  if (keyword) where.stem = { contains: keyword };
-  const [total, rows] = await Promise.all([
-    prisma.question.count({ where }),
+  const type = storedQuestionType(String(req.query.type || '').trim());
+  const scope: Prisma.QuestionWhereInput = {};
+  if (bankId) scope.bankId = bankId;
+  if (keyword) scope.OR = [
+    { stem: { contains: keyword } },
+    { type: 'reading', rawJson: { path: '$.readingQuestion', string_contains: keyword } },
+    { type: 'python', answerJson: { path: '$[0]', string_contains: keyword } }
+  ];
+  const where = type ? { ...scope, type } : scope;
+  const [groups, rows] = await Promise.all([
+    prisma.question.groupBy({ by: ['type'], where: scope, _count: { _all: true } }),
     prisma.question.findMany({
       where,
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
       skip: (page - 1) * pageSize,
       take: pageSize,
       include: { bank: { include: { subject: true } }, options: { orderBy: { sortOrder: 'asc' } } }
     })
   ]);
-  return ok(res, { rows, meta: pageMeta(page, pageSize, total) });
+  const counts = Object.fromEntries(groups.map(group => [group.type, group._count._all]));
+  const total = groups.reduce((sum, group) => !type || type === group.type ? sum + group._count._all : sum, 0);
+  return ok(res, { rows, counts, meta: pageMeta(page, pageSize, total) });
 }));
 
 
@@ -757,6 +826,13 @@ function normalizeQuestionInput<T extends {
   answer?: string[] | string[][];
   options?: Array<{ label: string; content: string }>;
 }>(input: T) {
+  if (input.type === 'short') {
+    const reference = input.answer?.[0];
+    if (input.answer?.length !== 1 || typeof reference !== 'string') {
+      throw new HttpError('请填写一份简答题参考答案', 400);
+    }
+    return { ...input, answer: [reference.trim()] };
+  }
   if (input.type === 'fill') {
     return {
       ...input,
@@ -765,7 +841,7 @@ function normalizeQuestionInput<T extends {
     };
   }
   if (input.type !== 'judge') {
-    if (input.type === 'python') return input;
+    if (input.type === 'python') return { ...input, answer: [markdownDocumentBody(input.answer)], options: [] };
     return {
       ...input,
       answer: normalizeChoiceQuestionAnswer(input.type || 'multiple', input.answer || [])
@@ -778,13 +854,20 @@ function normalizeQuestionInput<T extends {
   };
 }
 
-const questionTypeSchema = z.enum(['single', 'multiple', 'judge', 'fill', 'python', 'reading']);
+// Keep the stored discriminator and response shape compatible with existing clients.
+function storedQuestionType(type: string) {
+  return type === 'markdown' ? 'python' : type;
+}
+const questionTypeSchema = z.enum(['single', 'multiple', 'judge', 'fill', 'short', 'python', 'markdown', 'reading'])
+  .transform(storedQuestionType);
 const questionTypeLabelSchema = z.string().trim().max(40, '题型标签不能超过 40 个字符').optional();
 const questionOptionSchema = z.object({
   label: z.string().trim().min(1, '选项标识不能为空').max(20, '选项标识不能超过 20 个字符'),
   content: z.string().max(100000, '选项内容过长')
 });
-const answerListSchema = z.array(z.string().trim().max(100000)).max(20, '答案项不能超过 20 个');
+// Leading spaces and trailing newlines can be significant in Markdown. Other
+// question types normalize their own answer tokens in normalizeQuestionInput.
+const answerListSchema = z.array(z.string().max(100000, '单项内容不能超过 100000 个字符')).max(20, '答案项不能超过 20 个');
 const fillAnswerSchema = z.union([
   answerListSchema,
   z.array(answerListSchema).max(20, '填空数量不能超过 20 个')
@@ -824,9 +907,23 @@ function validateQuestionDefinition(input: {
   answer: string[] | string[][];
   options: Array<{ label: string; content: string }>;
 }) {
-  if (input.type === 'python') return;
+  if (input.type === 'python') {
+    const [body] = input.answer;
+    if (typeof body !== 'string' || !body) {
+      throw new HttpError('请填写一份非空的 Markdown 文档正文', 400);
+    }
+    if (body.length > 100000) throw new HttpError('Markdown 文档正文不能超过 100000 个字符', 400);
+    return;
+  }
   if (input.type === 'fill') {
     if (!hasFillQuestionAnswer(input.answer)) throw new HttpError('请设置填空题正确答案', 400);
+    return;
+  }
+  if (input.type === 'short') {
+    if (input.options.length) throw new HttpError('简答题不能设置选项', 400);
+    const [reference] = input.answer;
+    if (!reference) throw new HttpError('请填写简答题参考答案', 400);
+    if (reference.length > maxShortAnswerLength) throw new HttpError(`参考答案不能超过 ${maxShortAnswerLength} 个字符`, 400);
     return;
   }
   const answer = choiceAnswerList(input.answer);
@@ -863,9 +960,11 @@ router.post('/questions', asyncHandler(async (req, res) => {
   rejectReadingQuestionWrite(parsed.type);
   const input = normalizeQuestionInput(parsed);
   validateQuestionDefinition(input);
+  const last = await prisma.question.aggregate({ where: { bankId: input.bankId }, _max: { sortOrder: true } });
   const question = await prisma.question.create({
     data: {
       bankId: input.bankId,
+      sortOrder: (last._max.sortOrder ?? -1) + 1,
       type: input.type,
       typeLabel: input.type === 'python' ? input.typeLabel || null : null,
       stem: input.stem,
@@ -874,7 +973,7 @@ router.post('/questions', asyncHandler(async (req, res) => {
       explanation: input.explanation,
       answerJson: input.answer,
       tagsJson: input.tags,
-      options: input.type === 'python' || input.type === 'fill'
+      options: !input.options.length
         ? undefined
         : { create: input.options.map((option, index) => ({ label: option.label, content: option.content, isCorrect: choiceAnswerList(input.answer).includes(option.label), sortOrder: index })) }
     },
@@ -901,11 +1000,15 @@ router.put('/questions/:id', asyncHandler(async (req, res) => {
     if (!current) throw new HttpError('题目不存在', 404);
     rejectReadingQuestionWrite(current.type);
 
+    const type = parsed.type ?? current.type;
+    if (type !== current.type && (type === 'short' || current.type === 'short') && !parsed.answer) {
+      throw new HttpError('更改题型时请重新填写答案', 400);
+    }
     const merged = normalizeQuestionInput({
       ...parsed,
-      type: parsed.type ?? current.type,
+      type,
       answer: parsed.answer ?? (Array.isArray(current.answerJson) ? current.answerJson as string[] | string[][] : []),
-      options: parsed.options ?? current.options.map((option) => ({ label: option.label, content: option.content }))
+      options: parsed.options ?? (type === 'short' ? [] : current.options.map((option) => ({ label: option.label, content: option.content })))
     });
     validateQuestionDefinition(merged);
 
@@ -927,7 +1030,7 @@ router.put('/questions/:id', asyncHandler(async (req, res) => {
       data: questionUpdateData
     });
 
-    if (options || merged.type === 'judge' || merged.type === 'fill' || merged.type === 'python') {
+    if (options || merged.type === 'judge' || !merged.options.length) {
       await tx.questionOption.deleteMany({ where: { questionId: saved.id } });
       const optionData = merged.options.map((option, index) => ({
         questionId: saved.id,
@@ -965,10 +1068,10 @@ router.delete('/questions/:id', asyncHandler(async (req, res) => {
 
 router.post('/import/json', asyncHandler(async (req, res) => {
   try {
-    const body = req.body || {};
-    const payload = body.payload ?? body;
-    const target = { subjectId: body.subjectId, bankId: body.bankId };
-    const result = await importLegacyBankJson(payload, target);
+    const parsed = confirmImportRequest.safeParse(req.body);
+    if (!parsed.success) return fail(res, '请先预览题库并提交完整的导入确认信息。');
+    const { payload, subjectId, bankId, expected } = parsed.data;
+    const result = await importLegacyBankJson(payload, { subjectId, bankId }, expected);
     return ok(res, result, '导入成功');
   } catch (error) {
     return fail(res, error instanceof Error ? error.message : '导入失败');

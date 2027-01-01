@@ -282,12 +282,13 @@ md.renderer.rules.code_block = (tokens: any, idx: number) => {
   return renderFence(token.content, 'text');
 };
 
-export function renderMarkdown(markdown: string) {
+export function renderMarkdown(markdown: string, textOnly = false) {
   const raw = String(markdown || '');
   if (!raw.trim()) return '';
   const html = md.render(raw);
   return DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
+    ...(textOnly ? { FORBID_TAGS: ['img', 'video', 'audio', 'source', 'a'] } : {}),
     ADD_TAGS: ['button'],
     ADD_ATTR: ['target', 'rel', 'data-md-copy', 'data-code', 'class', 'type', 'style', 'aria-hidden'],
     ALLOW_DATA_ATTR: true

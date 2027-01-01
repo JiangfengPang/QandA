@@ -7,6 +7,7 @@ declare global {
         userId: string;
         role: UserRoleType;
         username: string;
+        aiTutorEnabled: boolean;
         csrfToken: string;
       };
     }

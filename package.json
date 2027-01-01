@@ -26,6 +26,7 @@
     "clean:deps": "node scripts/clean-deps.mjs",
     "start": "npm run start:prod",
     "start:prod": "npm run start --workspace server",
+    "mail:check": "npm run mail:check --workspace server --",
     "release": "npm run clean && npm run check && node scripts/create-release.mjs",
     "db:push": "npm run prisma:push --workspace server",
     "admin:sync": "npm run seed --workspace server",

@@ -16,7 +16,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "静夜思",
@@ -28,22 +27,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "窗户的护栏"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "窗户"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "井上的围栏"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "卧具"
         }
       ],
@@ -55,7 +50,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "水墨画",
@@ -67,22 +61,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "返景入深林，复照青苔上"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "落霞与孤鹜齐飞，秋水共长天一色"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "孤舟蓑笠翁，独钓寒江雪"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "接天莲叶无穷碧，映日荷花别样红"
         }
       ],
@@ -94,7 +84,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "元宵节",
@@ -106,22 +95,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "端午节"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "七夕节"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "中秋节"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "元宵节"
         }
       ],
@@ -133,7 +118,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "项羽",
@@ -145,22 +129,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "暗度陈仓"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "背水一战"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "破釜沉舟"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "隔岸观火"
         }
       ],
@@ -172,7 +152,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "仞",
@@ -184,22 +163,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "半步的距离"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "一个成年人的高度"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "一舍"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "成年人一臂的长度"
         }
       ],
@@ -211,7 +186,6 @@
     {
       "id": "college-chinese-unit-2-literary-common-sense-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "对子",
@@ -223,22 +197,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "唐三藏"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "周作人"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "祖冲之"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "郁达夫"
         }
       ],

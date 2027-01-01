@@ -24,18 +24,6 @@
       ],
       "score": 12.5,
       "question": "情绪的产生不需要触发事件。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -52,18 +40,6 @@
       ],
       "score": 12.5,
       "question": "情绪的动机功能是指能够激发、维持和调节个体的行为。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -80,18 +56,6 @@
       ],
       "score": 12.5,
       "question": "压抑情绪不能起到调节情绪的作用。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -108,18 +72,6 @@
       ],
       "score": 12.5,
       "question": "不同的看待或评价往往会引出不同的情绪感受。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -128,7 +80,6 @@
     {
       "id": "psych-ch4-hw-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第四章-课后作业",
@@ -139,22 +90,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "写日记记录感受"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "向信任的朋友倾诉"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "暴饮暴食缓解压力"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "进行正念冥想"
         }
       ],
@@ -166,7 +113,6 @@
     {
       "id": "psych-ch4-hw-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第四章-课后作业",
@@ -177,22 +123,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "冷静分析问题"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "心跳加快、肌肉紧张"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "完全放松、无动于衷"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "理性制定解决方案"
         }
       ],
@@ -204,7 +146,6 @@
     {
       "id": "psych-ch4-hw-007",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第四章-课后作业",
@@ -215,22 +156,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "失眠"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "免疫力下降"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "消化系统问题"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "精力充沛、思维敏捷"
         }
       ],
@@ -242,7 +179,6 @@
     {
       "id": "psych-ch4-hw-008",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第四章-课后作业",
@@ -253,22 +189,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "忽视自己的情绪变化"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "每天记录情绪变化及触发事件"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "把所有情绪归为“无所谓”"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "避免思考情绪相关的问题"
         }
       ],

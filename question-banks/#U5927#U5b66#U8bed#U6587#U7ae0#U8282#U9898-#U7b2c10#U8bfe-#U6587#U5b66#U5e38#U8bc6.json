@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "周瑜"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "诸葛亮"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "孙策"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "曹操"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "长在枇杷树上的果实"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "制作琵琶的工艺"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "制造琵琶的材料"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "演奏琵琶的方式"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "狄仁杰"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "上官婉儿"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "周兴"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "来俊臣"
         }
       ],
@@ -130,7 +115,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-004",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -141,22 +125,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "一轴戏"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "压轴戏"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "中轴戏"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "大轴戏"
         }
       ],
@@ -168,7 +148,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-005",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -179,22 +158,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "三位"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "两位"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "四位"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "五位"
         }
       ],
@@ -206,7 +181,6 @@
     {
       "id": "subject-bmvcex-unit-10-literature-006",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "10-文学常识测试",
@@ -217,22 +191,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "商代"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "汉代"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "元代"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "唐代"
         }
       ],

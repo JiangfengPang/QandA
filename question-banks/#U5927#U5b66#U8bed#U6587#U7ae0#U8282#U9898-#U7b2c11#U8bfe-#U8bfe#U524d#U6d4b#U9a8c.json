@@ -16,7 +16,6 @@
     {
       "id": "subject-bmvcex-unit-11-pretest-001",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "11-课前小测试",
@@ -27,22 +26,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "律赋"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "汉赋"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "骈赋"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "骚赋"
         }
       ],
@@ -54,7 +49,6 @@
     {
       "id": "subject-bmvcex-unit-11-pretest-002",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "11-课前小测试",
@@ -65,22 +59,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "士兵"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "好友"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "战士"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "士气"
         }
       ],
@@ -92,7 +82,6 @@
     {
       "id": "subject-bmvcex-unit-11-pretest-003",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "11-课前小测试",
@@ -103,22 +92,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "白居易"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "苏轼"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "李白"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "江淹"
         }
       ],

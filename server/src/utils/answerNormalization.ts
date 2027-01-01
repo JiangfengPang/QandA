@@ -3,6 +3,15 @@ import { normalizeJudgeAnswerArray } from './judge.js';
 import { HttpError } from './http.js';
 
 export const OBJECTIVE_QUESTION_TYPES = ['single', 'multiple', 'judge', 'reading'] as const;
+export const UNGRADED_QUESTION_TYPES = ['short', 'python'];
+
+// Legacy Python questions sometimes stored one string per section. Never
+// trim the sections themselves, since spaces and blank lines affect Markdown.
+export function markdownDocumentBody(value: unknown): string {
+  const parts = Array.isArray(value) ? value : [value];
+  if (!parts.every(part => typeof part === 'string')) return '';
+  return parts.filter(part => part.trim()).join('\n\n');
+}
 
 export function isObjectiveQuestionType(type: string) {
   return (OBJECTIVE_QUESTION_TYPES as readonly string[]).includes(type);

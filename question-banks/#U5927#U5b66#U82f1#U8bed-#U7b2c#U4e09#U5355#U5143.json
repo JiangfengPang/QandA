@@ -27,22 +27,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "解雇"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "分配"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "忽略"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "评估"
         }
       ],
@@ -65,22 +61,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "逃避"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "享受"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "忍受"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "加速"
         }
       ],
@@ -103,22 +95,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "隐藏"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "破坏"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "展示"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "模仿"
         }
       ],
@@ -141,22 +129,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "僵硬的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "复杂的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "灵活的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "脆弱的"
         }
       ],
@@ -179,22 +163,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "外部的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "内部的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "临时的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "次要的"
         }
       ],
@@ -217,22 +197,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "垂直的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "平行的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "交叉的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "分散的"
         }
       ],
@@ -255,22 +231,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "放弃"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "坚持"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "犹豫"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "改变"
         }
       ],
@@ -293,22 +265,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "解雇"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "招募"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "培训"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "退休"
         }
       ],
@@ -331,22 +299,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "普通的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "乏味的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "惊人的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "可怕的"
         }
       ],
@@ -369,22 +333,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "懒散的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "虚弱的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "充满活力的"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "缓慢的"
         }
       ],
@@ -407,22 +367,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "习惯于"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "反对"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "依赖"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "忽视"
         }
       ],
@@ -445,22 +401,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "基于"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "超越"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "忽略"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "怀疑"
         }
       ],
@@ -483,22 +435,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "为了…的利益"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "反对"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "由于"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "除非"
         }
       ],
@@ -521,22 +469,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "对…有热情"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "对…冷漠"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "对…恐惧"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "对…厌倦"
         }
       ],
@@ -559,22 +503,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "夸张地说"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "毫不夸张"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "沉默"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "虚构"
         }
       ],
@@ -597,22 +537,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "放弃"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "妥协"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "努力争取"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "忽视"
         }
       ],
@@ -635,22 +571,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "认为…是理所当然的"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "质疑…的真实性"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "对…感到惊讶"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "对…表示感谢"
         }
       ],
@@ -673,22 +605,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "堵塞"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "开发(潜力、资源)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "忽略"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "复制"
         }
       ],
@@ -711,22 +639,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "strict"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "flexible"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "fixed"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "rigid"
         }
       ],
@@ -749,22 +673,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "oppose"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "parallel"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "hinder"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "diverge"
         }
       ],
@@ -787,22 +707,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "optional"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "assigned"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "chosen"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "random"
         }
       ],
@@ -825,22 +741,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "suppress"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "ignore"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "restrain"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "exhibit"
         }
       ],
@@ -863,22 +775,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "laziness"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "hesitation"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "persistence"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "inconsistency"
         }
       ],
@@ -901,22 +809,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "ordinary"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "stunning"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "plain"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "ugly"
         }
       ],
@@ -939,22 +843,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "remix"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "dismiss"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "retain"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "recruit"
         }
       ],
@@ -977,22 +877,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "enjoyed"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "endured"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "avoided"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "escaped"
         }
       ],
@@ -1015,22 +911,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "discouraging"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "informative"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "vigorous"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "talented"
         }
       ],
@@ -1053,22 +945,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "external"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "surface"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "internal"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "outward"
         }
       ],
@@ -1091,22 +979,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "trap into"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "tap into"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "trip into"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "trade into"
         }
       ],
@@ -1129,22 +1013,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "take it for"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "take it for granted"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "take it as"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "take after"
         }
       ],
@@ -1167,22 +1047,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "strive for"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "shiver to"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "shrink to"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "sprint to"
         }
       ],
@@ -1205,22 +1081,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "no exaggeration"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "no exaggeration to"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "no exception to"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "no exception"
         }
       ],
@@ -1243,22 +1115,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "is based on"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "is built for"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "is derived from"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "is focused to"
         }
       ],
@@ -1281,22 +1149,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "are accustomed by"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "are accustomed to"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "are adjusted by"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "are adjusted to"
         }
       ],
@@ -1319,22 +1183,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "for the sake"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "for the sake of"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "for the purpose"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "for the cause"
         }
       ],
@@ -1357,22 +1217,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "has had a passion for"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "has kept a positive mindset"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "has maintained positivity"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "has designed balanced"
         }
       ],

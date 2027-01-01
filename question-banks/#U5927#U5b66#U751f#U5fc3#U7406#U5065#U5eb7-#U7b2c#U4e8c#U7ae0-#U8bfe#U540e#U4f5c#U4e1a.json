@@ -24,18 +24,6 @@
       ],
       "score": 3.7,
       "question": "生涯规划就是为了一辈子只做一份工作。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -52,18 +40,6 @@
       ],
       "score": 3.7,
       "question": "舒伯认为生涯发展只与个人兴趣有关，与环境无关。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -80,18 +56,6 @@
       ],
       "score": 3.7,
       "question": "“兴趣岛”活动是一种帮助探索个人职业兴趣的工具。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -108,18 +72,6 @@
       ],
       "score": 3.7,
       "question": "时间管理的目标是尽量把所有时间都用于学习，避免休闲。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -136,18 +88,6 @@
       ],
       "score": 3.7,
       "question": "大学适应是一个个体主动适应、动态调整的过程。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -164,18 +104,6 @@
       ],
       "score": 3.7,
       "question": "具有现实型兴趣的人，喜欢在非机构性的环境下工作，发挥他们的想象力与创造力。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "B"
       ],
@@ -192,18 +120,6 @@
       ],
       "score": 3.7,
       "question": "职业兴趣探索过程是一个循环往复、不断深入和调整的过程。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -220,18 +136,6 @@
       ],
       "score": 3.7,
       "question": "生涯选择是一个动态的过程，也是一个持续的过程。",
-      "options": [
-        {
-          "key": "A",
-          "keyLabel": "A",
-          "text": "正确"
-        },
-        {
-          "key": "B",
-          "keyLabel": "B",
-          "text": "错误"
-        }
-      ],
       "answer": [
         "A"
       ],
@@ -240,7 +144,6 @@
     {
       "id": "psych-ch2-hw-009",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -251,22 +154,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "成长阶段"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "探索阶段"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "建立阶段"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "维持阶段"
         }
       ],
@@ -278,7 +177,6 @@
     {
       "id": "psych-ch2-hw-010",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -289,22 +187,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "兴趣与能力"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "个人决定因素与环境决定因素"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "家庭与社会"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "学业与职业"
         }
       ],
@@ -316,7 +210,6 @@
     {
       "id": "psych-ch2-hw-011",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -327,22 +220,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "现实型(R)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "研究型(I)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "社会型(S)"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "企业型("
         }
       ],
@@ -354,7 +243,6 @@
     {
       "id": "psych-ch2-hw-012",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -365,22 +253,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "社会型(S)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "艺术型(A)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "常规型(C)"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "研究型(I)"
         }
       ],
@@ -392,7 +276,6 @@
     {
       "id": "psych-ch2-hw-013",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -403,22 +286,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "尽快找到高薪工作"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "帮助个人在职业发展中做出有目的、有计划的安排"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "完全遵循父母期望"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "避免所有迷茫和困惑"
         }
       ],
@@ -430,7 +309,6 @@
     {
       "id": "psych-ch2-hw-014",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -441,22 +319,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学习能力"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人际能力"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "一般生涯技能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "特殊生涯技能"
         }
       ],
@@ -468,7 +342,6 @@
     {
       "id": "psych-ch2-hw-015",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -479,22 +352,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "机遇"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "气质与个性"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "后天习得的特定技能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "自我概念"
         }
       ],
@@ -506,7 +375,6 @@
     {
       "id": "psych-ch2-hw-016",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -517,22 +385,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "兴趣"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "价值观"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "技能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "以上都是"
         }
       ],
@@ -544,7 +408,6 @@
     {
       "id": "psych-ch2-hw-017",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -555,22 +418,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "第一象限:紧急且重要"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "第二象限:重要但不紧急"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "第三象限:紧急但不重要"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "第四象限:不紧急也不重要"
         }
       ],
@@ -582,7 +441,6 @@
     {
       "id": "psych-ch2-hw-018",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -593,22 +451,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "生涯是一个动态发展的历程"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "每个人的生涯都是独一无二的"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "生涯所反映的是一个人和他的“所务”之间的关系"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "以上都对"
         }
       ],
@@ -620,7 +474,6 @@
     {
       "id": "psych-ch2-hw-019",
       "type": "single",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -631,22 +484,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学习能力"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人际能力"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "一般生涯技能"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "特殊生涯技能"
         }
       ],
@@ -658,7 +507,6 @@
     {
       "id": "psych-ch2-hw-020",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -669,22 +517,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学业适应问题"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "人际关系问题"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "情绪问题"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "自我发展问题"
         }
       ],
@@ -699,7 +543,6 @@
     {
       "id": "psych-ch2-hw-021",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -710,22 +553,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "明天要交的作业"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "下周的考试复习"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "突发会议"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "长期职业规划"
         }
       ],
@@ -738,7 +577,6 @@
     {
       "id": "psych-ch2-hw-022",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -749,22 +587,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "学生"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "子女"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "工作者"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "公民"
         }
       ],
@@ -779,7 +613,6 @@
     {
       "id": "psych-ch2-hw-023",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -790,22 +623,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "高收入"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "社会贡献"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "稳定性"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "休闲"
         }
       ],
@@ -820,7 +649,6 @@
     {
       "id": "psych-ch2-hw-024",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -831,22 +659,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "自我探索(兴趣、价值观、能力)"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "职业探索(实习、讲座)"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "制定具体计划"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "完全依赖他人建议"
         }
       ],
@@ -860,7 +684,6 @@
     {
       "id": "psych-ch2-hw-025",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -871,22 +694,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "计划"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "执行"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "反馈"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "行动"
         }
       ],
@@ -901,7 +720,6 @@
     {
       "id": "psych-ch2-hw-026",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -912,22 +730,18 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "情绪转移法"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "适度宣泄法"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "松弛练习法"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "自我安慰法"
         }
       ],
@@ -942,7 +756,6 @@
     {
       "id": "psych-ch2-hw-027",
       "type": "multiple",
-      "typeLabel": "",
       "difficulty": "easy",
       "tags": [
         "第二章-课后作业",
@@ -953,27 +766,22 @@
       "options": [
         {
           "key": "A",
-          "keyLabel": "A",
           "text": "深入理解父母的动机和期望"
         },
         {
           "key": "B",
-          "keyLabel": "B",
           "text": "完全忽略父母的建议，专注于自己的理想"
         },
         {
           "key": "C",
-          "keyLabel": "C",
           "text": "与父母进行有效沟通，表达自己的观点和计划"
         },
         {
           "key": "D",
-          "keyLabel": "D",
           "text": "列出“他人期待的”和“自己想要的”清单，明确差异"
         },
         {
           "key": "E",
-          "keyLabel": "E",
           "text": "选择一个父母期望的职业，并完全放弃自己的梦想"
         }
       ],
